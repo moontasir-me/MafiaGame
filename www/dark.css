@@ -249,6 +249,10 @@
 /* Fields */
 :root:root:root:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.home-dialog,.room-page) :is(input,select,textarea):not([type=range],[type=checkbox],[type=radio],[type=hidden]),:root:root:root:root:root[data-period=night] body .otp-box { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neon) 38%,transparent) !important; }
 :root:root:root:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.home-dialog,.room-page) :is(input,select,textarea):not([type=range],[type=checkbox],[type=radio],[type=hidden]):focus { box-shadow:var(--tube-bright) !important; }
+/* a box that already has a frame lights up once, not twice */
+:root:root:root:root:root[data-period=night] body .content :is(.host-field,.input-wrap:not(:has(.otp))) { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neon) 38%,transparent) !important; }
+:root:root:root:root:root[data-period=night] body .content :is(.host-field,.input-wrap:not(:has(.otp))):focus-within { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body .content :is(.host-field,.input-wrap:not(:has(.otp))) input:not([type=range],[type=checkbox],[type=radio],[type=hidden]):is(:focus,:not(:focus)) { box-shadow:none !important; }
 
 /* Boards sit in a lit frame; pencil lines become tubes */
 :root:root:root:root:root[data-period=night] body :is(#pool,.dt-paper,.kk-page,.dh-board,.po-power,.chit) { box-shadow:var(--tube-bright) !important; }

@@ -532,6 +532,12 @@ html[lang=en] .dh-cell .dh-place.is-long { font-size:clamp(6.5px,1.75cqw,11px); 
 .tap-back .secret-close.is-next { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 8px; font-size:14px; opacity:1; }
 .tap-back .secret-close.is-next .icon { width:16px; height:16px; }
 .tap-back .secret-close.is-next b { font-size:17px; color:var(--text); }
+/* Who runs this Mafia game: one line above the player names. */
+.content .host-field { display:flex; align-items:center; gap:12px; min-height:52px; margin:0 0 14px; padding:0 16px; border:1px solid var(--border); border-radius:16px; background:var(--surface); }
+.content .host-field>span { display:inline-flex; align-items:center; gap:7px; flex:none; color:var(--muted); font-size:15px; }
+.content .host-field .icon { width:18px; height:18px; }
+.content .host-field input { flex:1; min-width:0; min-height:50px; margin:0; padding:0 !important; border:0 !important; outline:0; background:none !important; box-shadow:none !important; color:var(--text); font-size:17px !important; font-weight:600; text-align:end; }
+.content .host-field:focus-within { border-color:var(--accent); }
 /* Mafia host page: title and menu share a line, the round × has air around it, the clock starts under its heading. */
 .mafia-host-playing .host-heading { align-items:center !important; }
 .mafia-host-playing .host-heading>:last-child { margin-block:0; align-self:center; }
