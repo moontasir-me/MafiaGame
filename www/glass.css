@@ -324,6 +324,10 @@ body.village-home .game-tile :is(.tile-art,.tile-art img) { border:0 !important;
 .game-fan-card b { min-width:0; overflow:hidden; font-size:clamp(15px,calc(var(--w) * .067),18px); font-weight:700; line-height:1.35; letter-spacing:-.2px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
 .game-fan-card small { flex:none; color:var(--ios-2); font-size:12px; }
 .game-fan-card.is-online small::before,:root:root[data-period] body.village-home[data-play=online] .tile-badge::before { content:''; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#2fae5f; box-shadow:0 0 6px #2fae5f99; vertical-align:1px; }
+/* the row can scroll sideways, so it needs room inside for the buttons' glow or the edges look sliced */
+:root:root body.village-home .tong-filters { box-sizing:border-box; width:calc(100% + 32px); max-width:none; margin:-16px; padding:16px; scroll-padding-inline:16px; scrollbar-width:none; }
+.tong-filters::-webkit-scrollbar { display:none; }
+:root:root body .content.kalidas-content .guess-players { box-sizing:border-box; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) !important; width:calc(100% + 20px); max-width:none; max-height:170px; margin:-10px; padding:10px; }
 .tong-filter[hidden] { display:none !important; }
 .game-fan-bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:10px; }
 .game-fan-play { display:grid; place-items:center; width:168px; min-height:50px; border-radius:99px; background:var(--card-color,#b8532a); color:#fff; font-size:17px; font-weight:600; text-decoration:none; box-shadow:inset 0 1px 1px #ffffff73,0 6px 18px color-mix(in srgb,var(--card-color) 28%,transparent); transition:background-color .25s,transform .2s; }
@@ -574,3 +578,5 @@ html[lang=en] .dh-cell .dh-place.is-long { font-size:clamp(6.5px,1.75cqw,11px); 
   :root:root[data-period] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) { background:var(--glass-solid,#fbf4e9) !important; }
 }
 @media(prefers-reduced-motion:reduce) { :root:root[data-period] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) { animation:none !important; } }
+:root:root body .content.kalidas-content .guess-players>.guess-option { width:auto; min-width:0; }
+@media(max-height:620px) { :root:root body.question-playing .content.kalidas-content .kd-scores { display:none; } }
