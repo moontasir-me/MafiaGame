@@ -21,7 +21,7 @@ export function translateText(text, language=pageLanguage()) {
   return mathEnglish(text).replace(phrases,value=>en.get(value)).replace(/[০-৯]/g,c=>String('০১২৩৪৫৬৭৮৯'.indexOf(c)));
 }
 // Protect user-entered names, input values, private words and author-supplied content.
-const PROTECTED='script,style,textarea,input,[contenteditable],[data-no-translate],.player-name,[data-player-name],.player-info>strong,.profile-face,.profile-big,#profile-label,.pc-name,.ol-face,.acc-mini button,.acc-chip,.kd-acc,.fib-acc,.seat-initial,.generic-person,.lp>b,.seat4-name>b,.dt-p>b,.tg-seat b,.cr-seat b,.kd-scores>span,.spy-start-note strong,.rank-name,.player-dot,.score-person,.ol-me b,.roster-initial';
+const PROTECTED='script,style,textarea,input,[contenteditable],[data-no-translate],.otp,.player-name,[data-player-name],.player-info>strong,.profile-face,.profile-big,#profile-label,.pc-name,.ol-face,.acc-mini button,.acc-chip,.kd-acc,.fib-acc,.seat-initial,.generic-person,.lp>b,.seat4-name>b,.dt-p>b,.tg-seat b,.cr-seat b,.kd-scores>span,.spy-start-note strong,.rank-name,.player-dot,.score-person,.ol-me b,.roster-initial';
 const sourceText=new WeakMap();
 export function localizeTree(root, language=pageLanguage()) {
   if(!root || typeof document==='undefined')return;

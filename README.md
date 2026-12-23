@@ -7,7 +7,7 @@
 
 A collection of Bangla party and board games for one phone or many. The home page is a moonlit village courtyard during loadshedding; tap the hanging hurricane lamp to light it.
 
-**Play:** [anwar-mama-tea-stall.vercel.app](https://anwar-mama-tea-stall.vercel.app) · **Android app:** [Shitolpati.apk](https://github.com/moontasir-me/MafiaGame/releases/download/apk-latest/Shitolpati.apk)
+**Play:** [anwar-mama-tea-stall.vercel.app](https://anwar-mama-tea-stall.vercel.app)
 
 ## Games
 
@@ -25,8 +25,9 @@ A collection of Bangla party and board games for one phone or many. The home pag
 | ১০ | **জায়গা দখল** — dots and boxes on a khata page | 2–4 | ✓ | 3 levels | ✓ |
 | ১১ | **তিন গুটি** — three pebbles each on a board scratched into the courtyard | 2 | ✓ | 3 levels | ✓ |
 | ১২ | **Colour Rush** — English colour-matching card game, Classic or Ruthless rules | 2–20 online, 4 offline | ✓ (vs 3 bots) | 3 bots | ✓ |
-
 | ১৩ | **ধনী হবার মজার খেলা** — Bangladesh property trading, auctions, building and deals | 1–6 offline, 2–6 online | ✓ | ✓ | ✓ |
+| ১৪ | **কাটাকুটি খেলা** — tic-tac-toe with three marks each; the fourth rubs out the first, so it never ends in a draw | 2 | ✓ | 3 levels | ✓ |
+| ১৫ | **এইট বল পুল** — 8-ball pool; drag to aim, pull the cue to shoot | 2 | ✓ | 3 levels | ✓ |
 
 The **অফলাইন / অনলাইন** switch on the home page decides which version opens. Online, only games with an online room are active.
 
@@ -42,20 +43,20 @@ The original 32-space Bangladesh board uses game taka and locations from Old Dha
 
 - **Accounts** are just names, saved on the phone; several can live on one device. Every game offers them as quick chips.
 - **Ranking** collects every finished match per game and overall, with a hall of fame. Deleting an account removes its results.
-- **Profile** (the name button on the home page) holds your online name and photo, ranking, saved accounts, sound and the APK download.
+- **Profile** (the name button on the home page) holds your online name and photo, ranking, saved accounts and sound.
 
 ## Online rooms
 
 One person opens a room and shares the code; others type it into the code boxes (5 letters, Mafia 6). Your profile name is used everywhere.
 
 - Rooms live in Neon Postgres behind the Vercel API (`/api/table` for the board games, `/api/*` for Mafia).
-- লুডু, চতুরঙ্গ, জায়গা দখল and তিন গুটি are checked move by move on the server; পেন ফাইট and ক্যারম run physics on the shooter's phone and share the result.
+- লুডু, চতুরঙ্গ, জায়গা দখল, তিন গুটি and কাটাকুটি are checked move by move on the server; পেন ফাইট, ক্যারম and পুল run physics on the shooter's phone and share the result.
 - A room is deleted 2 hours after its last action, 10 minutes after the game ends, or at once when the host closes it.
 - Setup: connect Neon to the Vercel project and set `DATABASE_URL` (server only, never committed). See [design/VERCEL.md](design/VERCEL.md).
 
 ## Android app
 
-Every push to `main` runs [.github/workflows/apk.yml](.github/workflows/apk.yml): it builds a signed release APK, deletes the previous one and publishes the new build at the same link. Version codes rise with each build, so updates install over the old app and keep its data. The app packages `www`, and its online games talk to the live site.
+Not needed to play: the site runs in any browser. The project in `android/` can still be built by hand, on your machine or with the manual [Android APK workflow](.github/workflows/apk.yml).
 
 The signing key `android/app/shitolpati.keystore` is in the repo so every build shares one signature; its password can be overridden with `APK_STORE_PASSWORD`. APK files are never committed.
 

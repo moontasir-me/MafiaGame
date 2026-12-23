@@ -59,6 +59,15 @@ const lines = `
 ক্যারম|Carrom
 জায়গা দখল|Dots & Boxes
 তিন গুটি|Three Stones
+এক লাইনে তিন গুটি, তাহলেই জয়।|Three in a row wins.
+বাক্স বন্ধ করুন, বাক্স আপনার।|Close a box and it is yours.
+টেনে ছাড়ুন, গুটি পকেটে।|Pull, release, pocket.
+টোকা দিন, অন্যের কলম ফেলুন।|Flick the other pens off.
+পুলিশ খোঁজেন চোর, পরের দানে ডাকাত।|Police hunts the thief, then the robber.
+কাটাকুটি খেলা|Tic-Tac-Toe
+কাটাকুটি|Tic-Tac-Toe
+এইট বল পুল|8 Ball Pool
+পুল|Pool
 অফলাইনে|Offline
 একা কম্পিউটারের সঙ্গেও খেলতে পারবেন|You can also play solo against the computer
 ঠিক ৪ জন খেলোয়াড়|Exactly 4 players

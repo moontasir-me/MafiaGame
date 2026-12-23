@@ -6,7 +6,7 @@ import { esc, icon, appShell, pageHead, rankTable, fameTable, playerDot, enterSc
 const $ = q => document.querySelector(q);
 const bn = localeNumber;
 const date = d => new Date(d).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
-const ART = { poker:'assets/poker/cover-tile.webp',baghaduli:'assets/baghaduli/cover-tile.webp', dhoni:'assets/dhoni/cover-tile.webp', mafia: 'assets/bn/mafia.webp', spy: 'assets/spy/detective.webp', kalidas: 'assets/kalidas/poet-avatar.webp', pen: 'assets/pen/pinpoint.svg', fib: 'assets/fib/cover-tile.webp', shotoronji: 'assets/shotoronji/cover-tile.webp', chor: 'assets/chor/cover-tile.webp', ludo: 'assets/ludo/cover-tile.webp', carrom: 'assets/carrom/cover-tile.webp', dots: 'assets/dots/cover-tile.webp', tinguti: 'assets/tinguti/cover-tile.webp', rush: 'assets/rush/cover-tile.webp' };
+const ART = { poker:'assets/poker/cover-tile.webp',baghaduli:'assets/baghaduli/cover-tile.webp', dhoni:'assets/dhoni/cover-tile.webp', mafia: 'assets/bn/mafia.webp', spy: 'assets/spy/detective.webp', kalidas: 'assets/kalidas/poet-avatar.webp', pen: 'assets/pen/pinpoint.svg', fib: 'assets/fib/cover-tile.webp', shotoronji: 'assets/shotoronji/cover-tile.webp', chor: 'assets/chor/cover-tile.webp', ludo: 'assets/ludo/cover-tile.webp', carrom: 'assets/carrom/cover-tile.webp', dots: 'assets/dots/cover-tile.webp', tinguti: 'assets/tinguti/cover-tile.webp', katakuti: 'assets/katakuti/cover-tile.webp', pool: 'assets/pool/cover-tile.webp', rush: 'assets/rush/cover-tile.webp' };
 let filter = new URLSearchParams(location.search).get('game');
 if (!GAMES[filter]) filter = null;
 
@@ -40,7 +40,7 @@ function body() {
 }
 
 function render(animate = true) {
-  const tabs = [['all', 'সব', 'grid'], ['mafia', 'Mafia', 'mask'], ['spy', 'Spy', 'lens'], ['kalidas', 'ধাঁধা', 'spark'], ['pen', 'পেন ফাইট', 'edit'], ['fib', 'অঙ্ক', 'grid'], ['shotoronji', 'চতুরঙ্গ', 'grid'], ['chor', 'চোর', 'people'], ['ludo', 'লুডু', 'grid'], ['carrom', 'ক্যারম', 'grid'], ['dots', 'জায়গা দখল', 'grid'], ['tinguti', 'তিন গুটি', 'grid'], ['rush', 'Colour Rush', 'grid']].map(([id, label, ic]) => ({ id, label, icon: ic, action: id }));
+  const tabs = [['all', 'সব', 'grid'], ['mafia', 'Mafia', 'mask'], ['spy', 'Spy', 'lens'], ['kalidas', 'ধাঁধা', 'spark'], ['pen', 'পেন ফাইট', 'edit'], ['fib', 'অঙ্ক', 'grid'], ['shotoronji', 'চতুরঙ্গ', 'grid'], ['chor', 'চোর', 'people'], ['ludo', 'লুডু', 'grid'], ['carrom', 'ক্যারম', 'grid'], ['dots', 'জায়গা দখল', 'grid'], ['tinguti', 'তিন গুটি', 'grid'], ['katakuti', 'কাটাকুটি', 'grid'], ['pool', 'পুল', 'grid'], ['rush', 'Colour Rush', 'grid']].map(([id, label, ic]) => ({ id, label, icon: ic, action: id }));
   $('#app').innerHTML = appShell({ brand: 'আনোয়ার মামা টি স্টল', brandSub: 'র‍্যাঙ্কিং', brandIcon: 'trophy', brandAction: 'all', homeAction: 'all', crumb: 'র‍্যাঙ্কিং · ' + (filter ? GAMES[filter] : 'সব খেলা'), active: filter || 'all', tabs, body: body(), contentClass: 'game-content', labels: { back: 'সব খেলা', menu: 'মেনু', sections: 'খেলা বেছে নিন' } });
   document.querySelectorAll('[data-action]').forEach(el => el.onclick = e => {
     e.preventDefault(); const a = el.dataset.action;

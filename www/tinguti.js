@@ -31,7 +31,7 @@ function chips() {
 const head = sub => `<header class="tg-head"><img src="${ART}" alt="" width="640" height="420"><div><h1>তিন গুটি</h1><p>${sub}</p></div></header>`;
 function setup() {
   if (ONLINE) return online ? onlineLobby({ code: online.code, members: online.members, me: online.me, host: online.host, min: 2, max: 2, title: 'তিন গুটি · অনলাইন ঘর' }) : `${head('অনলাইন: বন্ধু নিজের ফোন থেকে খেলবে।')}${onlineEntry({ len: 5 })}`;
-  return `${head('উঠোনের মাটিতে দাগ কাটা ঘর, তিনটা করে গুটি। এক লাইনে তিনটা মেলালেই জয়।')}
+  return `${head('এক লাইনে তিন গুটি, তাহলেই জয়।')}
   <section class="tg-panel"><h2>কার সাথে</h2>${seg('mode', { cpu: 'কম্পিউটার', friends: 'বন্ধুর সাথে' }, s.mode)}${s.mode === 'cpu' ? `<div class="tg-gap tg-pick"><span>আপনার গুটি</span>${seg('pick', { 0: 'সাদা নুড়ি (আগে)', 1: 'তেঁতুল বিচি (পরে)', random: 'যেকোনো' }, String(s.pick ?? 0))}</div><div class="tg-gap">${seg('level', CPU_LEVELS, s.level)}</div>` : ''}</section>
   <section class="tg-panel"><h2>নাম</h2><label class="tg-field">${stone(s.mode === 'cpu' && s.pick == 1 ? 1 : 0)}<input data-name="0" maxlength="20" autocomplete="off" placeholder="${s.mode === 'cpu' ? 'আপনার নাম' : 'সাদা নুড়ির খেলোয়াড়'}" value="${esc(s.names[0])}"></label>
   ${s.mode === 'friends' ? `<label class="tg-field">${stone(1)}<input data-name="1" maxlength="20" autocomplete="off" placeholder="তেঁতুল বিচির খেলোয়াড়" value="${esc(s.names[1])}"></label>` : ''}${chips()}</section>

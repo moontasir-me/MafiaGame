@@ -1,0 +1,149 @@
+import { W, H, R, POWER, STEP, POCKETS, HEAD, newGame, cue, kindOf, left, onBlack, mayHit, place, clearSpot, step, newLog, resting, settle, sight, plan } from './pool-physics.mjs';
+import { duel, wait } from './duel.mjs';
+import { $, bn, toast } from './lamp.mjs';
+import { sound } from './sound.mjs';
+import { t } from './locale.mjs';
+
+/* এইট বল পুল. Point at the table to aim, pull the cue down on the right and let go to shoot.
+   Phones see the table upright, wide screens see it lying down; the game itself never knows. */
+const COLOUR = { 1: '#f2b91d', 2: '#2456b8', 3: '#d5352c', 4: '#6b3fa0', 5: '#ee7b22', 6: '#1c8a55', 7: '#8b2331', 8: '#1b1b1d' };
+const paint = id => COLOUR[id > 8 ? id - 8 : id], RAIL = 38;
+let angle = 0, pull = 0, log = null, raf = 0, ctx = null, k = 1, upright = true, moving = null, stick = 0, sinking = [];
+
+const dot = (id, out) => `<i class="po-ball ${kindOf(id)}${out ? ' is-out' : ''}" style="--c:${paint(id)}"></i>`;
+const mark = side => `<i class="po-ball ${side ? 'stripe' : 'solid'}" style="--c:${side ? '#2456b8' : '#d5352c'}"></i>`;
+function seat(side, g) {
+  if (!g.group[side]) return `<span class="po-rack"><small>${t('যেকোনো বল', 'Any ball')}</small></span>`;
+  const ids = g.group[side] === 'solid' ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15];
+  return `<span class="po-rack">${ids.map(id => dot(id, g.balls.find(b => b.id === id).in)).join('')}${onBlack(g, side) ? dot(8) : ''}</span>`;
+}
+const table = g => `<div class="po-zone"><div class="po-frame"><canvas id="pool" tabindex="0" aria-label="${t('পুল টেবিল। তীর চেপে নিশানা, স্পেস চেপে শট।', 'Pool table. Arrow keys aim, space shoots.')}"></canvas>${g.hand && d.canAct() ? `<p class="po-hint">${t('সাদা বল টেনে বসান', 'Drag the white ball anywhere')}</p>` : ''}</div>${g.winner === null ? `<div class="po-power ${d.canAct() ? '' : 'is-off'}" id="power" role="slider" tabindex="0" aria-label="${t('জোর: টেনে ছাড়ুন', 'Power: pull and release')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="po-fill"></i><i class="po-cue"></i></div>` : ''}</div>`;
+
+/* ---------- Drawing ---------- */
+const toScreen = (x, y) => upright ? [(y + RAIL) * k, (W - x + RAIL) * k] : [(x + RAIL) * k, (y + RAIL) * k];
+function size() {
+  const c = $('#pool'); if (!c) return; const zone = c.closest('.po-zone'), box = zone.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1);
+  const wide = box.width - ($('#power') ? 58 : 0), tall = Math.max(260, box.height); upright = wide < tall * 1.15;
+  const [tw, th] = upright ? [H + 2 * RAIL, W + 2 * RAIL] : [W + 2 * RAIL, H + 2 * RAIL], unit = Math.min(wide / tw, tall / th);
+  c.style.width = Math.floor(tw * unit) + 'px'; c.style.height = Math.floor(th * unit) + 'px'; c.width = Math.round(tw * unit * dpr); c.height = Math.round(th * unit * dpr); k = c.width / tw; ctx = c.getContext('2d');
+  const p = $('#power'); if (p) p.style.height = c.style.height; draw();
+}
+function drawBall(b, scale = 1, alpha = 1) {
+  const g = ctx, [x, y] = toScreen(b.x, b.y), r = R * k * scale, stripe = b.id > 8; g.save(); g.globalAlpha = alpha;
+  g.fillStyle = '#0005'; g.beginPath(); g.ellipse(x + r * .22, y + r * .32, r * 1.02, r * .96, 0, 0, 7); g.fill();
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.save(); g.clip(); g.fillStyle = b.id === 0 || stripe ? '#fffdf4' : paint(b.id); g.fillRect(x - r, y - r, 2 * r, 2 * r); if (stripe) { g.fillStyle = paint(b.id); g.fillRect(x - r, y - r * .58, 2 * r, r * 1.16); }
+  const shine = g.createRadialGradient(x - r * .4, y - r * .45, 0, x, y, r * 1.1); shine.addColorStop(0, '#fff9'); shine.addColorStop(.35, '#fff0'); shine.addColorStop(1, '#0005'); g.fillStyle = shine; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
+  if (b.id) { g.fillStyle = '#fffdf4'; g.beginPath(); g.arc(x, y, r * .5, 0, 7); g.fill(); if (r > 8) { g.fillStyle = '#17171a'; g.font = `700 ${r * .68}px Poppins,Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b.id, x, y + r * .04); } }
+  g.restore();
+}
+function draw() {
+  const g = ctx; if (!g || !d.g) return; const c = g.canvas, rail = RAIL * k, inner = [rail, rail, c.width - 2 * rail, c.height - 2 * rail];
+  g.clearRect(0, 0, c.width, c.height); const wood = g.createLinearGradient(0, 0, c.width, c.height); wood.addColorStop(0, '#7a4521'); wood.addColorStop(.5, '#5a2f14'); wood.addColorStop(1, '#74411f');
+  g.fillStyle = wood; g.beginPath(); g.roundRect(0, 0, c.width, c.height, 24 * k); g.fill(); g.fillStyle = '#0f5a45'; g.fillRect(rail * .62, rail * .62, c.width - rail * 1.24, c.height - rail * 1.24);
+  const cloth = g.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, Math.max(c.width, c.height) * .62); cloth.addColorStop(0, '#2a9873'); cloth.addColorStop(1, '#19735a'); g.fillStyle = cloth; g.fillRect(...inner);
+  g.strokeStyle = '#ffffff2e'; g.lineWidth = 1.6 * k; g.beginPath(); g.moveTo(...toScreen(HEAD, 0)); g.lineTo(...toScreen(HEAD, H)); g.stroke(); g.fillStyle = '#ffffff40'; g.beginPath(); g.arc(...toScreen(730, H / 2), 3 * k, 0, 7); g.fill();
+  g.fillStyle = '#e8c98a'; for (const f of [1, 2, 3, 5, 6, 7]) for (const y of [-RAIL * .7, H + RAIL * .7]) { g.beginPath(); g.arc(...toScreen(W * f / 8, y), 2.6 * k, 0, 7); g.fill(); } for (const f of [1, 2, 3]) for (const x of [-RAIL * .7, W + RAIL * .7]) { g.beginPath(); g.arc(...toScreen(x, H * f / 4), 2.6 * k, 0, 7); g.fill(); }
+  for (const [x, y, r] of POCKETS) { g.beginPath(); g.arc(...toScreen(x, y), (r - 3) * k, 0, 7); g.fillStyle = '#0c0a09'; g.fill(); g.lineWidth = 3 * k; g.strokeStyle = '#3b2010'; g.stroke(); }
+  for (const f of sinking) drawBall(f, f.life, f.life);
+  const game = d.g, white = cue(game), aiming = !log && game.winner === null && (d.canAct() || stick);
+  if (aiming && !white.in) {
+    const ux = Math.cos(angle), uy = Math.sin(angle), hit = sight(game, ux, uy), good = !hit.target || mayHit(game, hit.target.id), [cx, cy] = toScreen(white.x, white.y), [hx, hy] = toScreen(hit.x, hit.y);
+    if (d.canAct() && game.group[game.turn]) for (const b of game.balls) if (b.id && !b.in && mayHit(game, b.id)) { g.strokeStyle = '#ffe9a8b0'; g.lineWidth = 1.8 * k; g.beginPath(); g.arc(...toScreen(b.x, b.y), (R + 3.4) * k, 0, 7); g.stroke(); }
+    g.strokeStyle = '#fffd'; g.lineWidth = 2 * k; g.setLineDash([7 * k, 6 * k]); g.beginPath(); g.moveTo(cx, cy); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = good ? '#fff' : '#ff8b7d'; g.beginPath(); g.arc(hx, hy, R * k, 0, 7); g.stroke();
+    if (hit.target) { g.lineWidth = 2.6 * k; g.beginPath(); g.moveTo(...toScreen(hit.target.x, hit.target.y)); g.lineTo(...toScreen(hit.target.x + hit.tx * 62, hit.target.y + hit.ty * 62)); g.stroke(); if (!good) { g.beginPath(); g.moveTo(hx - 5 * k, hy - 5 * k); g.lineTo(hx + 5 * k, hy + 5 * k); g.moveTo(hx + 5 * k, hy - 5 * k); g.lineTo(hx - 5 * k, hy + 5 * k); g.stroke(); } }
+    const gap = R + 5 + (stick || pull) * 95, p = (s, w) => toScreen(white.x - ux * s - uy * w, white.y - uy * s + ux * w), shape = (a, b, wa, wb, fill) => { g.fillStyle = fill; g.beginPath(); g.moveTo(...p(a, wa)); g.lineTo(...p(b, wb)); g.lineTo(...p(b, -wb)); g.lineTo(...p(a, -wa)); g.fill(); };
+    shape(gap, gap + 6, 2.6, 2.8, '#6fb7d6'); shape(gap + 6, gap + 14, 2.8, 3, '#fff5df'); shape(gap + 14, gap + 210, 3, 5, '#e0ad62'); shape(gap + 210, gap + 330, 5, 6.4, '#5a2f14');
+  }
+  for (const b of game.balls) if (!b.in) drawBall(b);
+  if (game.hand && d.canAct()) { const [x, y] = toScreen(white.x, white.y); g.strokeStyle = moving && !clearSpot(game, white.x, white.y) ? '#ff8b7d' : '#fff'; g.lineWidth = 2.4 * k; g.setLineDash([5 * k, 4 * k]); g.beginPath(); g.arc(x, y, R * 1.9 * k, 0, 7); g.stroke(); g.setLineDash([]); }
+}
+
+/* ---------- Shooting ---------- */
+function run(vx, vy, done) {
+  const g = d.g, c = cue(g); d.busy = true; log = newLog(); c.vx = vx; c.vy = vy; sound('vote'); $('#power')?.classList.add('is-off'); $('.po-hint')?.remove();
+  let last = performance.now(), spare = 0, loud = 0;
+  const frame = now => {
+    spare += Math.min(.6, (now - last) / 1000); last = now; const fell = log.fell.length; log.hits = 0;
+    while (spare >= STEP && !resting(g.balls)) { step(g.balls, log); spare -= STEP; }
+    for (const id of log.fell.slice(fell)) { const b = g.balls.find(q => q.id === id); sinking.push({ id, x: b.x, y: b.y, life: 1 }); sound(id ? 'coin' : 'wrong'); }
+    if (log.hits > 160 && now - loud > 70) { loud = now; sound('vote'); }
+    sinking.forEach(f => { f.life -= .07; }); sinking = sinking.filter(f => f.life > .05); draw();
+    if (!resting(g.balls)) { raf = requestAnimationFrame(frame); return; }
+    const result = log; log = null; sinking = []; d.busy = false; done(result);
+  };
+  raf = requestAnimationFrame(frame);
+}
+function news(g) {
+  const l = g.last; if (!l || g.winner !== null) return;
+  if (l.foul) toast(l.scratch ? t('সাদা বল পকেটে — ফাউল', 'White ball potted — foul') : t('ফাউল — ভুল বল', 'Foul — wrong ball'));
+  else if (l.claimed) toast(`${d.name(l.side)}: ${l.claimed === 'solid' ? t('পুরো রঙ', 'solids') : t('ডোরাকাটা', 'stripes')}`);
+}
+const aimAtPack = () => { const g = d.g, c = cue(g), near = g.balls.filter(b => !b.in && mayHit(g, b.id)).sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y))[0]; if (near) angle = Math.atan2(near.y - c.y, near.x - c.x); };
+function ended(shot) {
+  const g = d.g; settle(g, log2); news(g); d.finish(); d.save(); aimAtPack();
+  if (d.online && shot) share(shot); d.render(); d.cpu();
+}
+let log2 = null;
+function shoot(power) {
+  if (!d.canAct() || power < .04) return; const g = d.g, c = cue(g); if (!clearSpot(g, c.x, c.y)) return toast(t('সাদা বল ফাঁকা জায়গায় বসান', 'Put the white ball in a clear spot'));
+  const shot = { x: c.x, y: c.y, vx: Math.cos(angle) * power * POWER, vy: Math.sin(angle) * power * POWER };
+  run(shot.vx, shot.vy, result => { log2 = result; ended(shot); });
+}
+let seq, dealing = false;
+async function share(shot) { d.busy = true; try { const v = await d.post({ op: 'sync', seq, data: { g: d.g }, shot }); seq = v.match.seq; } catch (e) { d.failed(e); seq = undefined; } finally { d.busy = false; d.render(); } }
+
+/* ---------- Fingers, mouse and keys ---------- */
+function bind() {
+  const c = $('#pool'), p = $('#power'); size();
+  const world = e => { const b = c.getBoundingClientRect(), f = c.width / b.width, sx = (e.clientX - b.left) * f / k - RAIL, sy = (e.clientY - b.top) * f / k - RAIL; return upright ? [W - sy, sx] : [sx, sy]; };
+  const aim = e => { const [x, y] = world(e), w = cue(d.g); if (Math.hypot(x - w.x, y - w.y) > R) { angle = Math.atan2(y - w.y, x - w.x); draw(); } };
+  let held = false;
+  c.onpointerdown = e => {
+    if (!d.canAct()) return; e.preventDefault(); c.focus({ preventScroll: true }); try { c.setPointerCapture(e.pointerId); } catch { } held = true; const [x, y] = world(e), w = cue(d.g);
+    if (d.g.hand && Math.hypot(x - w.x, y - w.y) < R * 3.4) moving = { x: w.x, y: w.y }; else aim(e);
+  };
+  c.onpointermove = e => {
+    if (!d.canAct()) return;
+    if (moving) { const [x, y] = world(e), w = cue(d.g); w.x = Math.max(R, Math.min(W - R, x)); w.y = Math.max(R, Math.min(H - R, y)); return draw(); }
+    if (held || e.pointerType === 'mouse') aim(e);
+  };
+  c.onpointerup = c.onpointercancel = () => { held = false; if (!moving) return; const w = cue(d.g), { x, y } = w; if (!place(d.g, x, y)) Object.assign(w, moving); moving = null; aimAtPack(); d.save(); draw(); };
+  c.onkeydown = e => { const turn = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -.2, ArrowDown: .2 }[e.key]; if (turn) { e.preventDefault(); angle += turn * .03; draw(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shoot(.6); } };
+  if (!p) return; let from = null;
+  const set = v => { pull = Math.max(0, Math.min(1, v)); p.style.setProperty('--pull', pull); p.setAttribute('aria-valuenow', Math.round(pull * 100)); draw(); };
+  p.onpointerdown = e => { if (!d.canAct()) return; e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch { } from = e.clientY; };
+  p.onpointermove = e => { if (from !== null) set((e.clientY - from) / (p.clientHeight * .62)); };
+  p.onpointerup = () => { if (from === null) return; from = null; const power = pull; set(0); shoot(power * power * .75 + power * .25); };
+  p.onpointercancel = () => { from = null; set(0); };
+  p.onkeydown = e => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); set(pull + (e.key === 'ArrowDown' ? .05 : -.05)); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); const power = pull; set(0); shoot(power); } };
+}
+addEventListener('resize', () => requestAnimationFrame(size));
+
+const d = duel({
+  slug: 'pool', title: ['এইট বল পুল', '8 Ball Pool'], icon: 'pool', mark, seat, table, bind,
+  rules: [['টেবিলে আঙুল ঘুরিয়ে নিশানা করুন।', 'Move your finger on the table to aim.'], ['ডান দিকের লাঠি নিচে টেনে ছাড়ুন। যত টান, তত জোর।', 'Pull the cue on the right down and let go. Pull further for more power.'], ['প্রথম যে ধরনের বল ফেলবেন, পুরো রঙ বা ডোরাকাটা, সেটাই আপনার।', 'The first kind you pot, solids or stripes, is yours.'], ['নিজের বল পড়লে আবার শট।', 'Pot one of yours and you shoot again.'], ['সাদা বল পকেটে গেলে বা আগে ভুল বলে লাগলে ফাউল: প্রতিপক্ষ সাদা বল ইচ্ছেমতো বসাবে।', 'Potting the white, or hitting a wrong ball first, is a foul: your opponent places the white anywhere.'], ['নিজের সাতটা শেষ করে কালো ৮ ফেললেই জয়। আগে ফেললে হার।', 'Clear your seven, then pot the black 8 to win. Pot it early and you lose.']],
+  newGame: () => { angle = 0; return newGame(0); },
+  stop() { cancelAnimationFrame(raf); log = null; pull = 0; stick = 0; moving = null; sinking = []; seq = undefined; dealing = false; },
+  async cpu() {
+    const g = d.g; d.busy = true; d.render(); await wait(600); if (d.g !== g || !d.busy) return;
+    const p = plan(g, d.s.level), c = cue(g), goal = Math.atan2(p.vy, p.vx), power = Math.hypot(p.vx, p.vy) / POWER; Object.assign(c, { x: p.x, y: p.y, in: false });
+    // Let people see where it is aiming, then watch the cue go back.
+    const start = angle, delta = Math.atan2(Math.sin(goal - start), Math.cos(goal - start)); for (let i = 1; i <= 34; i++) { stick = i < 20 ? .02 : .02 + power * (i - 19) / 15; angle = start + delta * Math.min(1, i / 18); draw(); await wait(26); if (d.g !== g || !d.busy) { stick = 0; return; } }
+    stick = 0; angle = goal; run(p.vx, p.vy, result => { log2 = result; ended(null); });
+  },
+  adopt(match) {
+    if (match.seq === 0 && !match.data) {
+      // The host racks the balls whenever a game starts.
+      if (d.online.host && !dealing) { dealing = true; d.s.saved = false; seq = 0; d.g = newGame(0); angle = 0; share(null).finally(() => { dealing = false; }); return true; }
+      if (!d.online.host && seq !== undefined) { seq = undefined; d.g = null; d.s.saved = false; } return false;
+    }
+    if (d.g && seq !== undefined && match.seq <= seq) return false;
+    const first = seq === undefined || !d.g, shot = match.shot; seq = match.seq; const take = () => { d.g = match.data.g; if (d.g.winner === null) d.s.saved = false; aimAtPack(); news(d.g); d.finish(); };
+    if (first || !shot || shot.by === d.online.me) { take(); return true; }
+    // Watch the other phone's shot here, then take that phone's result.
+    const c = cue(d.g); Object.assign(c, { x: shot.x, y: shot.y, in: false }); angle = Math.atan2(shot.vy, shot.vx); run(shot.vx, shot.vy, () => { take(); d.render(); }); return false;
+  }
+});
+if (d.g) { d.g.balls.forEach(b => { b.vx = b.vy = 0; }); aimAtPack(); }
+d.launch();

@@ -3,7 +3,6 @@ import { t } from './locale.mjs';
 import { readProfile, saveProfile, photoFromFile } from './profile.mjs';
 import { soundEnabled, toggleSound, sound, unlockSound } from './sound.mjs';
 const $ = q => document.querySelector(q);
-if($('.tong-hero')&&$('#lantern'))$('.tong-hero').append($('#lantern'));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function paintProfile() {
@@ -26,8 +25,8 @@ function openProfile() {
 
 /* The courtyard stays dark: lantern warmth or cool moonlight. New visitors arrive with the lamp lit. */
 const lit = () => { try { return localStorage.getItem('shitolpati.light') !== 'moon'; } catch { return true; } };
-function paintLight() { const on = lit(); document.documentElement.dataset.light = on ? 'lamp' : 'moon';document.documentElement.dataset.period=on?'night':'day'; document.querySelector('meta[name="theme-color"]').content = on ? '#17140f' : '#101b24'; const tip=$('.lantern-tip');if(tip)tip.textContent=on?t('দিনের আলো আনতে হারিকেনে ট্যাপ করুন।','Tap the lantern for daylight.'):t('রাতের আড্ডা চাইলে হারিকেনে ট্যাপ করুন।','Tap the lantern for a night-time adda.');const b = $('#lantern'); b.classList.toggle('is-lit', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'হারিকেন নিভিয়ে দিন' : 'হারিকেন জ্বালান'); }
-$('#lantern').onclick = () => { try { localStorage.setItem('shitolpati.light', lit() ? 'moon' : 'lamp'); } catch { } paintLight();dispatchEvent(new Event('app-light-change')); $('#lantern').classList.remove('swing'); void $('#lantern').offsetWidth; $('#lantern').classList.add('swing'); if (lit()) sound('notice'); };
+function paintLight() { const on = lit(); document.documentElement.dataset.light = on ? 'lamp' : 'moon';document.documentElement.dataset.period=on?'night':'day'; document.querySelector('meta[name="theme-color"]').content = on ? '#17140f' : '#101b24'; const tip=$('.lantern-tip');if(tip)tip.textContent=t('হারিকেন ছুঁয়ে দিন–রাত বদলান।','Tap the lantern for day or night.');const b = $('#lantern'); b.classList.toggle('is-lit', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'হারিকেন নিভিয়ে দিন' : 'হারিকেন জ্বালান'); }
+$('#lantern').onclick = () => { try { localStorage.setItem('shitolpati.light', lit() ? 'moon' : 'lamp'); } catch { } paintLight();dispatchEvent(new Event('app-light-change')); if (lit()) sound('notice'); };
 paintLight();
 
 /* Offline: every game, on one phone. Online: only games that have an online room, opened in their online version. */
@@ -49,9 +48,6 @@ function paintPlay() {
 document.querySelectorAll('[data-play-set]').forEach(b => b.onclick = () => { try { localStorage.setItem('shitolpati.online', b.dataset.playSet === 'online' ? '1' : '0'); } catch { } paintPlay(); });
 document.querySelectorAll('.game-tile').forEach(a => a.addEventListener('click', e => { if (a.classList.contains('is-off')) e.preventDefault(); }));
 paintPlay();
-
-/* Inside the Android app there is nothing to download. */
-if (location.hostname === 'appassets.androidplatform.net' || window.Android) $('#apk-link')?.remove();
 
 /* The profile pill opens a small menu. */
 const menu = $('#profile-menu'), pill = $('#profile-button');

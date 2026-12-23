@@ -61,3 +61,7 @@ Use case: illustration-story. Create ONE square premium 2D Bangladeshi cartoon c
 ## Production cleanup
 
 Duplicate legacy SVG cover wrappers and the obsolete vector-cover generator have been removed. The active `cover-art.webp` and `cover-tile.webp` files remain the production sources. Saved result-image URLs are upgraded by `www/asset-urls.mjs`.
+
+### katakuti, pool
+
+No prompt: composed from the village and mama artwork with hand-drawn props by `design/make-covers.py`.

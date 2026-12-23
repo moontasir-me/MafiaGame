@@ -1,0 +1,243 @@
+/* Color and control finish only. No board geometry, reveal behavior or game state. */
+:root {
+  --game-color:#b92e46; --game-deep:#68283b; --game-light:#ffe3df;
+  --game-second:#087e72; --game-sun:#f6bd43; --game-ink:#26392f;
+  --game-muted:#576452; --game-paper:#fffcf3;
+}
+:root[data-universe=noir] { --game-color:#3157b7; --game-deep:#25376e; --game-light:#e4eaff; --game-second:#b94139; }
+:root[data-universe=kalidas] { --game-color:#8051b1; --game-deep:#4d326a; --game-light:#f0e1ff; --game-second:#b96b13; }
+:root[data-universe=pen] { --game-color:#126da7; --game-deep:#174461; --game-light:#daf0ff; --game-second:#cb4835; }
+:root[data-universe=fib] { --game-color:#087e72; --game-deep:#10554c; --game-light:#d6f4e8; --game-second:#9c4ca1; }
+:root[data-universe=ludo] { --game-color:#c12f42; --game-deep:#792d3f; --game-light:#ffe4df; --game-second:#177bb0; }
+:root:has(.shotoronji-page) { --game-color:#5755b5; --game-deep:#34366e; --game-light:#eae5ff; --game-second:#a56318; }
+:root:has(.chor-page) { --game-color:#a85b12; --game-deep:#633e20; --game-light:#fff0cb; --game-second:#974a9d; }
+:root[data-universe=carrom] { --game-color:#0a7b68; --game-deep:#16584e; --game-light:#d8f2e6; --game-second:#be4935; }
+:root[data-universe=dots] { --game-color:#176db3; --game-deep:#284769; --game-light:#dcefff; --game-second:#cc414c; }
+:root[data-universe=tinguti] { --game-color:#b64e23; --game-deep:#703d26; --game-light:#ffe6cf; --game-second:#247e72; }
+:root[data-universe=katakuti] { --game-color:#375fc0; --game-deep:#2e3d7a; --game-light:#e0eaff; --game-second:#d04155; }
+:root[data-universe=pool] { --game-color:#087b62; --game-deep:#14503e; --game-light:#d4f0dd; --game-second:#bd3f55; }
+:root[data-universe=rush] { --game-color:#9949a6; --game-deep:#592d68; --game-light:#f7dff6; --game-second:#126fa9; }
+:root[data-universe=dhoni] { --game-color:#087b57; --game-deep:#164c37; --game-light:#d9f3d7; --game-second:#ad4d24; }
+:root[data-universe=baghaduli] { --game-color:#ad4c24; --game-deep:#6a4026; --game-light:#ffead2; --game-second:#2b7c64; }
+:root[data-universe=poker] { --game-color:#a33769; --game-deep:#582e4c; --game-light:#fae1ec; --game-second:#137f65; }
+:root[data-period] {
+  --accent:var(--game-color); --ui-teal:var(--game-color);
+  --ui-ink:var(--game-ink); --ui-muted:var(--game-muted);
+  --surface:var(--game-paper); --text:var(--game-ink);
+}
+:root[data-period] body {
+  color:var(--game-ink);
+  background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--game-light) 75%,transparent),transparent 65%),#f7f2e6 !important;
+  background-image:radial-gradient(ellipse at 0 0,var(--game-light),transparent 65%) !important;
+}
+:root[data-period] body .kit-main>.content {
+  --accent:var(--game-color); --surface:var(--game-paper);
+  --text:var(--game-ink); --muted:var(--game-muted);
+  background:transparent;
+  border-radius:0;
+}
+
+/* Tea-stall sign paint and a restrained rickshaw-art border. */
+:root[data-period] body .kit-side {
+  background:linear-gradient(165deg,var(--game-deep),color-mix(in srgb,var(--game-color) 67%,#173a32)) !important;
+  border-right:1px solid #ffffff21;
+}
+body .kit-brand-icon { background:var(--game-sun); color:var(--game-deep); box-shadow:0 3px 0 #0002; }
+body .kit-brand { margin-bottom:26px; }
+body .kit-side-item { min-height:48px; padding:10px 14px; font-size:14px; }
+:root[data-period] body .kit-side-item.is-active {
+  background:#ffffff24 !important;
+  border-left-color:var(--game-sun);
+  box-shadow:inset 0 0 0 1px #ffffff26;
+}
+body .kit-side-item.is-active .icon { color:var(--game-sun); }
+:root[data-period] body :is(.kit-top,.kit-tabs) { background:#fffcf4 !important; border-color:color-mix(in srgb,var(--game-color) 22%,#d3d5c2); }
+body .kit-top { border-top:3px solid var(--game-color); }
+body .kit-title strong { color:var(--game-color) !important; }
+body .kit-title small { font-size:11px; }
+body :is(.kit-pill,.mama-home,.global-controls button) {
+  min-height:44px; min-width:44px;
+  border-radius:12px;
+  border-color:color-mix(in srgb,var(--game-color) 35%,#d4d8c6);
+}
+body .global-controls button { background:#fffdf7; color:var(--game-color); font-weight:600; }
+body .global-controls .global-end { background:#fff0eb; border-color:#e1b3a8; color:#a9362c; }
+:root[data-period] body .kit-tabs .kit-tab.is-active {
+  background:var(--game-light) !important;
+  color:var(--game-color) !important;
+  box-shadow:inset 0 3px var(--game-color) !important;
+}
+:root[data-period] body .kit-tabs .kit-tab.is-active :is(span,svg) { color:var(--game-color) !important; }
+body .kit-tab.is-active::after { background:var(--game-color); }
+
+/* Compact, colorful headers. Existing illustrations retain their full color. */
+:root[data-period] body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero,.hero,.kd-hero,.fib-hero,.dh-hero,.table-hero) {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(115deg,var(--game-deep),var(--game-color)) !important;
+  color:#fff8df !important;
+  border:1px solid color-mix(in srgb,var(--game-color) 70%,#fff) !important;
+  border-radius:20px;
+  box-shadow:0 8px 24px color-mix(in srgb,var(--game-color) 14%,transparent) !important;
+}
+:root[data-period] body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero,.hero,.kd-hero,.fib-hero,.dh-hero,.table-hero)::before {
+  content:''; position:absolute; left:0; right:0; top:0; height:4px; z-index:2;
+  background:repeating-linear-gradient(90deg,#f6bd43 0 20px,#ec7354 20px 40px,#64c3a4 40px 60px,#fff3d2 60px 80px);
+  pointer-events:none;
+}
+:root[data-period] body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero,.hero,.kd-hero,.fib-hero,.dh-hero,.table-hero) :is(h1,h2,em,.cr) {
+  color:#fff8df !important;
+  background:transparent !important;
+  -webkit-text-fill-color:#fff8df;
+  text-shadow:none !important;
+}
+:root[data-period] body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero,.hero,.kd-hero,.fib-hero,.dh-hero,.table-hero) :is(p,small,.eyebrow,.dh-eyebrow,.kd-kicker) { color:#fff8e9 !important; }
+:root[data-period] body .content .hero .hero-copy p { color:#fff8e9 !important; }
+body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero)::after { opacity:.12; filter:brightness(0) invert(1); }
+body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero) { min-height:132px; padding:22px 24px; }
+body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero) h1 { font-size:clamp(28px,4vw,38px); line-height:1.35; }
+body .page-head h1 { color:var(--game-color) !important; }
+body .content .page-head .eyebrow { display:none; }
+
+/* Setup cards: warm paper with mint, mango and sky accents. */
+:root[data-period] body .content :is(.panel,.lamp-panel,.ludo-panel,.cr-panel,.dt-panel,.tg-panel,.dh-card,.ol-card,.pk-panel,.bag-panel,.du-panel) {
+  background:var(--game-paper) !important;
+  border:1px solid color-mix(in srgb,var(--game-color) 25%,#d5d9c5) !important;
+  border-radius:16px;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--game-color) 8%,transparent) !important;
+}
+:root[data-period] body:not(.viewport-game):not(.table-playing) .content>:is(.lamp-panel,.ludo-panel,.cr-panel,.dt-panel,.tg-panel):nth-of-type(3n+1) { background:#fff0d5 !important; }
+:root[data-period] body:not(.viewport-game):not(.table-playing) .content>:is(.lamp-panel,.ludo-panel,.cr-panel,.dt-panel,.tg-panel):nth-of-type(3n+2) { background:#e7f4e8 !important; }
+:root[data-period] body:not(.viewport-game):not(.table-playing) .content>:is(.lamp-panel,.ludo-panel,.cr-panel,.dt-panel,.tg-panel):nth-of-type(3n) { background:#eaf1ff !important; }
+body .content :is(.ludo-panel,.cr-panel,.dt-panel,.tg-panel,.lamp-panel)>h2 { font-size:15px; line-height:1.5; margin-bottom:12px; }
+body .content :is(.ludo-seg,.cr-seg,.dt-seg,.tg-seg,.lamp-seg,.du-seg,.rs-seg,.fib-count) { padding:4px; gap:5px; background:color-mix(in srgb,var(--game-color) 12%,#fffdf5); border:1px solid color-mix(in srgb,var(--game-color) 20%,#d7dcc8); border-radius:13px; }
+
+/* Buttons share clear size, hierarchy, selection, disabled and focus states. */
+:root[data-period] body :is(.content,.dialog,.room-dialog,.app-menu-dialog,.room-menu-items,.app-menu-items) .btn {
+  min-height:48px;
+  padding:11px 18px;
+  border-radius:12px !important;
+  font-size:15px !important;
+  font-weight:600;
+  line-height:1.45;
+  gap:9px;
+  transition:background-color .16s,border-color .16s,box-shadow .16s,transform .12s;
+}
+:root[data-period] body :is(.content,.dialog,.room-dialog,.app-menu-dialog) .btn.primary {
+  background:linear-gradient(180deg,var(--game-color),color-mix(in srgb,var(--game-color) 88%,var(--game-deep))) !important;
+  color:#fff !important;
+  border:1px solid var(--game-color) !important;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--game-color) 78%,#162b24),inset 0 1px #ffffff38 !important;
+}
+:root[data-period] body :is(.content,.dialog,.room-dialog,.app-menu-dialog) .btn.primary .icon { color:#fff !important; }
+:root[data-period] body :is(.content,.dialog,.room-dialog,.app-menu-dialog,.app-menu-items,.room-menu-items) .btn.secondary {
+  background:var(--game-light) !important;
+  color:var(--game-deep) !important;
+  border:1px solid color-mix(in srgb,var(--game-color) 42%,#d1d7c3) !important;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--game-color) 18%,#d1d7c3) !important;
+}
+:root[data-period] body .content .btn.text { color:var(--game-color) !important; background:transparent; }
+:root[data-period] body :is(.content,.dialog,.room-dialog) .btn:is(.danger,.wrong-btn) { color:#a52d2b !important; background:#ffe8e1 !important; border-color:#d89c8c !important; }
+:root[data-period] body .content .btn.right-btn { background:#08764e !important; border-color:#08764e !important; color:#fff !important; }
+:root[data-period] body .content :is(.ludo-seg,.cr-seg,.dt-seg,.tg-seg,.lamp-seg,.du-seg,.rs-seg,.fib-count) button,
+:root[data-period] body .content .num-row button {
+  min-height:44px; min-width:44px; padding:9px 12px;
+  border:1px solid transparent; border-radius:9px;
+  background:#fffdf5 !important; color:var(--game-ink) !important;
+  font-size:14px; font-weight:600; line-height:1.4;
+  box-shadow:none !important;
+}
+:root[data-period] body .content :is(.ludo-seg,.cr-seg,.dt-seg,.tg-seg,.lamp-seg,.du-seg,.rs-seg,.fib-count) button:is(.is-on,[aria-checked=true]),
+:root[data-period] body .content .num-row button:is(.is-on,[aria-pressed=true]) {
+  color:#fff !important; background:var(--game-color) !important;
+  border-color:var(--game-color) !important;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--game-color) 75%,#000) !important;
+}
+body .content :is(.num-row,.num-own) { border-color:color-mix(in srgb,var(--game-color) 30%,#cbd3bc); }
+:root[data-period] body :is(.content,.dialog,.room-dialog) .btn:disabled {
+  color:#6a716c !important; background:#e1e4db !important;
+  border-color:#c4cabb !important; box-shadow:none !important;
+  opacity:.78; cursor:not-allowed; filter:none;
+}
+body :is(.btn,.kit-pill,.global-controls button,.num-row button):not(:disabled):active { transform:translateY(2px); }
+body :is(.btn,.kit-pill,.global-controls button,.num-row button,.du-seg button,.ludo-seg button,.cr-seg button,.dt-seg button,.tg-seg button,.lamp-seg button,.rs-seg button):focus-visible {
+  outline:3px solid var(--game-color) !important; outline-offset:3px;
+  box-shadow:0 0 0 5px #fffaf0 !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  :root[data-period] body .content .btn.primary:not(:disabled):hover { filter:brightness(1.08); }
+  :root[data-period] body .content .btn.secondary:not(:disabled):hover { background:color-mix(in srgb,var(--game-color) 23%,#fff8e7) !important; }
+  body .content :is(.ludo-seg,.cr-seg,.dt-seg,.tg-seg,.lamp-seg,.du-seg,.rs-seg) button:not(.is-on):not([aria-checked=true]):hover { border-color:var(--game-color); }
+}
+
+/* Forms retain 16px text and existing field semantics. */
+:root[data-period] body .content input:not([type=range]):not([type=checkbox]):not([type=radio]),
+:root[data-period] body .content select {
+  background:#fffef9;
+  color:var(--game-ink);
+  border-color:color-mix(in srgb,var(--game-color) 36%,#b6c3a8) !important;
+  border-radius:11px;
+}
+body .content :is(input,select):focus-visible { outline:3px solid color-mix(in srgb,var(--game-color) 65%,#fff) !important; outline-offset:2px; }
+body .content :is(input[type=range],input[type=radio],input[type=checkbox]) { accent-color:var(--game-color); }
+body .input-wrap:focus-within { border-color:var(--game-color); box-shadow:0 0 0 3px var(--game-light); }
+
+/* Specialized choices still use the same unmistakable selected state. */
+:root[data-period] body .content [role=radio][aria-checked=true] { color:#fff !important; background:var(--game-color) !important; border-color:var(--game-color) !important; box-shadow:inset 0 0 0 1px var(--game-color),0 2px 0 color-mix(in srgb,var(--game-color) 75%,#000) !important; }
+:root[data-period] body .content [role=radio][aria-checked=true] :is(b,strong,small,span,em) { color:#fff !important; }
+body .content :is(.cg-modes,.cg-colour,.cg-levels,.pen-modes,.cpu-level,.dh-chips,.kd-levels)>button { min-height:44px; border-radius:12px; border-color:color-mix(in srgb,var(--game-color) 30%,#bcc7ac); }
+body .content .cg-modes .cg-card { background:#e8e9ff; }
+body .content .pen-modes>button { background:#e1efff; }
+body .content .kd-level.lv-easy { background:#e0f3db !important; border-color:#8abd75 !important; }
+body .content .kd-level.lv-medium { background:#fff0c3 !important; border-color:#caab53 !important; }
+body .content .kd-level.lv-hard { background:#f8e0ef !important; border-color:#c98aae !important; }
+:root[data-period] body .content .kd-level[aria-checked=true] { background:var(--game-color) !important; border-color:var(--game-color) !important; }
+body .content .du-cover { border:1px solid color-mix(in srgb,var(--game-color) 40%,#fff); background:var(--game-color); box-shadow:0 6px 18px color-mix(in srgb,var(--game-color) 18%,transparent); }
+body .content .du-cover h1 { background:var(--game-color); }
+:root[data-period] body.room-page .btn { min-height:48px; padding:11px 18px; border-radius:12px; font-size:15px; font-weight:600; line-height:1.45; }
+:root[data-period] body.room-page .btn.primary { background:var(--game-color) !important; color:#fff !important; border-color:var(--game-color) !important; box-shadow:0 3px 0 var(--game-deep); }
+:root[data-period] body.room-page .btn.secondary { background:var(--game-light) !important; color:var(--game-deep) !important; border-color:color-mix(in srgb,var(--game-color) 40%,#c9d1bc) !important; }
+body.room-page :is(.room-welcome,.room-lobby-hero) h1 { color:var(--game-color); }
+body.room-page .panel { background:#fffaf0; border-color:color-mix(in srgb,var(--game-color) 30%,#c9d1bc); border-radius:18px; }
+body.room-page .room-header { border-bottom:2px solid var(--game-color); }
+
+/* Restore colorful difficulty cards rather than one shared beige swatch. */
+body .content .fib-level.l1 { --lv:#087f5b !important; background:#dff4df; }
+body .content .fib-level.l2 { --lv:#2166b3 !important; background:#e0efff; }
+body .content .fib-level.l3 { --lv:#a25f00 !important; background:#fff0c4; }
+body .content .fib-level.l4 { --lv:#8a40a6 !important; background:#f6dff9; }
+:root[data-period] body .content .fib-level.is-on { background:var(--lv) !important; color:#fff !important; border-color:var(--lv) !important; box-shadow:0 3px 0 color-mix(in srgb,var(--lv) 75%,#000) !important; }
+:root[data-period] body .content .fib-level.is-on :is(b,small,em,i,.fib-num) { color:#fff !important; }
+body .content .fib-modes>button { background:var(--game-light); border-color:#91bcb0; border-radius:14px; }
+:root[data-period] body .content .fib-modes>button[aria-checked=true] { color:#fff !important; background:var(--game-color) !important; border-color:var(--game-color) !important; }
+:root[data-period] body .content .fib-modes>button[aria-checked=true] :is(b,small) { color:#fff !important; }
+body .content .fib-setup>li { border-color:#b8d4c3; border-radius:16px; background:#fffaf0; }
+body .content .fib-setup>li:nth-child(2) { background:#edf1ff; }
+body .content .fib-setup>li:nth-child(3) { background:#fff0d7; }
+
+/* Feedback, result sheets and the surrounding table. Board hit areas do not move. */
+body :is(.dialog,.room-dialog,.rank-sheet,.score-sheet) { border-color:color-mix(in srgb,var(--game-color) 35%,#d9d7bd); background:#fffcf3; border-radius:20px; }
+body :is(.dialog-mark,.step-icon,.role-orb) { color:var(--game-color); background:var(--game-light); border-color:color-mix(in srgb,var(--game-color) 30%,#fff); }
+body .quote-card { border-left-color:var(--game-second); background:#fff1d8; }
+body .rank-table thead th { background:var(--game-light); color:var(--game-deep); }
+body .rank-table tr.leader { background:#fff0c9; }
+body .rank-table tr.leader .rank-no { background:var(--game-color); color:#fff4ce; border-color:var(--game-color); }
+body :is(.board-wrap,.cr-board-wrap,.tg-ground,.dt-paper,.bench-wrap,#pool) { box-shadow:0 8px 24px color-mix(in srgb,var(--game-deep) 23%,transparent); }
+body :is(.du-seat,.tg-seat,.cr-seat).is-on { border-color:var(--game-color); box-shadow:0 0 0 2px var(--game-light); }
+body .table-ledger article.active { background:#fff0cd; border-color:#b87916; }
+body .online-invite { border-color:color-mix(in srgb,var(--game-color) 35%,#c4d5b3); background:var(--game-light); }
+body .content .room-code b { color:var(--game-color); border-color:color-mix(in srgb,var(--game-color) 35%,#c4d5b3); }
+
+/* Bounded play screens keep their existing layout budgets. */
+:root[data-period] body:is(.viewport-game,.table-playing,.pen-playing,.spy-playing,.mafia-host-playing,.question-playing,.private-playing,.chit-playing) .content .btn { min-height:44px; padding:8px 12px; font-size:14px !important; }
+@media(max-width:700px) {
+  body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero) { min-height:112px; padding:18px; border-radius:16px; }
+  body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero) h1 { font-size:28px; }
+  body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero) p { font-size:12px; line-height:1.6; }
+  :root[data-period] body .content :is(.ludo-seg,.cr-seg,.dt-seg,.tg-seg,.lamp-seg,.du-seg,.rs-seg) button { padding:8px 6px; font-size:13px; overflow-wrap:anywhere; }
+  body .kit-top { border-top-width:2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body :is(.btn,.kit-pill,.global-controls button,.num-row button) { transition:none; }
+}

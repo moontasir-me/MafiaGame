@@ -193,5 +193,35 @@
         "bytes": 30564
       }
     }
+  },
+  "katakuti": {
+    "source": "design/make-covers.py",
+    "assets": {
+      "cover-art.webp": {
+        "width": 1200,
+        "height": 800,
+        "bytes": 134172
+      },
+      "cover-tile.webp": {
+        "width": 600,
+        "height": 400,
+        "bytes": 49704
+      }
+    }
+  },
+  "pool": {
+    "source": "design/make-covers.py",
+    "assets": {
+      "cover-art.webp": {
+        "width": 1200,
+        "height": 800,
+        "bytes": 133794
+      },
+      "cover-tile.webp": {
+        "width": 600,
+        "height": 400,
+        "bytes": 48696
+      }
+    }
   }
 }

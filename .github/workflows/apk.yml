@@ -1,10 +1,9 @@
-# Builds the Android app on every push to main and puts it at one fixed link:
+# Not part of the release any more: the site runs on Vercel. Start this by hand
+# (Actions → Android APK → Run workflow) only if an Android build is wanted. It replaces:
 #   https://github.com/moontasir-me/MafiaGame/releases/download/apk-latest/Shitolpati.apk
 # The previous APK is deleted first, so only the newest one is ever stored.
 name: Android APK
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write

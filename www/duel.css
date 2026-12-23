@@ -1,0 +1,26 @@
+/* Shared look of the two-player games: one cover, one panel, one row of players. */
+.du-content{max-width:1100px;margin:auto}
+.du-cover{position:relative;max-width:560px;margin:0 auto 14px;border-radius:20px;overflow:hidden;background:var(--world-dark);box-shadow:0 8px 22px #0002}
+.du-cover img{display:block;width:100%;height:clamp(150px,30vh,280px);object-fit:cover}
+:root[data-period] .content .du-cover h1,.du-content .du-cover h1{margin:0;padding:10px 16px 12px;text-align:center;color:#fff6df!important;font-size:clamp(23px,5vw,32px);line-height:1.4}
+.du-panel{display:grid;gap:12px;max-width:560px;margin:auto;padding:16px;border:1px solid var(--border);border-radius:20px;background:var(--surface)}
+.du-panel .btn{margin:0}
+.du-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:13px;background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+.du-seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:4px 6px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
+.du-seg button[aria-checked=true]{background:var(--accent)!important;color:#fff!important;font-weight:600}
+.du-seg svg{width:22px;height:22px}
+.du-names{display:grid;gap:8px}
+.du-name{display:flex;align-items:center;gap:10px}.du-name>:first-child{flex:none;width:30px;height:30px}
+.du-name input{flex:1;min-width:0;min-height:48px;padding:8px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;color:#22302a;font:inherit;font-size:16px}
+.du-seats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.du-seat{display:grid;align-content:center;gap:3px;min-width:0;min-height:56px;padding:7px 11px;border:2px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+.du-seat:last-child{text-align:right;justify-items:end}
+.du-seat b{max-width:100%;overflow:hidden;font-size:14px;line-height:1.45;white-space:nowrap;text-overflow:ellipsis}
+.du-seat.is-on,.du-seat.is-won{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.du-table{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;margin:auto}
+.du-over{width:min(100%,460px);text-align:center;animation:du-in .35s ease-out}
+.du-over h2{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:22px;color:var(--text)}.du-over h2 .icon{width:26px;height:26px;color:#c8952f}
+.du-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}.du-actions .btn{width:100%;margin:0}.du-actions p{margin:0;font-size:13px}
+@keyframes du-in{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){.du-playing .kit-main>.content{padding:10px 8px!important}}
+@media(prefers-reduced-motion:reduce){.du-over{animation:none}}

@@ -60,9 +60,9 @@ export const currentRoomLink=code=>onlineRoomLink(API_BASE||location.origin,loca
 /* Waiting room. */
 export function onlineLobby({ code, members, me, host, min = 2, max = 4, title = '' }) {
   return `<section class="ol-card ol-lobby"><span class="ol-eyebrow">${esc(title)}</span>
-  <div class="otp otp-show" aria-label="ঘরের কোড ${esc(code)}">${[...code].map(c => `<b>${esc(c)}</b>`).join('')}</div>
+  <div class="otp otp-show" data-no-translate aria-label="ঘরের কোড ${esc(code)}">${[...code].map(c => `<b>${esc(c)}</b>`).join('')}</div>
   ${roomInvite(code)}<button type="button" class="ol-link" data-ol="share">কোড শেয়ার করুন</button>
-  <ul class="ol-members">${members.map((n, i) => `<li><span class="ol-face">${esc(n.charAt(0))}</span>${esc(n)}${i === 0 ? '<small>ঘর খুলেছেন</small>' : ''}${i === me ? '<small>আপনি</small>' : ''}</li>`).join('')}${members.length < max ? `<li class="ol-empty">অপেক্ষা… (${members.length}/${max})</li>` : ''}</ul>
+  <ul class="ol-members">${members.map((n, i) => `<li><span class="ol-face">${esc(n.charAt(0))}</span><span data-no-translate>${esc(n)}</span>${i === 0 ? '<small>ঘর খুলেছেন</small>' : ''}${i === me ? '<small>আপনি</small>' : ''}</li>`).join('')}${members.length < max ? `<li class="ol-empty">অপেক্ষা… (${members.length}/${max})</li>` : ''}</ul>
   ${host ? `<button type="button" class="btn primary wide" data-ol="start" ${members.length < min ? 'disabled' : ''}>${members.length < min ? 'আরেকজনের অপেক্ষা…' : 'খেলা শুরু'}</button>` : '<p class="ol-note">ঘর যিনি খুলেছেন তিনি শুরু করবেন।</p>'}
   <button type="button" class="btn text wide" data-ol="leave">ঘর ছেড়ে দিন</button></section>`;
 }

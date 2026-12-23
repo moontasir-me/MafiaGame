@@ -1,0 +1,23 @@
+/* কাটাকুটি: ballpoint on a page of a school exercise book. */
+:root[data-theme][data-universe=katakuti]{--bg:#e9eef6;--surface:#fffefa;--border:#c9d4e4;--text:#22304a;--muted:#5b6880;--accent:#2f5da8;--world-dark:#24406f;--world-accent:#e7b23c;--world-mid:#d9e3f2;--world-light:#fffefa}
+:root[data-universe=katakuti] body{background:#e9eef6}
+.katakuti-page .btn.primary{background:#2f5da8!important;border-color:#264d8d!important;color:#fff!important}
+.kk-mark{display:block;overflow:visible;fill:none;stroke:#2456b8;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}.kk-mark.side-1{stroke:#cf3a35}
+.du-seg button[aria-checked=true] .kk-mark{stroke:#fff}
+.kk-hand{display:flex;gap:5px}.kk-hand .kk-mark{width:20px;height:20px;stroke-width:13}.kk-hand .is-empty{opacity:.16}
+.kk-page{box-sizing:border-box;width:min(100%,520px,calc(100svh - 300px));min-width:min(100%,270px);aspect-ratio:1;padding:5% 5% 5% 11%;border-radius:8px 16px 16px 8px;background:linear-gradient(90deg,transparent 7%,#e58a86 7% calc(7% + 2px),transparent calc(7% + 2px)),repeating-linear-gradient(#fffefa 0 calc(6.25% - 1px),#c5d8ee calc(6.25% - 1px) 6.25%);box-shadow:0 2px 0 #cdd6e2,0 5px 0 #fff,0 7px 0 #cdd6e2,0 16px 28px #2a3f6630}
+.kk-grid{position:relative;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));width:100%;height:100%}
+.kk-lines,.kk-strike{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:#3a4356;stroke-width:4.5;stroke-linecap:round}
+.kk-strike{stroke-width:9;stroke:#2456b8;opacity:.85}.kk-strike.side-1{stroke:#cf3a35}
+.kk-cell{position:relative;display:grid;place-items:center;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.kk-cell:disabled{cursor:default;opacity:1!important}
+.kk-cell .kk-mark{grid-area:1/1;width:66%;height:66%}
+.kk-cell .is-ghost{opacity:0}
+.kk-cell:focus-visible{outline:3px solid #e7b23c;outline-offset:-6px;border-radius:12px}.kk-cell:focus-visible .is-ghost{opacity:.25}
+@media(hover:hover){.kk-cell:hover .is-ghost{opacity:.25}}
+.kk-cell .is-old{opacity:.32;stroke-dasharray:.07 .07}
+.kk-cell .is-new path,.kk-strike path{stroke-dasharray:1;animation:kk-write .28s ease-out both}.kk-cell .is-new path+path{animation-delay:.18s}.kk-strike path{animation-duration:.5s;animation-delay:.25s}
+.kk-cell .is-gone{animation:kk-rub .45s ease-in both}
+@keyframes kk-write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes kk-rub{from{opacity:.4}to{opacity:0;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.kk-cell .is-new path,.kk-strike path,.kk-cell .is-gone{animation:none}.kk-cell .is-gone{opacity:0}}

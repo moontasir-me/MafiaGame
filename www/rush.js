@@ -42,7 +42,7 @@ function entry() {
   <button type="button" class="btn secondary wide" data-action="join" disabled>Join</button></section>`;
 }
 function offlineEntry() {
-  return `<header class="rs-head"><img src="${ART}" alt="" width="640" height="420"><div><h1>Colour Rush</h1><p>People and computers at one table. Match the colour or the symbol and empty your hand first.</p></div></header>
+  return `<header class="rs-head"><img src="${ART}" alt="" width="640" height="420"><div><h1>Colour Rush</h1><p>Match colour or symbol. Empty your hand first.</p></div></header>
   <section class="rs-panel"><h2>Rules</h2><div class="rs-seg" role="radiogroup">${Object.entries(RULES).map(([k, l]) => `<button type="button" role="radio" aria-checked="${rule === k}" class="${rule === k ? 'is-on' : ''}" data-action="rule" data-id="${k}"><b>${l}</b><small>${k === 'classic' ? 'The familiar game' : 'Stacking draws, swaps, knock-outs'}</small></button>`).join('')}</div></section>
   <section class="rs-panel"><h2>Your table</h2>${mixedControls({humans:people,bots:computers,minBots:0,english:true,prefix:'offline-'})}${Array.from({length:people},(_,i)=>`<label class="mixed-name">Player ${i+1}<input data-local-name="${i}" maxlength="20" autocomplete="off" value="${esc(localNames[i])}" placeholder="Player ${i+1} name"></label>`).join('')}<p class="mixed-seat-note">${people>1?'Pass the phone at each human turn. Hands stay hidden until the next player is ready.':'Your hand stays on this phone. Computers take their own turns.'}</p></section>
   ${button('Deal the cards', 'deal', 'primary wide rs-deal', 'play')}`;
@@ -50,7 +50,7 @@ function offlineEntry() {
 function lobby() {
   const o = online;
   return `<section class="ol-card ol-lobby"><span class="ol-eyebrow">Colour Rush · ${RULES[o.rule] || 'Classic'}</span>
-  <div class="otp otp-show" aria-label="Room code ${esc(o.code)}">${[...o.code].map(c => `<b>${esc(c)}</b>`).join('')}</div>
+  <div class="otp otp-show" data-no-translate aria-label="Room code ${esc(o.code)}">${[...o.code].map(c => `<b>${esc(c)}</b>`).join('')}</div>
   ${roomInvite(o.code)}<button type="button" class="ol-link" data-action="share">Share the code</button>
   <ul class="ol-members">${o.members.map((n, i) => `<li><span class="ol-face">${esc(n.charAt(0))}</span>${esc(n)}${i === 0 ? '<small>host</small>' : ''}${i === o.me ? '<small>you</small>' : ''}</li>`).join('')}<li class="ol-empty">${o.members.length}/20 players</li></ul>
   ${o.host ? button(o.members.length < 2 ? 'Waiting for players…' : `Deal to ${o.members.length} players`, 'start', 'primary wide', 'play', o.members.length < 2 ? 'disabled' : '') : '<p class="ol-note">The host will start the game.</p>'}

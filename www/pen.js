@@ -299,7 +299,7 @@ function onlineSetup() {
 function setup() {
   if (ONLINE) return online ? onlineLobby({ code: online.code, members: online.members, me: online.me, host: online.host, min: 2, max: 4, title: 'পেন ফাইট · অনলাইন ঘর' }) : onlineSetup();
   const need = vsCpu() ? 1 : 2, room = s.players.length < 4, ready = humans().length >= need;
-  return `<header class="pen-head"><img src="assets/pen/cover-tile.webp" alt="" width="640" height="420"><div><h1>পেন ফাইট</h1><p>বেঞ্চে কলম টোকা দিয়ে অন্যের কলম ফেলে দিন। শেষ পর্যন্ত যার কলম টিকে থাকে, রাউন্ড তার।</p></div></header>
+  return `<header class="pen-head"><img src="assets/pen/cover-tile.webp" alt="" width="640" height="420"><div><h1>পেন ফাইট</h1><p>টোকা দিন, অন্যের কলম ফেলুন।</p></div></header>
   <ol class="pen-steps">
   <li><h2><i>১</i>কার সাথে খেলবেন?</h2><div class="pen-modes" role="radiogroup" aria-label="কার সাথে খেলবেন">
    <button type="button" role="radio" aria-checked="${vsCpu()}" class="${vsCpu() ? 'is-on' : ''}" data-action="mode" data-id="cpu">${icon('person')}<b>কম্পিউটারের সাথে</b><small>বন্ধুদেরও যোগ করতে পারেন</small></button>

@@ -1,0 +1,464 @@
+/* Tong Atelier — a presentation layer, deliberately independent of game logic.
+   Local artwork, paper, tea-green ink and quiet brass. */
+body.village-home {
+  --tong-paper: #f7f2e7;
+  --tong-ink: #203e35;
+  --tong-muted: #687267;
+  --tong-line: #d8d8c9;
+  --tong-brass: #c5a568;
+  --tong-ease: cubic-bezier(.22, 1, .36, 1);
+  --home-ink: var(--tong-ink);
+  --home-muted: var(--tong-muted);
+  --home-accent: #315c49;
+  color: var(--tong-ink);
+  background: var(--tong-paper);
+}
+html:has(body.village-home) { background: #f7f2e7; color-scheme: light; scroll-behavior: smooth; }
+:root[data-period] body.village-home { background: var(--tong-paper); }
+body.village-home .night {
+  background: url('assets/ui/weave.svg') repeat !important;
+  background-size: 240px !important;
+  opacity: .07;
+}
+body.village-home .night::before { display: none; }
+body.village-home .games-shell {
+  width: min(100%, 1280px);
+  max-width: 1280px;
+  padding: calc(25px + env(safe-area-inset-top)) 56px calc(20px + env(safe-area-inset-bottom));
+}
+body.village-home .games-header {
+  padding: 0 0 24px !important;
+  margin: 0;
+  gap: 20px;
+  border: 0;
+  border-bottom: 1px solid var(--tong-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  flex-wrap: nowrap;
+}
+body.village-home .games-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 25px !important;
+  letter-spacing: -.6px;
+}
+body.village-home .brand-label { line-height: 1.3; }
+.tong-brand-caption {
+  display: block;
+  margin-top: 6px;
+  font: 400 9px/1.3 Poppins, sans-serif;
+  letter-spacing: 2.25px;
+  color: #737967;
+}
+.tong-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  border: 1px solid #b8bd9e;
+  border-radius: 50%;
+  color: #315744;
+}
+.tong-brand-mark svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+body.village-home .brand-dot { display: none; }
+body.village-home .home-actions { gap: 12px; }
+body.village-home .global-controls button {
+  min-height: 42px;
+  min-width: 42px;
+  border-color: var(--tong-line);
+  background: transparent;
+  color: var(--tong-ink);
+  border-radius: 50%;
+  font-size: 10px;
+}
+body.village-home .profile-pill {
+  min-height: 44px;
+  padding: 5px 12px 5px 5px;
+  border-color: var(--tong-line) !important;
+  background: #fffcf3 !important;
+  box-shadow: none;
+}
+body.village-home .profile-face { background: #e9e7d5 !important; border: 0; color: var(--tong-ink) !important; }
+body.village-home .profile-pill #profile-label { font-size: 12px; }
+body.village-home .home-hero.tong-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 0;
+  min-height: 260px;
+  margin: 28px 0 30px;
+  padding: 24px 36px 0;
+  border: 1px solid #54715b;
+  border-radius: 20px;
+  background: #183c32 !important;
+  box-shadow: 0 18px 40px #183c3210;
+  overflow: hidden;
+}
+body.village-home .tong-hero::before {
+  height: 5px;
+  border: 0;
+  background: repeating-linear-gradient(90deg, #c5a568 0 28px, #4e6950 28px 56px);
+  opacity: .8;
+}
+:root[data-period] body.village-home .tong-hero::after {
+  inset: 0 0 0 auto;
+  width: 57%;
+  background: linear-gradient(90deg, #183c32, #183c3210 55%), linear-gradient(0deg, #132b2659, #183c3225), url('assets/tong/village-night.webp') center / cover;
+  opacity: .88;
+  transition: opacity .5s ease;
+}
+:root[data-period=day] body.village-home .tong-hero::after {
+  background: linear-gradient(90deg, #183c32, #183c3208 60%), linear-gradient(0deg, #183c3238, #183c3208), url('assets/tong/village-day.webp') center / cover;
+}
+body.village-home .tong-copy { align-self: center; padding: 0 0 24px; }
+.tong-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px !important;
+  color: #d9c394;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: .9px;
+}
+.tong-eyebrow::before { content: ''; width: 22px; height: 1px; background: #c5a568; }
+.tong-title {
+  margin: 0 0 15px;
+  color: #fff5dc;
+  font-family: 'Li Ador Noirrit', 'Noto Sans Bengali', serif;
+  font-size: clamp(36px, 4.2vw, 58px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -1.2px;
+}
+.tong-title em { display: block; color: #e5c58c; font-style: normal; }
+.tong-description { max-width: 36ch; color: #d4dfcd; font-size: 13px; line-height: 1.9; }
+body.village-home .tea-question {
+  margin: 23px 0 0;
+  padding: 9px 15px;
+  max-width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #fff4da !important;
+  border: 1px solid #82916a;
+  border-radius: 4px 12px 12px 12px;
+  background: #2c4d3b !important;
+  box-shadow: none;
+}
+body.village-home .tea-question::after { display: none; }
+body.village-home .lantern-tip {
+  margin: 10px 0 0 !important;
+  color: #c6d4bd !important;
+  font-size: 10px !important;
+  font-weight: 400;
+  line-height: 1.7 !important;
+}
+body.village-home .tea-hint {
+  margin: 5px 0 0 !important;
+  max-width: 39ch;
+  color: #c6d4bd !important;
+  font-size: 10px !important;
+  line-height: 1.7 !important;
+}
+body.village-home .tea-stage { width: 165px; margin-right: 6px; }
+body.village-home .tea-sprite { filter: drop-shadow(0 12px 16px #061c2280); }
+.tong-hero-stamp {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #d4ddbe66;
+  border-radius: 30px;
+  background: #173b32b3;
+  color: #f1e4c4;
+  font-size: 10px;
+}
+.tong-hero-stamp::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #dfc68d; box-shadow: 0 0 9px #dfc68d80; }
+.tong-library-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 22px; }
+body.village-home .library-heading { display: block; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent !important; }
+.tong-section-kicker { display: block; margin-bottom: 4px; color: #7b7b62; font: 400 9px/1.6 Poppins, sans-serif; letter-spacing: 2px; }
+body.village-home .library-heading h1 { margin: 0; padding: 0; border: 0; background: transparent !important; box-shadow: none; font-size: 29px; font-weight: 600; letter-spacing: -.5px; color: var(--tong-ink); }
+body.village-home .play-switch {
+  display: grid;
+  flex: 0 0 350px;
+  width: 350px;
+  padding: 4px;
+  margin: 0;
+  gap: 3px;
+  border: 1px solid #cdcfbe;
+  border-radius: 12px;
+  background: #eeeddf !important;
+}
+body.village-home .play-switch button { min-height: 52px; padding: 7px 13px; border-radius: 9px; }
+body.village-home .play-switch b { font-size: 13px; }
+body.village-home .play-switch small { font-size: 9px; }
+:root[data-light] body.village-home .play-switch button.is-on { background: #254d3e !important; color: #fff6df !important; box-shadow: 0 2px 5px #183c321c; }
+.tong-browse { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--tong-line); }
+.tong-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.tong-filter { min-height: 38px; padding: 7px 15px; border: 1px solid transparent; border-radius: 30px; background: transparent; color: #5e695b; font: inherit; font-size: 12px; cursor: pointer; transition: background-color .2s, color .2s; }
+.tong-filter[aria-pressed=true] { border-color: #ced2bc; background: #e8ebdd; color: #254d3e; }
+.tong-filter:hover { background: #e8ebdd; color: #254d3e; }
+.tong-search { display: flex; align-items: center; gap: 9px; width: 230px; padding: 0 12px; border: 1px solid var(--tong-line); border-radius: 9px; color: #727b68; background: #fffdf5; }
+.tong-search svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.tong-search input { width: 100%; min-width: 0; min-height: 39px; padding: 8px 0; border: 0; border-radius: 0; background: transparent; color: #203e35; font: inherit; font-size: 11px; outline-offset: 5px; }
+.tong-search input::placeholder { color: #727b68; opacity: 1; }
+.tong-search:focus-within { border-color: #657e59; }
+.tong-results { margin: -9px 0 18px; color: #687267; font-size: 11px; }
+.tong-results:empty { display: none; }
+:root[data-light] body.village-home .game-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px !important;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  counter-reset: tong-game;
+}
+body.village-home .showcase-slot { display: flex; padding: 0; counter-increment: tong-game; }
+body.village-home .showcase-slot[hidden] { display: none; }
+body.village-home .showcase-slot::after { display: none; }
+:root[data-period] body.village-home .game-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid #d3d3bf !important;
+  border-radius: 13px;
+  background: #fffdf5 !important;
+  color: #203e35 !important;
+  box-shadow: 0 3px 4px #34402b03;
+  transform: none;
+  overflow: hidden;
+  transition: transform .32s var(--tong-ease), box-shadow .32s var(--tong-ease), border-color .25s;
+}
+body.village-home .game-tile::before { display: none; }
+body.village-home .game-tile::after {
+  content: none;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #fff5dd88;
+  border-radius: 50%;
+  background: #fffaf1eb;
+  color: #294c3b;
+  font: 16px/1 Poppins, sans-serif;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity .25s, transform .3s var(--tong-ease);
+}
+body.village-home .game-tile .tile-art { aspect-ratio: 3/2; border: 0; border-radius: 7px; background: #e5dfc9; box-shadow: none; }
+body.village-home .game-tile .tile-art img { object-fit: cover !important; border-radius: 7px; transition: transform .6s var(--tong-ease); }
+body.village-home .game-tile .tile-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 97px;
+  padding: 15px 7px 7px !important;
+  background: #fffdf5 !important;
+  color: #203e35 !important;
+}
+body.village-home .game-tile .tile-copy h2 { max-width: 100%; margin: 0; font-size: 17px !important; font-weight: 600; letter-spacing: -.3px; line-height: 1.55; color: #203e35 !important; }
+body.village-home .game-tile .tile-players {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 25px;
+  padding: 0;
+  margin-top: auto;
+  border: 0;
+  background: transparent !important;
+  color: #64705f !important;
+  font-size: 11px;
+}
+body.village-home .tile-players svg { width: 14px; height: 14px; }
+body.village-home .tile-copy::after { content: none; position: absolute; right: 6px; bottom: 11px; color: #8a8d75; font: 9px/1 Poppins, sans-serif; letter-spacing: 1px; }
+body.village-home .game-tile .tile-badge { margin: 0; padding: 3px 7px; color: #36583e !important; background: #e9ecdf; border-radius: 4px; font-size: 9px; }
+body.village-home .game-tile.is-off { opacity: .52; }
+body.village-home .game-tile:not(.is-off):focus-visible { outline: 3px solid #947039 !important; outline-offset: 4px; }
+.tong-empty { padding: 36px 20px; text-align: center; border: 1px dashed #bcc3aa; border-radius: 14px; color: #52654e; font-size: 14px; }
+.tong-empty[hidden], .tong-browse[hidden] { display: none; }
+body.village-home footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 25px 0 5px; margin-top: 42px; border-top: 1px solid var(--tong-line); color: #737b68; font-size: 10px; text-align: left; }
+.tong-footer-note { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #4d6653; }
+.tong-footer-note::before { content: '✳'; font-size: 20px; color: #9c7e46; }
+body.village-home .home-dialog { color: #203e35; border-color: #d3d3bf; background: #fffdf5; box-shadow: 0 30px 90px #132e3440; }
+body.village-home .home-save { background: #254d3e; color: #fff6df; }
+body.village-home .profile-menu { border-color: #d3d3bf !important; border-radius: 13px; box-shadow: 0 15px 45px #173b3221; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-period] body.village-home .game-tile:not(.is-off):hover { transform: translateY(-5px); border-color: #a5b393 !important; box-shadow: 0 12px 25px #254d3e12; }
+  :root[data-period] body.village-home .game-tile:not(.is-off):hover :is(h2, .tile-copy) { background: #fffdf5 !important; color: #203e35 !important; }
+  body.village-home .game-tile:not(.is-off):hover .tile-art img { transform: scale(1.035) !important; }
+  body.village-home .game-tile:not(.is-off):hover::after { opacity: 1; transform: none; }
+}
+body.village-home .game-tile:focus-visible::after { opacity: 1; transform: none; }
+@keyframes tong-rise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .tong-copy > .tong-eyebrow { animation: tong-rise .7s var(--tong-ease) both; }
+  .tong-title { animation: tong-rise .8s .08s var(--tong-ease) both; }
+  .tong-description { animation: tong-rise .8s .16s var(--tong-ease) both; }
+  .tong-reveal { animation: tong-rise .65s var(--tong-ease) both; animation-delay: var(--tong-delay, 0ms); }
+}
+@media (min-width: 1440px) { body.village-home .home-hero.tong-hero { min-height: 260px; } }
+@media (max-width: 1050px) {
+  body.village-home .games-shell { padding-inline: 32px; }
+  body.village-home .home-hero.tong-hero { min-height: 260px; padding: 24px 28px 0; }
+  body.village-home .tea-stage { width: 165px; margin-right: 0; }
+  :root[data-light] body.village-home .game-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px !important; }
+}
+@media (max-width: 700px) {
+  body.village-home .games-shell { padding: calc(18px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom)); }
+  body.village-home .games-header { gap: 10px; padding-bottom: 18px !important; }
+  body.village-home .games-brand { gap: 9px; font-size: 19px !important; }
+  .tong-brand-mark { width: 36px; height: 36px; }
+  .tong-brand-mark svg { width: 24px; height: 24px; }
+  .tong-brand-caption { font-size: 7px; letter-spacing: 1.2px; margin-top: 5px; }
+  body.village-home .home-actions { gap: 7px; }
+  body.village-home .global-controls button { min-width: 36px; min-height: 38px; padding: 5px; font-size: 9px; }
+  body.village-home .profile-pill { min-height: 38px; padding: 3px; gap: 0; }
+  body.village-home .profile-pill #profile-label, body.village-home .profile-pill .pill-caret { display: none !important; }
+  body.village-home .profile-face { width: 30px; height: 30px; }
+  body.village-home .home-hero.tong-hero { grid-template-columns: minmax(0, 1fr) 142px; min-height: 232px; margin: 20px 0 24px; padding: 20px 20px 0; border-radius: 15px; }
+  :root[data-period] body.village-home .tong-hero::after { width: 65%; opacity: .62; background-position: center; }
+  body.village-home .tong-copy { padding: 0 0 20px; margin-right: 0; }
+  .tong-eyebrow { margin-bottom: 16px !important; font-size: 9px; letter-spacing: .4px; }
+  .tong-title { font-size: 32px; line-height: 1.4; letter-spacing: -.9px; }
+  .tong-description { max-width: 23ch; font-size: 11px; line-height: 1.9; padding-right: 8px; }
+  body.village-home .tea-question { margin-top: 18px; padding: 8px 10px; max-width: 22ch; font-size: 13px; }
+  body.village-home .lantern-tip, body.village-home .tea-hint { max-width: 21ch; font-size: 9px !important; }
+  body.village-home .tea-stage { width: 142px; max-width: none; margin: 0 -12px 0 0; }
+  .tong-hero-stamp { top: 17px; right: 16px; padding: 5px 8px; font-size: 8px; }
+  .tong-library-toolbar { gap: 14px; margin-bottom: 18px; align-items: center; }
+  .tong-section-kicker { font-size: 7px; letter-spacing: 1.4px; }
+  body.village-home .library-heading h1 { font-size: 24px; }
+  body.village-home .play-switch { flex-basis: 208px; width: 208px; padding: 3px; border-radius: 10px; }
+  body.village-home .play-switch button { min-height: 45px; padding: 6px; border-radius: 7px; }
+  body.village-home .play-switch b { font-size: 11px; }
+  body.village-home .play-switch small { font-size: 8px; line-height: 1.5; }
+  .tong-browse { flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 15px; }
+  .tong-filters { width: 100%; justify-content: space-between; gap: 2px; }
+  .tong-filter { min-height: 38px; padding: 7px 12px; font-size: 11px; }
+  .tong-search { width: 100%; }
+  .tong-search input { font-size: 12px; min-height: 42px; }
+  :root[data-light] body.village-home .game-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px !important; }
+  :root[data-period] body.village-home .game-tile { padding: 6px; border-radius: 11px; }
+  body.village-home .game-tile .tile-art, body.village-home .game-tile .tile-art img { border-radius: 6px; }
+  body.village-home .game-tile .tile-copy { min-height: 91px; gap: 7px; padding: 12px 4px 5px !important; }
+  body.village-home .game-tile .tile-copy h2 { font-size: 15px !important; line-height: 1.6; }
+  body.village-home .game-tile .tile-players { font-size: 10px; }
+  body.village-home .tile-copy::after { font-size: 8px; right: 4px; bottom: 12px; }
+  body.village-home footer { margin-top: 30px; padding-top: 20px; }
+  html[lang=en] body.village-home .tong-library-toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+  html[lang=en] body.village-home .games-brand { font-size: 15px !important; }
+  html[lang=en] body.village-home .library-heading h1 { font-size: 24px; line-height: 1.4; }
+  html[lang=en] body.village-home .play-switch { flex-basis: auto; width: 100%; }
+  html[lang=en] body.village-home .tong-filters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
+  html[lang=en] body.village-home .tong-filter { flex-shrink: 0; }
+}
+@media (max-width: 380px) {
+  body.village-home .games-shell { padding-inline: 14px; }
+  body.village-home .games-brand { font-size: 17px !important; gap: 7px; }
+  .tong-brand-mark { width: 31px; height: 31px; }
+  .tong-brand-caption { font-size: 6px; letter-spacing: 1px; }
+  body.village-home .home-hero.tong-hero { grid-template-columns: minmax(0, 1fr) 111px; padding-inline: 14px; min-height: 224px; }
+  .tong-title { font-size: 28px; }
+  body.village-home .tea-stage { width: 130px; margin-right: -12px; }
+  body.village-home .tong-copy { margin-right: 0; }
+  .tong-hero-stamp { font-size: 7px; right: 12px; top: 12px; }
+  .tong-eyebrow { font-size: 8px; gap: 7px; }
+  .tong-library-toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+  body.village-home .play-switch { flex-basis: auto; width: 100%; }
+  body.village-home .library-heading h1 { font-size: 24px; line-height: 1.4; }
+  .tong-section-kicker { font-size: 6px; letter-spacing: 1px; }
+  .tong-filter { padding-inline: 9px; font-size: 10px; }
+  body.village-home .game-tile .tile-copy h2 { font-size: 14px !important; }
+  html[lang=en] body.village-home .games-brand { font-size: 13px !important; }
+  html[lang=en] body.village-home .tong-filter { font-size: 9px; padding-inline: 7px; }
+}
+
+/* Compact game controls: a 48px action, a 44px filter and explicit states. */
+.tong-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0 !important; margin: -1px !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+body.village-home .tea-question { display: block; margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: transparent !important; font-size: clamp(23px, 3vw, 34px); font-weight: 600; line-height: 1.4; box-shadow: none; }
+body.village-home .tea-hint { margin-top: 12px !important; max-width: 30ch; font-size: 12px !important; line-height: 1.6 !important; }
+.tong-tea-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 112px; min-height: 48px; padding: 12px 22px; border: 1px solid #ead6a7; border-radius: 12px; background: #f3dfaf; color: #203c30; font: 600 15px/1.4 Poppins, 'Noto Sans Bengali', sans-serif; cursor: pointer; box-shadow: 0 3px 0 #ad925c; transition: background-color .16s, transform .16s, box-shadow .16s; }
+.tong-tea-button:disabled { opacity: .65; cursor: wait; box-shadow: none; }
+body.village-home .global-controls button { min-width: 48px; min-height: 48px; padding: 10px; border: 1px solid #a4b09b; border-radius: 12px; background: #fffdf5; color: #203e35; font-size: 12px; font-weight: 600; }
+body.village-home .profile-pill { min-width: 48px; min-height: 48px; border: 1px solid #a4b09b !important; border-radius: 12px; }
+body.village-home .profile-face { width: 34px; height: 34px; }
+body.village-home .play-switch { flex-basis: 264px; width: 264px; padding: 4px; gap: 4px; border: 1px solid #a4b09b; border-radius: 14px; background: #e7eadd !important; }
+body.village-home .play-switch button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid transparent; border-radius: 10px; color: #354f3e !important; font-size: 15px; transition: background-color .16s, color .16s, transform .16s; }
+body.village-home .play-switch b { font-size: 15px; font-weight: 600; line-height: 1.4; }
+body.village-home .play-switch button::before { content: ''; width: 18px; height: 18px; flex-shrink: 0; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 14h2'/%3E%3C/svg%3E") center/contain no-repeat; }
+body.village-home .play-switch button[data-play-set=online]::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M3 8a14 14 0 0 1 18 0M6 11a9 9 0 0 1 12 0m-9 3a4 4 0 0 1 6 0m-3 4h.01'/%3E%3C/svg%3E"); }
+:root[data-light] body.village-home .play-switch button.is-on { background: #254d3e !important; color: #fffdf2 !important; box-shadow: 0 2px 4px #173c3226; }
+body.village-home .tong-filters { gap: 6px; flex-wrap: nowrap; justify-content: flex-start; }
+body.village-home .tong-filter { min-height: 44px; min-width: 44px; padding: 10px 16px; border: 1px solid #b6bfaa; border-radius: 10px; background: #fffdf5; color: #42583e; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+body.village-home .tong-filter[aria-pressed=true] { border-color: #254d3e; background: #254d3e; color: #fffdf2; }
+body.village-home .tong-search { border-color: #a4b09b; border-radius: 12px; }
+body.village-home .tong-search input { min-height: 48px; font-size: 16px; }
+body.village-home .tong-search svg { width: 20px; height: 20px; }
+body.village-home .home-close { min-width: 48px; min-height: 48px; border-radius: 10px; }
+body.village-home :is(.tong-tea-button,.tong-filter,.play-switch button,.global-controls button,.profile-pill,.home-close):focus-visible { outline: 3px solid #946c2f !important; outline-offset: 3px; box-shadow: 0 0 0 5px #fff8e9 !important; }
+body.village-home :is(.tong-tea-button,.tong-filter,.play-switch button,.global-controls button,.profile-pill):not(:disabled):active { transform: scale(.97); }
+.tong-tea-button:not(:disabled):active { box-shadow: 0 1px 0 #ad925c; }
+@media (hover:hover) {
+  .tong-tea-button:not(:disabled):hover { background: #fff0cc; }
+  body.village-home .tong-filter:not([aria-pressed=true]):hover { background: #e5eadb; border-color: #748b66; }
+  body.village-home .play-switch button:not(.is-on):hover { background: #d8dfcb; }
+  body.village-home .global-controls button:hover { background: #e5eadb; }
+}
+@media (max-width:700px) {
+  body.village-home .games-header { gap: 10px; }
+  body.village-home .games-brand { font-size: 18px !important; }
+  body.village-home .tong-library-toolbar, html[lang=en] body.village-home .tong-library-toolbar { flex-direction: row; align-items: center; gap: 12px; margin-bottom: 16px; }
+  body.village-home .library-heading h1, html[lang=en] body.village-home .library-heading h1 { font-size: 23px; }
+  body.village-home .play-switch, html[lang=en] body.village-home .play-switch { flex-basis: 218px; width: 218px; }
+  body.village-home .play-switch button { min-height: 48px; padding: 10px 8px; gap: 6px; }
+  body.village-home .play-switch b { font-size: 14px; }
+  body.village-home .tong-filter, html[lang=en] body.village-home .tong-filter { flex: 1; padding: 10px 12px; font-size: 14px; }
+  body.village-home .tea-question { font-size: 24px; }
+  body.village-home .tea-hint { font-size: 11px !important; }
+  html[lang=en] body.village-home .games-brand { font-size: 14px !important; white-space: normal; }
+}
+@media (max-width:480px) {
+  body.village-home .tong-library-toolbar, html[lang=en] body.village-home .tong-library-toolbar { flex-direction: column; align-items: stretch; }
+  body.village-home .play-switch, html[lang=en] body.village-home .play-switch { flex-basis: auto; width: 100%; }
+  body.village-home .games-brand { font-size: 16px !important; gap: 7px; white-space: normal; }
+  body.village-home .tong-brand-mark { width: 30px; height: 30px; }
+  body.village-home .home-actions { gap: 8px; }
+  body.village-home .tong-filter, html[lang=en] body.village-home .tong-filter { padding: 10px 8px; font-size: 13px; }
+  body.village-home .tea-question { font-size: 22px; }
+  body.village-home .tea-hint { max-width: 19ch; }
+}
+
+/* Give the game collection the same individual colors as the game screens. */
+body.village-home .game-tile { --card-color:#b92e46; }
+body.village-home :is(.spy-tile,.pen-tile,.dots-tile,.katakuti-tile) { --card-color:#176db3; }
+body.village-home :is(.kalidas-tile,.chess-tile,.rush-tile) { --card-color:#8051b1; }
+body.village-home :is(.fib-tile,.carrom-tile,.pool-tile,.dhoni-tile) { --card-color:#087b62; }
+body.village-home :is(.chor-tile,.tinguti-tile,.baghaduli-tile) { --card-color:#ad4c24; }
+body.village-home .poker-tile { --card-color:#a33769; }
+:root[data-period] body.village-home .game-tile { border-top:4px solid var(--card-color) !important; }
+body.village-home .game-tile .tile-copy h2 { color:var(--card-color) !important; }
+body.village-home .game-tile .tile-players { padding:3px 7px; border-radius:6px; color:var(--card-color) !important; background:color-mix(in srgb,var(--card-color) 9%,#fffdf5) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.village-home) { scroll-behavior: auto; }
+  body.village-home *, body.village-home *::before, body.village-home *::after { animation: none !important; transition: none !important; }
+}

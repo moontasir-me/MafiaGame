@@ -32,7 +32,7 @@ function setup() {
   if (ONLINE) return online ? onlineLobby({ code: online.code, members: online.members, me: online.me, host: online.host, min: 2, max: 4, title: `জায়গা দখল · ${bn(online.size?.[0] || s.size)}×${bn(online.size?.[1] || s.size)}` })
     : `${head('অনলাইন: ২–৪ জন, যার যার ফোনে')}<section class="dt-panel">${numberPick({ name: 'size', label: 'ঘরের মাপ (প্রতি দিকে কটা বাক্স)', value: s.size, presets: [3, 4, 5, 6], min: 2, max: 9 })}</section>${onlineEntry({ len: 5 })}`;
   const n = s.mode === 'friends' ? s.count : s.humans;
-  return `${head('দুটো বিন্দু জুড়ে দাগ টানুন। বাক্সের চার দিক যে বন্ধ করে, বাক্স তার।')}
+  return `${head('বাক্স বন্ধ করুন, বাক্স আপনার।')}
   <section class="dt-panel"><h2>কার সাথে</h2>${seg('mode', { cpu: 'কম্পিউটার', friends: 'বন্ধুদের সাথে' }, s.mode)}
   ${s.mode === 'cpu' ? `${mixedControls({humans:s.humans,bots:s.cpus})}<div class="dt-gap">${seg('level', CPU_LEVELS, s.level)}</div>` : `<div class="dt-gap dt-row"><span>কয়জন</span>${seg('count', { 2: '২', 3: '৩', 4: '৪' }, s.count)}</div>`}</section>
   <section class="dt-panel">${numberPick({ name: 'size', label: 'ঘরের মাপ (প্রতি দিকে কটা বাক্স)', value: s.size, presets: [3, 4, 5, 6], min: 2, max: 9 })}</section>

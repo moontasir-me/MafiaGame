@@ -36,7 +36,7 @@ const seg = (name, map, value) => `<div class="cr-seg" role="radiogroup">${Objec
 function setup() {
   if (ONLINE) return online ? onlineLobby({ code: online.code, members: online.members, me: online.me, host: online.host, min: 2, max: 2, title: 'ক্যারম · অনলাইন ঘর' })
     : `<header class="cr-head"><img src="${ART}" alt="" width="640" height="420"><div><h1>ক্যারম</h1><p>অনলাইন: বন্ধু নিজের ফোন থেকে খেলবে। যিনি ঘর খোলেন তিনি সাদা।</p></div></header>${onlineEntry({ len: 5 })}`;
-  return `<header class="cr-head"><img src="${ART}" alt="" width="640" height="420"><div><h1>ক্যারম</h1><p>স্ট্রাইকার টেনে ছাড়ুন, নিজের গুটি পকেটে ফেলুন।</p></div></header>
+  return `<header class="cr-head"><img src="${ART}" alt="" width="640" height="420"><div><h1>ক্যারম</h1><p>টেনে ছাড়ুন, গুটি পকেটে।</p></div></header>
   <section class="cr-panel"><h2>কার সাথে</h2>${seg('mode', { cpu: 'কম্পিউটার', friends: 'বন্ধুর সাথে' }, s.mode)}${s.mode === 'cpu' ? `<div class="cr-gap cr-pick"><span>আপনার গুটি</span>${seg('pick', { 0: 'সাদা (আগে)', 1: 'কালো (পরে)', random: 'যেকোনো' }, String(s.pick ?? 0))}</div>` : ''}${s.mode === 'cpu' ? `<div class="cr-gap">${seg('level', Object.fromEntries(Object.entries(CPU_LEVELS).map(([k, v]) => [k, v.name])), s.level)}</div>` : ''}</section>
   <section class="cr-panel"><h2>নাম</h2><label class="cr-field"><span class="cr-coin white"></span><input data-name="0" maxlength="20" autocomplete="off" placeholder="${s.mode === 'cpu' ? 'আপনার নাম' : 'সাদা গুটি (নিচে বসবেন)'}" value="${esc(s.names[0])}"></label>
   ${s.mode === 'friends' ? `<label class="cr-field"><span class="cr-coin black"></span><input data-name="1" maxlength="20" autocomplete="off" placeholder="কালো গুটি (উল্টো দিকে বসবেন)" value="${esc(s.names[1])}"></label>` : ''}${chips()}</section>
@@ -45,16 +45,16 @@ function setup() {
 function seat(side) {
   const g = s.g, on = g.winner === null && g.turn === side && !moving, colour = COLOURS[side];
   const prompt = on ? (online ? (side === online.me ? 'আপনার শট' : 'শটের অপেক্ষা…') : side === 1 && s.mode === 'cpu' ? 'নিশানা ঠিক করছে…' : 'স্ট্রাইকার সরিয়ে টেনে ছাড়ুন') : '';
-  return `<div class="cr-seat ${colour}${on ? ' is-on' : ''}${!online && side === 1 && s.mode === 'friends' ? ' flip' : ''}"><span class="cr-coin ${colour}"></span><span class="cr-who"><b>${esc(nameOf(side))}</b><small>${prompt || `${bn(g.pocketed[side].length)}/৯ গুটি${g.queenBy === side ? ' · রানি' : ''}`}</small></span><strong>${bn(score(g, side))}</strong></div>`;
+  return `<div class="cr-seat ${colour}${on ? ' is-on' : ''}${!online && side === 1 && s.mode === 'friends' ? ' flip' : ''}"><span class="cr-coin ${colour}"></span><span class="cr-who"><b>${esc(nameOf(side))}</b><small>${prompt || `${bn(g.pocketed[side].length)}/৯ গুটি${g.queenBy === side ? ' · লাল্টু' : ''}`}</small></span><strong>${bn(score(g, side))}</strong></div>`;
 }
 function message(g) {
   const l = g.last; if (!l) return 'প্রথম শট';
   const who = esc(nameOf(l.side));
   if (l.powder) return `${who} বোর্ডে বোরিক পাউডার ছিটালেন, এখন গুটি বেশি পিছলাবে`;
   if (l.foul) return `${who}-এর স্ট্রাইকার পকেটে! একটা গুটি মাঝে ফেরত`;
-  if (l.note === 'covered') return `${who} রানি তুলে নিলেন! +${bn(QUEEN_POINTS)}`;
-  if (l.note === 'queen') return `রানি পকেটে! এবার নিজের একটা গুটি ফেলে ঢেকে দিতে হবে`;
-  if (l.note === 'uncovered') return 'রানি ঢাকা হয়নি, মাঝে ফেরত গেল';
+  if (l.note === 'covered') return `${who} লাল্টু তুলে নিলেন! +${bn(QUEEN_POINTS)}`;
+  if (l.note === 'queen') return `লাল্টু পকেটে! এবার নিজের একটা গুটি ফেলে ঢেকে দিতে হবে`;
+  if (l.note === 'uncovered') return 'লাল্টু ঢাকা হয়নি, মাঝে ফেরত গেল';
   if (l.own) return `${who} ${bn(l.own)}টা গুটি ফেললেন, আবার শট`;
   if (l.other) return `${who} প্রতিপক্ষের গুটি ফেলে দিলেন`;
   return `${who}-এর শটে কিছু পড়েনি`;
@@ -93,17 +93,17 @@ function playing() {
   return `<div class="cr-table">${seat(1 - near)}<div class="cr-board-wrap"><canvas id="board" class="${near ? 'turned' : ''}" aria-label="ক্যারম বোর্ড"></canvas></div>${seat(near)}</div>
   ${meter(g)}<p class="cr-msg" role="status">${message(g)}</p>
   ${g.winner !== null ? `<section class="cr-over"><h2>${esc(nameOf(g.winner))} জিতলেন!</h2><p>${bn(score(g, 0))} — ${bn(score(g, 1))}</p>${online ? (online.host ? button('আবার খেলি', 'again', 'primary wide', 'play') : '<p class="ol-note">ঘর যিনি খুলেছেন তিনি আবার শুরু করতে পারবেন।</p>') + button('ঘর ছেড়ে দিন', 'leave', 'secondary wide', 'close') : button('আবার খেলি', 'again', 'primary wide', 'play') + button('ক্যারমের শুরুর পাতা', 'game-home', 'secondary wide', 'home')}</section>`
-    : button('খেলা ছেড়ে দিন', 'quit', 'text wide', 'close')}`;
+      : button('খেলা ছেড়ে দিন', 'quit', 'text wide', 'close')}`;
 }
 function rules() {
   return `${pageHead('নিয়ম', 'ক্যারম', '')}<ol class="plain-rules">
-  <li>দুজন খেলেন, মুখোমুখি বসে। একজনের সাদা গুটি, অন্যজনের কালো। মাঝে লাল রানি।</li>
+  <li>দুজন খেলেন, মুখোমুখি বসে। একজনের সাদা গুটি, অন্যজনের কালো। মাঝে লাল্টু।</li>
   <li>নিজের লাইনে স্ট্রাইকার সরিয়ে রাখুন, তারপর স্ট্রাইকার থেকে আঙুল পেছনে টেনে ছেড়ে দিন। যত লম্বা টান, তত জোর।</li>
   <li>নিজের গুটি পকেটে পড়লে আবার শট। প্রতিপক্ষের গুটি ফেললে সেটা তার হিসাবে যায়।</li>
-  <li>রানি ফেললে পরের শটে (বা একই শটে) নিজের একটা গুটি ফেলে ঢাকতে হয়, তবেই রানির ${bn(QUEEN_POINTS)} পয়েন্ট। না পারলে রানি মাঝে ফেরে।</li>
+  <li>লাল্টু ফেললে পরের শটে (বা একই শটে) নিজের একটা গুটি ফেলে ঢাকতে হয়, তবেই লাল্টুর ${bn(QUEEN_POINTS)} পয়েন্ট। না পারলে লাল্টু মাঝে ফেরে।</li>
   <li>স্ট্রাইকার পকেটে পড়লে ফাউল: চাল যায়, আর নিজের একটা পকেটের গুটি মাঝে ফেরত।</li>
   <li>প্রতি শটে বোর্ডের পাউডার একটু উঠে যায়, বোর্ড খসখসে হয়। মিটারে দেখা যায়। খেলার মাঝে প্রত্যেকে একবার বোরিক পাউডার ছিটাতে পারেন (বোর্ড যখন আর মসৃণ নেই)।</li>
-  <li>যে আগে নয়টা গুটি ফেলে, খেলা শেষ। বেশি পয়েন্ট যার (রানিসহ) সে জেতে। র‍্যাঙ্কিংয়ে জয়ে ৩ পয়েন্ট।</li></ol>`;
+  <li>যে আগে নয়টা গুটি ফেলে, খেলা শেষ। বেশি পয়েন্ট যার (লাল্টুসহ) সে জেতে। র‍্যাঙ্কিংয়ে জয়ে ৩ পয়েন্ট।</li></ol>`;
 }
 const labels = { caption: 'ফলাফল', rank: '#', player: 'খেলোয়াড় · শেষ পাঁচ খেলা', points: 'পয়েন্ট', win: 'সবুজ: জয়', loss: 'লাল: হার', order: 'নতুনটি বাঁ দিকে', empty: 'এখনও কোনো খেলা শেষ হয়নি।', noGames: 'এখনও খেলেননি', number: bn };
 function ranking() {
@@ -168,7 +168,7 @@ function shoot(x, vx, vy) {
   const st = striker(s.g.turn, x); st.vx = vx; st.vy = vy; s.g.pieces.push(st); moving = true; fell = []; sound('notice');
   let last = performance.now();
   const tick = now => {
-    const dt = Math.min(.05, (now - last) / 1000), n = Math.ceil(dt / (1 / 240)); last = now;
+    const dt = Math.min(.25, (now - last) / 1000), n = Math.ceil(dt / (1 / 240)); last = now;
     for (let i = 0; i < n && !resting(s.g.pieces); i++) { const f = step(s.g.pieces, dt / n, s.g.friction ?? 1); if (f.length) { fell.push(...f); sound(f.includes('s') ? 'wrong' : 'coin'); } }
     draw();
     if (!resting(s.g.pieces)) raf = requestAnimationFrame(tick); else done();
@@ -210,7 +210,8 @@ function bindBoard() {
     if (!mode) return; const [x, y] = world(e);
     if (mode === 'pick') { const dx = x - pick.x, dy = y - pick.y; if (Math.hypot(dx, dy) < 14) return; if (Math.abs(dx) > Math.abs(dy) * 1.2) { mode = 'slide'; pick.off = pick.sx - pick.x; } else { mode = 'aim'; aim = { x: sx, y: BASE.y[s.g.turn], px: x, py: y }; } }
     if (mode === 'slide' && pick?.off !== undefined) { sx = Math.max(BASE.x0, Math.min(BASE.x1, x + pick.off)); paintSlider(); return draw(); }
-    if (mode === 'slide') sx = Math.max(BASE.x0, Math.min(BASE.x1, x)); else { aim.px = x; aim.py = y; } draw(); };
+    if (mode === 'slide') sx = Math.max(BASE.x0, Math.min(BASE.x1, x)); else { aim.px = x; aim.py = y; } draw();
+  };
   window.onpointerup = () => {
     if (mode === 'aim') {
       const dx = aim.x - aim.px, dy = aim.y - aim.py, len = Math.hypot(dx, dy); aim = null;
