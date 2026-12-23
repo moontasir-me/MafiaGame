@@ -126,7 +126,8 @@ const lines = `
 গোয়েন্দা · গোপন শব্দ|Detective · secret word
 শব্দটা সরাসরি বলবেন না। ছোট সূত্র দিন, অসঙ্গতি খুঁজুন।|Do not say the word. Give a short clue and look for inconsistencies.
 আপনি|you are
-আবার ছুঁয়ে ঢেকে দিন|Tap again to hide
+আবার ছুঁয়ে দিন|Tap again
+ছুঁয়ে দেখুন|Tap to see
 ছুঁয়ে নোটবুক খুলুন|Tap to open your notebook
 অন্যরা চোখ সরিয়ে রাখুন। শুধু|Everyone else, look away. Only
 দেখবেন।|may look.

@@ -41,10 +41,30 @@ export function tapCard({ open = false, front, back, openLabel, closeLabel, tone
 
 /* Flips in place, without re-rendering the page, so the turn animation runs smoothly.
    The back face is only filled in while the card is open. */
-export function bindTapCard(root, { back, onChange }) {
+export function bindTapCard(root, { back, onChange, onNext }) {
   const card = root.querySelector('[data-tap-card]');
   if (!card) return;
-  card.onclick = () => setTapCard(card, !card.classList.contains('is-open'), back, onChange);
+  let turned = 0;
+  card.onclick = () => {
+    // A double tap must not skip past a card before it was read.
+    if (Date.now() - turned < 550) return;
+    turned = Date.now();
+    if (card.classList.contains('is-open') && onNext) return onNext(card);
+    setTapCard(card, !card.classList.contains('is-open'), back, onChange);
+  };
+}
+/* The closed face of a passed-round card: whose turn it is, and nothing else. */
+export function nameFace(name, hint) {
+  const size = name.length > 14 ? 'is-long' : name.length > 8 ? 'is-mid' : '';
+  return `<strong class="tap-name ${size}" data-player-name data-no-translate>${esc(name)}</strong><span class="tap-hint"><i></i>${hint}</span>`;
+}
+export const nextHint = (label, next, isName) => `<span class="secret-close is-next"><span>${label}</span>${icon('arrow')}<b ${isName ? 'data-player-name data-no-translate' : ''}>${esc(next)}</b></span>`;
+/* Turns the card over on to the next player's name, on the same page. */
+export function passTapCard(card, face, index, total, count, back, onChange) {
+  card.querySelector('.tap-front').innerHTML = face;
+  document.querySelector('[data-reveal-count]').textContent = count;
+  document.querySelector('.reveal-progress i').style.width = (index + 1) / total * 100 + '%';
+  setTapCard(card, false, back, onChange);
 }
 export function setTapCard(card, open, back, onChange) {
   if (!card) return;

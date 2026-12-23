@@ -4,7 +4,7 @@ import { newTimer, startTimer, pauseTimer, secondsLeft } from './game-tools.mjs'
 import { sound, soundEnabled, toggleSound } from './sound.mjs';
 import { characterImage } from './characters.mjs';
 import { readHistory, saveMatch, overallRanking, hallOfFame } from './history.mjs';
-import { fameTable, playerColour, esc, icon, tapCard, bindTapCard, setTapCard, rankTable, enterScreen, leaveScreen, appShell, pageHead } from './ui-kit.mjs';
+import { fameTable, playerColour, esc, icon, tapCard, bindTapCard, setTapCard, nameFace, nextHint, passTapCard, rankTable, enterScreen, leaveScreen, appShell, pageHead } from './ui-kit.mjs';
 
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const bn = localeNumber;
@@ -51,17 +51,24 @@ function rulesScreen() {
 }
 
 function revealBack() {
-  const p = current(), id = spyIdentity(s, p.id), spy = id.role === 'SPY';
-  return `<span class="secret-kicker">${esc(p.name)}, আপনি</span><img class="secret-portrait" src="${portrait(id.role)}" alt="" width="128" height="128">${spy ? `<span class="secret-title red">আপনি গুপ্তচর</span><span class="secret-text">আপনার পাতা ফাঁকা। মুখ শান্ত রাখুন; অন্যদের সূত্র শুনে শব্দটা আন্দাজ করুন, ধরা পড়বেন না।</span>` : `<span class="secret-sub">গোয়েন্দা · গোপন শব্দ</span><span class="secret-word"><span data-no-translate>${esc(id.word)}</span></span><span class="secret-text">শব্দটা সরাসরি বলবেন না। ছোট সূত্র দিন, অসঙ্গতি খুঁজুন।</span>`}<span class="secret-close">আবার ছুঁয়ে ঢেকে দিন</span>`;
+  const p = current(), next = byId(s.order[s.revealIndex + 1]), id = spyIdentity(s, p.id), spy = id.role === 'SPY';
+  return `<span class="secret-kicker">${esc(p.name)}, আপনি</span><img class="secret-portrait" src="${portrait(id.role)}" alt="" width="128" height="128">${spy ? `<span class="secret-title red">আপনি গুপ্তচর</span><span class="secret-text">আপনার পাতা ফাঁকা। মুখ শান্ত রাখুন; অন্যদের সূত্র শুনে শব্দটা আন্দাজ করুন, ধরা পড়বেন না।</span>` : `<span class="secret-sub">গোয়েন্দা · গোপন শব্দ</span><span class="secret-word"><span data-no-translate>${esc(id.word)}</span></span><span class="secret-text">শব্দটা সরাসরি বলবেন না। ছোট সূত্র দিন, অসঙ্গতি খুঁজুন।</span>`}${nextHint('আবার ছুঁয়ে দিন', next?.name || 'আলোচনা শুরু করুন', !!next)}`;
 }
 
+const revealFace = () => nameFace(current().name, 'ছুঁয়ে দেখুন');
+const revealCount = () => `${bn(s.revealIndex + 1)} / ${bn(s.order.length)}`;
 function reveal() {
-  const p = current(), prev = s.revealIndex ? byId(s.order[s.revealIndex - 1]) : null, next = byId(s.order[s.revealIndex + 1]);
-  const front = `<span class="tap-seal">${icon('lens')}</span><strong>ছুঁয়ে নোটবুক খুলুন</strong><small>অন্যরা চোখ সরিয়ে রাখুন। শুধু ${esc(p.name)} দেখবেন।</small><span class="tap-hint"><i></i>কার্ডে ট্যাপ করুন</span>`;
-  return `<section class="reveal-screen"><div class="reveal-step"><span>কেস ${caseOf(s.gameId)}</span><span>${bn(s.revealIndex + 1)} / ${bn(s.order.length)}</span></div><div class="reveal-progress"><i style="width:${(s.revealIndex + 1) / s.order.length * 100}%"></i></div>
-  ${prev ? `<p class="handoff"><span>${esc(prev.name)}</span>${icon('arrow')}<b>${esc(p.name)}</b></p>` : ''}<h1>${esc(p.name)}, আপনার পালা</h1><p class="lede">ফোনটি শুধু আপনার হাতে রাখুন।</p>
-  ${tapCard({ open: shown, front, back: shown ? revealBack() : '', openLabel: 'কার্ড ছুঁয়ে পরিচয় দেখুন', closeLabel: 'কার্ড ঢেকে দিন' })}
-  <div class="reveal-actions">${button(next ? 'পরের খেলোয়াড় · ' + esc(next.name) : 'আলোচনা শুরু করুন', 'next', 'primary wide', 'arrow', seen ? '' : 'disabled')}<small id="next-hint">${seen ? 'ঢেকে দিয়ে ফোনটি এগিয়ে দিন।' : 'কার্ড দেখার পর বোতামটি চালু হবে।'}</small></div></section>`;
+  return `<section class="reveal-screen is-pass"><h1 class="sr-only">কেস ${caseOf(s.gameId)}</h1><div class="reveal-step"><span>কেস ${caseOf(s.gameId)}</span><span data-reveal-count>${revealCount()}</span></div><div class="reveal-progress"><i style="width:${(s.revealIndex + 1) / s.order.length * 100}%"></i></div>
+  ${tapCard({ open: shown, front: revealFace(), back: shown ? revealBack() : '', openLabel: 'কার্ড ছুঁয়ে পরিচয় দেখুন', closeLabel: 'কার্ড ঢেকে দিন' })}</section>`;
+}
+function revealShown(open) { shown = open; window.Android?.setSecure?.(open); if (open && !seen) { seen = true; sound('notice'); } }
+/* Second tap: cover this card and show whose turn is next. After the last player the talk begins. */
+function revealPass(card) {
+  seen = false; nextSpyReveal(s); save();
+  if (s.phase === 'reveal') return passTapCard(card, revealFace(), s.revealIndex, s.order.length, revealCount(), revealBack, revealShown);
+  card.disabled = true; $('#screen').inert = true;
+  card.querySelector('.tap-front').innerHTML = ''; setTapCard(card, false, revealBack, revealShown); sound('timer');
+  setTimeout(() => transition(), 300);
 }
 
 function timerBlock() {
@@ -124,7 +131,7 @@ function render() {
 function bind() {
   $$('[data-action]').forEach(el => el.onclick = e => { if (el.type === 'submit') return; e.preventDefault(); act(el.dataset.action, el.dataset.id); });
   $('.hero-buttons a[href="#players"]')?.addEventListener('click', e => { e.preventDefault(); $('#players').scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => $('#player-name')?.focus({ preventScroll: true }), 400); });
-  bindTapCard($('#app'), { back: revealBack, onChange: open => { shown = open; window.Android?.setSecure?.(open); if (open && !seen) { seen = true; const next = $('[data-action=next]'); next.disabled = false; next.classList.add('just-enabled'); $('#next-hint').textContent = 'ঢেকে দিয়ে ফোনটি এগিয়ে দিন।'; sound('notice'); } } });
+  bindTapCard($('#app'), { back: revealBack, onChange: revealShown, onNext: revealPass });
   bindAccountChips();
   $('#name-form')?.addEventListener('submit', e => { e.preventDefault(); const input = $('#player-name'); try { addSpyPlayer(s, input.value); try { ensureAccount(input.value); } catch { } newRow = s.players.at(-1).id; input.value = ''; save(); render(); $('#player-name').focus(); } catch (err) { toast(err.message === 'FULL' ? 'সর্বোচ্চ ২০ জন খেলতে পারেন।' : err.message === 'PHASE' ? 'খেলা চলাকালে নাম যোগ করা যাবে না।' : 'একটি আলাদা নাম দিন, সর্বোচ্চ ২০ অক্ষরে।'); } });
   $('#minutes')?.addEventListener('change', e => { s.duration = Number(e.target.value) * 60; s.timer = newTimer(s.duration); save(); });
@@ -148,16 +155,6 @@ async function act(action, id) {
       case 'app-menu': return openMenu();
       case 'remove': removeSpyPlayer(s, id); break;
       case 'start': view = 'play'; if (!s.set) { s.set = { id: crypto.randomUUID(), total: 5, games: [] }; s.players.forEach(p => { p.score = 0; }); } dealSpy(s,{language:getLanguage()}); shown = false; seen = false; save(); sound('notice'); return transition();
-      case 'next': {
-        if (!seen) return;
-        const card = $('[data-tap-card]');
-        if (card) card.disabled = true;
-        $('#screen').inert = true;
-        if (shown) setTapCard(card, false, revealBack, open => shown = open);
-        nextSpyReveal(s); seen = false; save();
-        if (s.phase === 'discussion') sound('timer');
-        return setTimeout(() => transition(), shown ? 0 : 120);
-      }
       case 'pause': s.timer = s.timer.running ? pauseTimer(s.timer) : startTimer(s.timer); break;
       case 'end-discussion': if (!await confirmDialog('আলোচনা শেষ করবেন?', 'এখন সবাই মিলে ভোট দিতে পারবেন।')) return; endSpyDiscussion(s); sound('timer'); save(); return transition();
       case 'rematch': view = 'play'; resetSpy(s); dealSpy(s,{language:getLanguage()}); shown = false; seen = false; save(); return transition();

@@ -520,6 +520,18 @@ html[lang=en] .dh-cell .dh-place.is-long { font-size:clamp(6.5px,1.75cqw,11px); 
 /* Mafia: how a player goes out. */
 :root:root[data-period] body .cause-option small { font-size:11px; line-height:1.4; }
 :root:root[data-period] body .cause-option:first-of-type small { color:#d9cdbd !important; }
+/* Passing the phone round: the name fills the card, one tap shows, the next tap moves on. */
+.reveal-screen.is-pass { width:100%; }
+.reveal-screen.is-pass .tap-card-stage .tap-card { width:min(100%,calc(min(66vh,540px)*.8)); max-height:min(66vh,540px); }
+/* keeps its place while the card is closed, so the card never moves under the finger */
+.reveal-screen.is-pass .secret-details[hidden] { display:block !important; visibility:hidden; }
+.tap-front .tap-name { max-width:100%; margin:0; font-size:clamp(46px,16vw,68px); font-weight:700; line-height:1.25; overflow-wrap:anywhere; }
+.tap-front .tap-name.is-mid { font-size:clamp(36px,11vw,50px); }
+.tap-front .tap-name.is-long { font-size:clamp(28px,8vw,38px); }
+.tap-front .tap-hint { font-size:14px; margin-top:14px; }
+.tap-back .secret-close.is-next { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 8px; font-size:14px; opacity:1; }
+.tap-back .secret-close.is-next .icon { width:16px; height:16px; }
+.tap-back .secret-close.is-next b { font-size:17px; color:var(--text); }
 /* Mafia host page: title and menu share a line, the round × has air around it, the clock starts under its heading. */
 .mafia-host-playing .host-heading { align-items:center !important; }
 .mafia-host-playing .host-heading>:last-child { margin-block:0; align-self:center; }

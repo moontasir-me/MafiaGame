@@ -47,11 +47,18 @@ export function english(text) {
  value=digits(value??raw);
  return text.replace(raw,value);
 }
+const BANGLA=/[\u0980-\u09ff]/;
+/* english() changes the digits first, which can hide a sentence that has a full translation: then use that one. */
+export function mafiaText(value, lang=getLanguage()) {
+ if(lang!=='en')return translateText(value,lang);
+ const first=translateText(english(value),'en');if(!BANGLA.test(first))return first;
+ const whole=translateText(value,'en');return BANGLA.test(whole)?first:whole;
+}
 export function localize(root=document.body) {
  if(!root)return;
 
  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
- for(const node of nodes){if(node.parentElement?.closest('script,style,textarea,input,.player-name,.avatar,.player-info > strong,[data-player-name]'))continue;const value=translateText(getLanguage()==='en'?english(node.nodeValue):node.nodeValue);if(value!==node.nodeValue)node.nodeValue=value;}
- root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{for(const a of ['placeholder','aria-label','title']){const value=el.getAttribute(a);if(value)el.setAttribute(a,translateText(getLanguage()==='en'?english(value):value))}});
+ for(const node of nodes){if(node.parentElement?.closest('script,style,textarea,input,.player-name,.avatar,.player-info > strong,[data-player-name]'))continue;const value=mafiaText(node.nodeValue);if(value!==node.nodeValue)node.nodeValue=value;}
+ root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{for(const a of ['placeholder','aria-label','title']){const value=el.getAttribute(a);if(value)el.setAttribute(a,mafiaText(value))}});
 }
