@@ -2,7 +2,7 @@
    বাবু ১০০০, পুলিশ ৮০০, ডাকাত ৬০০, চোর ৪০০. পুলিশ চোর ধরলে পুলিশ ৮০০, চোর ০;
    ভুল ধরলে পুলিশ ০, চোর তার ৪০০ রাখে। */
 export const ROLES = {
-  babu: { name: 'বাবু', points: 1000, colour: '#b8860b' },
+  babu: { name: 'বাবু', points: 1000, colour: '#785400' },
   police: { name: 'পুলিশ', points: 800, colour: '#1f4e8c' },
   dakat: { name: 'ডাকাত', points: 600, colour: '#8b1e1e' },
   chor: { name: 'চোর', points: 400, colour: '#3d3d3d' }

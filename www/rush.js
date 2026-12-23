@@ -6,7 +6,7 @@ import { sound } from './sound.mjs';
 import { saveMatch, readHistory, overallRanking, hallOfFame } from './history.mjs';
 import { esc, icon, appShell, pageHead, rankTable, fameTable, enterScreen, leaveScreen } from './ui-kit.mjs';
 import { $, $$, toast, confirmBox, openMenu } from './lamp.mjs';
-import { onlineName, tableApi, isOnlineMode, roomInvite, currentRoomLink } from './online-ui.mjs';
+import { face, onlineName, tableApi, isOnlineMode, roomInvite, currentRoomLink } from './online-ui.mjs';
 // The home page's Online/Offline switch decides: online rooms, or you against three bots on this phone.
 const ONLINE = isOnlineMode() || new URLSearchParams(location.search).has('online');
 const BOTS = ['Mina', 'Raju', 'Tara'];
@@ -35,7 +35,7 @@ function entry() {
   if(invite)return `<section class="ol-card"><h1>Join Colour Rush</h1><p>Room <b>${invite}</b></p><label>Your name<input id="rs-name" maxlength="20" autocomplete="nickname" value="${esc(name)}"></label><div class="otp" hidden>${[...invite].map(c=>`<input class="otp-box" value="${c}" tabindex="-1" aria-hidden="true">`).join('')}</div><button type="button" class="btn primary wide" data-action="join">Join</button></section>`;
   return `<header class="rs-head"><img src="${ART}" alt="" width="640" height="420"><div><h1>Colour Rush</h1><p>Match the colour or the symbol. Empty your hand first. 2–20 players, each on their own phone.</p></div></header>
   <section class="rs-panel"><h2>Rules</h2><div class="rs-seg" role="radiogroup">${Object.entries(RULES).map(([k, l]) => `<button type="button" role="radio" aria-checked="${rule === k}" class="${rule === k ? 'is-on' : ''}" data-action="rule" data-id="${k}"><b>${l}</b><small>${k === 'classic' ? 'The familiar game' : 'Stacking draws, swaps, knock-outs'}</small></button>`).join('')}</div></section>
-  <section class="ol-card"><div class="ol-me">${name ? `<span class="ol-face">${esc(name.charAt(0))}</span><span><small>You'll play as</small><b>${esc(name)}</b></span>` : `<label class="ol-name"><small>Your name (used in every online game)</small><input id="rs-name" maxlength="20" autocomplete="nickname" placeholder="Your name"></label>`}</div>
+  <section class="ol-card"><div class="ol-me">${name ? `${face(name, true)}<span><small>You'll play as</small><b>${esc(name)}</b></span>` : `<label class="ol-name"><small>Your name (used in every online game)</small><input id="rs-name" maxlength="20" autocomplete="nickname" placeholder="Your name"></label>`}</div>
   <button type="button" class="btn primary wide" data-action="create">Open a new room</button>
   <div class="ol-or"><span>or join with a code</span></div>
   <div class="otp" role="group" aria-label="Room code">${Array.from({ length: 5 }, (_, i) => `<input class="otp-box" maxlength="1" autocapitalize="characters" autocomplete="one-time-code" aria-label="Code letter ${i + 1}">`).join('')}</div>
@@ -52,7 +52,7 @@ function lobby() {
   return `<section class="ol-card ol-lobby"><span class="ol-eyebrow">Colour Rush · ${RULES[o.rule] || 'Classic'}</span>
   <div class="otp otp-show" data-no-translate aria-label="Room code ${esc(o.code)}">${[...o.code].map(c => `<b>${esc(c)}</b>`).join('')}</div>
   ${roomInvite(o.code)}<button type="button" class="ol-link" data-action="share">Share the code</button>
-  <ul class="ol-members">${o.members.map((n, i) => `<li><span class="ol-face">${esc(n.charAt(0))}</span>${esc(n)}${i === 0 ? '<small>host</small>' : ''}${i === o.me ? '<small>you</small>' : ''}</li>`).join('')}<li class="ol-empty">${o.members.length}/20 players</li></ul>
+  <ul class="ol-members">${o.members.map((n, i) => `<li>${face(n, i === o.me)}${esc(n)}${i === 0 ? '<small>host</small>' : ''}${i === o.me ? '<small>you</small>' : ''}</li>`).join('')}<li class="ol-empty">${o.members.length}/20 players</li></ul>
   ${o.host ? button(o.members.length < 2 ? 'Waiting for players…' : `Deal to ${o.members.length} players`, 'start', 'primary wide', 'play', o.members.length < 2 ? 'disabled' : '') : '<p class="ol-note">The host will start the game.</p>'}
   ${button('Leave room', 'leave', 'text wide', 'close')}</section>`;
 }

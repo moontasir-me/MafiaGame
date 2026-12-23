@@ -4,8 +4,8 @@
 :root {
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   --dock-gap:max(10px,calc(var(--sab) - 12px)); --dock:calc(58px + var(--dock-gap));
-  --ios-1:#1c2320; --ios-2:#59615c; --ios-bg:#f3f2f0; --ios-card:#ffffffd9; --ios-fill:#7878801f; --ios-line:#3c3c4326; --ios-solid:#fff; --ios-raised:#fff; --page-edge:#f3f2f0d9;
-  --tint:var(--game-color,#176e5c); --tint-deep:var(--game-deep,#10463b); --tint-text:var(--tint);
+  --ios-1:#1c2320; --ios-2:#59615c; --ios-bg:#f3f2f0; --ios-card:#ffffffd9; --ios-fill:#7878801f; --ios-line:#3c3c4326; --ios-solid:#fff; --ios-raised:#fff; --ios-hint:#5d645f; --page-edge:#f3f2f0d9;
+  --tint:var(--game-color,#176e5c); --tint-deep:var(--game-deep,#10463b); --tint-text:color-mix(in srgb,var(--tint) 76%,#000);
   --glass-bg:#ffffff94; --glass-blur:blur(18px) saturate(180%);
   --glass-edge:inset 0 0 0 .5px #ffffffb3,inset 1px 1.5px 1px -1px #fff,inset -1px -1.5px 1px -1px #ffffffd9;
   --glass-shadow:0 0 0 .5px #0000000f,0 8px 26px #1c232024;
@@ -121,7 +121,7 @@ body:has(.kit-tabs) #toast { bottom:calc(var(--dock) + 12px); }
 :root:root[data-period] body.room-page .btn { min-height:50px; border-radius:99px !important; font-size:16px !important; font-weight:600; }
 :root:root[data-period] body :is(.content,.dialog,.room-dialog,.app-menu-dialog) .btn.primary,
 :root:root[data-period] body.room-page .btn.primary {
-  background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 90%,#fff),var(--tint)) !important; color:#fff !important; border:0 !important;
+  background:linear-gradient(180deg,var(--tint),color-mix(in srgb,var(--tint) 88%,#000)) !important; color:#fff !important; border:0 !important;
   box-shadow:inset 0 1px 1px #ffffff73,inset 0 -1px 1px #ffffff26,0 6px 18px color-mix(in srgb,var(--tint) 30%,transparent) !important;
 }
 :root:root[data-period] body :is(.content,.dialog,.room-dialog,.app-menu-dialog,.app-menu-items,.room-menu-items) .btn.secondary,
@@ -287,12 +287,97 @@ body.village-home .game-tile :is(.tile-art,.tile-art img) { border:0 !important;
 .game-fan-card b { min-width:0; overflow:hidden; font-size:clamp(15px,calc(var(--w) * .067),18px); font-weight:700; line-height:1.35; letter-spacing:-.2px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
 .game-fan-card small { flex:none; color:var(--ios-2); font-size:12px; }
 .game-fan-bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:10px; }
-.game-fan-play { display:grid; place-items:center; width:168px; min-height:50px; border-radius:99px; background:var(--card-color); color:#fff; font-size:17px; font-weight:600; text-decoration:none; box-shadow:inset 0 1px 1px #ffffff73,0 6px 18px color-mix(in srgb,var(--card-color) 28%,transparent); transition:background-color .25s,transform .2s; }
+.game-fan-play { display:grid; place-items:center; width:168px; min-height:50px; border-radius:99px; background:var(--card-color,#176e5c); color:#fff; font-size:17px; font-weight:600; text-decoration:none; box-shadow:inset 0 1px 1px #ffffff73,0 6px 18px color-mix(in srgb,var(--card-color) 28%,transparent); transition:background-color .25s,transform .2s; }
 .game-fan-play[aria-disabled=true] { opacity:.5; }
 .game-fan-step { display:grid; place-items:center; width:50px; height:50px; padding:0; border-radius:50%; color:var(--ios-1); cursor:pointer; transition:transform .2s; }
 .game-fan-step svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 .game-fan :is(.game-fan-play,.game-fan-step):active { transform:scale(.95); }
 @media(max-height:500px) and (orientation:landscape) { .game-fan { --w:210px; } :root:root[data-period] body.village-home .games-header { position:relative !important; } }
+
+/* ── Profile pictures: a true circle, centred in whatever holds it ── */
+:root:root[data-period] body :is(.profile-face,.profile-big,.profile-picture-preview,.ol-face,.player-dot,.rs-avatar,.seat-initial,.roster-initial) { box-sizing:border-box; display:inline-grid; place-items:center; flex:none; padding:0; border-radius:50%; overflow:hidden; line-height:1; text-align:center; aspect-ratio:1; }
+:is(.profile-face,.profile-big,.profile-picture-preview,.ol-face)>img { display:block; width:100%; height:100%; margin:0; border-radius:50%; object-fit:cover; object-position:50% 30%; }
+.profile-thumb,.joined-list img { flex:none; aspect-ratio:1; border-radius:50%; object-fit:cover; object-position:50% 30%; }
+:root:root[data-period] body.village-home .profile-pill { align-items:center; }
+:root:root[data-period] body.village-home .profile-face { width:36px; height:36px; }
+:root:root[data-period] body :is(.profile-big,.profile-picture-preview) { display:grid; border:0; box-shadow:0 0 0 2px var(--ios-line); }
+@media(max-width:700px) {
+  :root:root[data-period] body.village-home .profile-pill { width:46px; height:46px; padding:0 !important; gap:0; justify-content:center; }
+}
+:root:root[data-period] body .player-dot { background:color-mix(in srgb,var(--dot) 82%,#000); color:#fff; }
+:root:root[data-period] body .dh-token { background:color-mix(in srgb,var(--player) 72%,#000); }
+
+/* ── Readable text: 4.5:1 or better, never under 11px outside the boards ── */
+:root:root[data-period] body :is(input,textarea)::placeholder { color:var(--ios-hint); opacity:1; }
+:root:root[data-period] body :is(.kit-title small,.app-credit,.rank-table thead th,.village-home footer span,.stars,.stars i,.room-status *,.eyebrow,.host-name,.joined-summary,.section-title small) { font-size:max(11px,.75rem) !important; }
+:root:root[data-period] body.village-home footer,:root:root[data-period] body.village-home footer :is(span,p),:root:root[data-period] body .app-credit { font-size:11px !important; color:var(--ios-2) !important; }
+:root:root[data-period] body .stars i { color:var(--ios-hint) !important; opacity:.75; }
+:root:root[data-period] body.village-home .tile-players,:root:root[data-period] body.village-home .tile-players span { color:color-mix(in srgb,var(--card-color) 78%,#000) !important; }
+:root:root[data-period] body .content .cg-side.w { color:#2b1a0e !important; }
+:root:root[data-period] body .content .cg-side.b { color:#f0e4cd !important; }
+:root:root[data-period] body .content .pick-random .cg-side { color:transparent !important; }
+:root:root[data-period] body.room-page .btn:disabled { background:var(--ios-fill) !important; color:var(--ios-2) !important; opacity:1; }
+:root:root[data-period] body input[type=file] { padding:9px; font-size:14px !important; color:var(--ios-2) !important; }
+::file-selector-button { min-height:32px; margin-right:12px; padding:0 14px; border:0; border-radius:99px; background:var(--ios-raised); color:var(--ios-1); font:600 14px var(--ios-font); box-shadow:0 0 0 .5px #0000001f; }
+:root:root[data-period] body .room-code b { border-color:var(--ios-line); background:var(--ios-fill); color:var(--ios-1) !important; }
+:root:root[data-period] body .online-invite { border:0; background:var(--ios-fill) !important; }
+:root:root[data-period] body .ol-members li { background:var(--ios-fill); }
+
+:root:root[data-period=day] body .dh-turn-clock:not(.is-expired) { color:#3f5539; }
+
+:root:root[data-period] body .dh-player-name .dh-token { font-size:11px; }
+:root:root[data-period] body .generic-person.coloured,:root:root[data-period] body .seat-initial.coloured { background:color-mix(in srgb,var(--dot) 78%,#000) !important; }
+:root:root[data-period=day] body :is(.stars) { color:#8a5608; }
+:root:root[data-period=day] body .content .kd-scores b { color:#b3331f; }
+:root:root[data-period=day] body.room-page :is(.eyebrow,.room-help,.host-name,.joined-summary,.section-title small) { color:var(--ios-2); }
+
+:root:root[data-period] body .btn.btn.btn:disabled svg { color:inherit !important; stroke:currentColor !important; }
+:root:root[data-period] body.room-page .controller-card small { font-size:12px; color:var(--ios-2) !important; }
+:root:root[data-period] body.room-page .vote-tally { font-size:18px !important; color:var(--ios-1) !important; }
+:root:root[data-period] body .roster-initial { border:0; background:color-mix(in srgb,var(--tint) 82%,#000); color:#fff !important; }
+:root:root[data-period] body .game-empty { color:var(--ios-hint); }
+
+/* ── In play ── */
+:root:root[data-period] body .content .playing-card.red { color:#b23a28 !important; }
+:root:root[data-period] body .content .playing-card:not(.red,.card-back) { color:#253a39 !important; }
+:root:root[data-period] body .content :is(.poker-pot small,.poker-pot>span) { font-size:12px; color:#fff !important; }
+:root:root[data-period] body .content .poker-felt { background:radial-gradient(ellipse,#26735e,#124a41); color:#fff; }
+:root:root[data-period] body .content .poker-felt .card-slot { color:#cfe8d4; }
+:root:root[data-period] body .content .fib-score small { font-size:11px; }
+:root:root[data-period] body .content .shop-preview { background:linear-gradient(160deg,#7d4f2b,#5d381b) !important; }
+:root:root[data-period] body .content .shop-preview :is(small,span,b,.stars) { color:#fff3df !important; opacity:1; }
+:root:root[data-period] body .content .shop-preview :is(.wallet b,.wallet .icon,.stars) { color:#ffd34d !important; }
+:root:root[data-period] body .content .shop-preview .stars i { color:#ffffff66 !important; }
+:root:root[data-period] body .content .acc-chip .player-dot { color:#fff !important; }
+:root:root[data-period] body .content .acc-chip small { color:inherit !important; opacity:1; }
+:root:root[data-period=day] body .content .fame-section { background:none !important; border:0; box-shadow:none; }
+:root:root[data-period=day] body .content .fame-section>h2 { color:var(--ios-1) !important; }
+:root:root[data-period] body .kit-top .mama-wordmark small { font-size:11px; color:var(--ios-2) !important; }
+:root:root[data-period] body .kit-top .kit-pill span { color:var(--ios-1) !important; }
+.rs-avatar.a1 { background:#c23322; } .rs-avatar.a2 { background:#1f7a41; } .rs-avatar.a3 { background:#8a6500; }
+:root:root[data-period] body .rs-avatar { box-shadow:none; }
+:root:root[data-period] body .rs-dir { color:#fff; }
+:root:root[data-period] body .rs-colour { background:#16241d; color:#fff; border-color:var(--cc); text-shadow:none; }
+.rc-corner { text-shadow:0 0 2px #000c,0 1px 2px #000a; }
+.rc-y .rc-corner { color:#3a2b00; text-shadow:none; }
+.rc-y .rc-face span { color:#8a6500; }
+:root:root[data-period] body .content :is(.pen-turn small,.seat4-name small,.seat4-prompt,.cr-who small,.cr-meter p,.cr-meter small,.table-ledger b,.table-ledger small,.poker-private p,#poker-raise label,.strength-control label,.showdown-hand,.playing-card small,.pen-standing small,.player-info small,.player-info .badge) { font-size:11px; }
+
+:root:root[data-period] body .pro-pen { background:var(--ios-card) !important; border-color:var(--ios-line) !important; }
+:root:root[data-period] body .pro-pen b { color:var(--ios-1) !important; }
+:root:root[data-period] body .pro-pen small { color:var(--ios-2) !important; }
+:root:root[data-period] body :is(.kit-side,.kit-side-item) small { color:#fff !important; opacity:1; }
+:root:root[data-period] body .kit-side-item svg { color:#ffe08a; }
+:root:root[data-period] body .mama-wordmark small { font-size:11px; }
+
+:root:root[data-period=day] body .content .btn.text:not(.danger,.room-exit) { color:var(--tint-text) !important; }
+:root:root[data-period=day] body .content :is(.rules-list,.cast-card,article) b { color:color-mix(in srgb,currentColor 80%,#000); }
+
+:root:root[data-period] body .rank-table .player-dot { width:28px; height:28px; margin:0 8px 4px 0; }
+:root:root[data-period] body.room-page .role-biography { background:var(--ios-card) !important; border-color:var(--ios-line); color:var(--ios-1); font-size:13px; }
+
+:root:root[data-period] body .dialog-mark { display:grid; place-items:center; width:48px; height:48px; margin:0 0 12px; padding:0; border-radius:50%; }
+:root:root[data-period] body .dialog-mark svg { display:block; width:22px; height:22px; margin:0; }
 
 /* ── Fallbacks: solid when blur is missing, unwanted or hard to read ── */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { :root:root:root:root { --glass-bg:var(--glass-solid,#fbfaf8); } }

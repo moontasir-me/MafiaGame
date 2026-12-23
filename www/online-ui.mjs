@@ -7,6 +7,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 /* Inside the Android app the pages come from the phone itself, so online calls go to the live site. */
 export const API_BASE = location.hostname === 'appassets.androidplatform.net' ? 'https://anwar-mama-tea-stall.vercel.app' : '';
 export const onlineName = () => readProfile().name || '';
+/* A round face for a player: their own saved picture on this phone, or the first letter of the name. */
+export const face = (name, mine = false) => { const photo = mine ? readProfile().photo : ''; return `<span class="ol-face">${photo ? `<img src="${photo}" alt="">` : esc(String(name ?? '').trim().charAt(0))}</span>`; };
 export const isOnlineMode = () => { try { return localStorage.getItem('shitolpati.online') === '1'; } catch { return false; } };
 
 /* Entry card. len: code length. allowed: regex for one character. */
@@ -14,7 +16,7 @@ export function onlineEntry({ len = 5, note = '' } = {}) {
   const name = onlineName(),invited=invitationCode(location.search,len);
   if(invited)return `<section class="ol-card ol-invited"><h1>${translateText('আসরে যোগ দিন')}</h1><p>${translateText('ঘরের কোড')} <b data-no-translate>${invited}</b></p><label class="ol-name">${translateText('আপনার নাম')}<input id="ol-name" maxlength="20" autocomplete="nickname" value="${esc(name)}" placeholder="${translateText('নাম লিখুন')}"></label><div class="otp" hidden>${[...invited].map(c=>`<input class="otp-box" value="${c}" tabindex="-1" aria-hidden="true">`).join('')}</div><button type="button" class="btn primary wide" data-ol="join">${translateText('যোগ দিন')}</button></section>`;
   return `<section class="ol-card">
-  <div class="ol-me">${name ? `<span class="ol-face">${esc(name.charAt(0))}</span><span><small>আপনি খেলবেন এই নামে</small><b>${esc(name)}</b></span><button type="button" class="ol-link" data-ol="rename">বদলান</button>`
+  <div class="ol-me">${name ? `${face(name, true)}<span><small>আপনি খেলবেন এই নামে</small><b>${esc(name)}</b></span><button type="button" class="ol-link" data-ol="rename">বদলান</button>`
     : `<label class="ol-name"><small>প্রথমবার: আপনার নাম দিন, সব অনলাইন খেলায় এটাই থাকবে</small><input id="ol-name" maxlength="20" autocomplete="nickname" placeholder="আপনার নাম"></label>`}</div>
   <button type="button" class="btn primary wide ol-create" data-ol="create">নতুন ঘর খুলুন</button>
   <div class="ol-or"><span>অথবা বন্ধুর কোড দিন</span></div>
@@ -62,7 +64,7 @@ export function onlineLobby({ code, members, me, host, min = 2, max = 4, title =
   return `<section class="ol-card ol-lobby"><span class="ol-eyebrow">${esc(title)}</span>
   <div class="otp otp-show" data-no-translate aria-label="ঘরের কোড ${esc(code)}">${[...code].map(c => `<b>${esc(c)}</b>`).join('')}</div>
   ${roomInvite(code)}<button type="button" class="ol-link" data-ol="share">কোড শেয়ার করুন</button>
-  <ul class="ol-members">${members.map((n, i) => `<li><span class="ol-face">${esc(n.charAt(0))}</span><span data-no-translate>${esc(n)}</span>${i === 0 ? '<small>ঘর খুলেছেন</small>' : ''}${i === me ? '<small>আপনি</small>' : ''}</li>`).join('')}${members.length < max ? `<li class="ol-empty">অপেক্ষা… (${members.length}/${max})</li>` : ''}</ul>
+  <ul class="ol-members">${members.map((n, i) => `<li>${face(n, i === me)}<span data-no-translate>${esc(n)}</span>${i === 0 ? '<small>ঘর খুলেছেন</small>' : ''}${i === me ? '<small>আপনি</small>' : ''}</li>`).join('')}${members.length < max ? `<li class="ol-empty">অপেক্ষা… (${members.length}/${max})</li>` : ''}</ul>
   ${host ? `<button type="button" class="btn primary wide" data-ol="start" ${members.length < min ? 'disabled' : ''}>${members.length < min ? 'আরেকজনের অপেক্ষা…' : 'খেলা শুরু'}</button>` : '<p class="ol-note">ঘর যিনি খুলেছেন তিনি শুরু করবেন।</p>'}
   <button type="button" class="btn text wide" data-ol="leave">ঘর ছেড়ে দিন</button></section>`;
 }
