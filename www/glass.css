@@ -17,7 +17,7 @@ body { -webkit-tap-highlight-color:transparent; }
 :root:root[data-period] body,:root:root[data-period] body :is(button,input,select,textarea,.btn,.kit-tab,.kit-pill,.kit-title strong) { font-family:var(--ios-font); }
 
 /* ── The material ── */
-:root:root[data-period] body :is(.kit-top .kit-pill,.kit-top .mama-home,.room-header .mama-home,.global-controls,.profile-menu,.room-header .app-menu-toggle,.room-header .universe-toggle) {
+:root:root[data-period] body :is(.kit-top .kit-pill,.kit-top .mama-home,.room-header .mama-home,.global-controls,.game-fan-step,.profile-menu,.room-header .app-menu-toggle,.room-header .universe-toggle) {
   background:var(--glass-bg) !important; border:0 !important;
   -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:var(--glass-blur);
   box-shadow:var(--glass-edge),var(--glass-shadow) !important;
@@ -273,6 +273,24 @@ body.village-home .game-tile :is(.tile-art,.tile-art img) { border:0 !important;
   :root:root[data-period] body.village-home .game-tile .tile-copy { min-height:84px; padding:10px 8px 6px !important; }
   :root:root[data-period] body.village-home .tile-players { font-size:12px; }
 }
+
+/* ── Card fan ── */
+.game-fan { --w:min(66vw,270px); position:relative; isolation:isolate; margin:2px 0 26px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.game-fan-cards { position:relative; height:calc(var(--w) * 1.15); margin-inline:calc(50% - 50vw); overflow:hidden; touch-action:pan-y; cursor:grab; }
+.game-fan-cards:active { cursor:grabbing; }
+.game-fan-card { position:absolute; left:50%; top:8px; width:var(--w); margin-left:calc(var(--w) / -2); border-radius:28px; overflow:hidden; background:#fff; color:var(--ios-1); text-decoration:none; transform-origin:50% 120%; box-shadow:0 0 0 .5px #00000014,0 8px 22px #1c232026; will-change:transform; -webkit-user-drag:none; }
+.game-fan-card::after { content:''; position:absolute; inset:0; background:#1c2320; opacity:var(--dim,0); pointer-events:none; }
+.game-fan-card img { display:block; width:100%; height:calc(var(--w) * .73); object-fit:cover; pointer-events:none; }
+.game-fan-card span { display:flex; align-items:center; justify-content:space-between; gap:8px; height:calc(var(--w) * .235); padding:0 16px; }
+.game-fan-card b { min-width:0; overflow:hidden; font-size:clamp(15px,calc(var(--w) * .067),18px); font-weight:700; line-height:1.35; letter-spacing:-.2px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+.game-fan-card small { flex:none; color:var(--ios-2); font-size:12px; }
+.game-fan-bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:10px; }
+.game-fan-play { display:grid; place-items:center; width:168px; min-height:50px; border-radius:99px; background:var(--card-color); color:#fff; font-size:17px; font-weight:600; text-decoration:none; box-shadow:inset 0 1px 1px #ffffff73,0 6px 18px color-mix(in srgb,var(--card-color) 28%,transparent); transition:background-color .25s,transform .2s; }
+.game-fan-play[aria-disabled=true] { opacity:.5; }
+.game-fan-step { display:grid; place-items:center; width:50px; height:50px; padding:0; border-radius:50%; color:var(--ios-1); cursor:pointer; transition:transform .2s; }
+.game-fan-step svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.game-fan :is(.game-fan-play,.game-fan-step):active { transform:scale(.95); }
+@media(max-height:500px) and (orientation:landscape) { .game-fan { --w:210px; } :root:root[data-period] body.village-home .games-header { position:relative !important; } }
 
 /* ── Fallbacks: solid when blur is missing, unwanted or hard to read ── */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { :root { --glass-bg:#fbfaf8f7; } }

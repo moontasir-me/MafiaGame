@@ -1,0 +1,119 @@
+/* The home page's card fan: every cover faces the player, the front one opens its game.
+   Swipe, tap a side card, use the arrows or the arrow keys. The tiles below stay the full list. */
+import { t } from './locale.mjs';
+
+/* How far a card sits from the front, the short way round the loop. */
+export const offset = (index, position, count) => {
+  const d = (((index - position) % count) + count) % count;
+  return d > count / 2 ? d - count : d;
+};
+/* Where a swipe comes to rest: a flick moves on, a slow drag settles on the nearest card. */
+export const landing = (position, speed, start) => {
+  const nearest = Math.round(position);
+  if (Math.abs(speed) < .0015) return nearest;
+  const flick = Math.max(-1.5, Math.min(1.5, speed * 60)), to = Math.round(position + flick), way = Math.sign(speed);
+  return nearest === Math.round(start) && to === nearest ? nearest + way : to;
+};
+
+function build() {
+  const place = document.querySelector('.tong-browse'), tiles = [...document.querySelectorAll('.game-tiles .game-tile')];
+  if (!place || !tiles.length) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), count = tiles.length;
+  const chevron = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const root = document.createElement('section');
+  root.className = 'game-fan'; root.dataset.noTranslate = '';
+  root.innerHTML = `<div class="game-fan-cards"></div><div class="game-fan-bar"><button type="button" class="game-fan-step" data-step="-1">${chevron('m14.5 5-7 7 7 7')}</button><a class="game-fan-play"></a><button type="button" class="game-fan-step" data-step="1">${chevron('m9.5 5 7 7-7 7')}</button></div><p class="tong-sr-only" aria-live="polite"></p>`;
+  const deck = root.querySelector('.game-fan-cards'), play = root.querySelector('.game-fan-play'), live = root.querySelector('p');
+  const cards = tiles.map((tile, index) => {
+    const card = document.createElement('a'), source = tile.querySelector('img');
+    card.className = 'game-fan-card'; card.draggable = false; card.dataset.index = index; card.tabIndex = -1; card.setAttribute('aria-hidden', 'true');
+    card.innerHTML = '<img alt="" width="600" height="400" decoding="async" draggable="false"><span><b></b><small></small></span>';
+    const image = card.querySelector('img'); image.sizes = '270px'; image.srcset = source.getAttribute('srcset') || ''; image.src = source.getAttribute('src');
+    deck.append(card); return card;
+  });
+  place.before(root);
+
+  let position = 0, target = 0, front = -1, speed = 0, frame = 0, last = 0, drag = null, moved = false;
+  const wrap = n => ((n % count) + count) % count;
+  function draw() {
+    cards.forEach((card, index) => {
+      const d = offset(index, position, count), a = Math.abs(d), side = Math.sign(d);
+      card.style.visibility = a > 2.7 ? 'hidden' : 'visible';
+      if (a > 2.7) return;
+      const near = Math.min(a, 1), far = Math.max(a - 1, 0);
+      card.style.transform = `translate3d(${(side * (near * 58 + far * 24)).toFixed(2)}%,${(near * -1 + far * 1).toFixed(2)}%,0) rotate(${(side * (near * 5 + far * 4)).toFixed(2)}deg) scale(${(1 - near * .16 - far * .1).toFixed(3)})`;
+      card.style.zIndex = String(100 - Math.round(a * 10));
+      card.style.setProperty('--dim', (near * .1 + far * .12).toFixed(3));
+      card.style.opacity = a > 2 ? String(Math.max(0, (2.7 - a) / .7)) : '1';
+    });
+    const now = wrap(Math.round(position));
+    if (now !== front) { front = now; paint(); if (drag) navigator.vibrate?.(5); }
+  }
+  function paint() {
+    const tile = tiles[front], off = tile.classList.contains('is-off');
+    cards.forEach((card, index) => card.classList.toggle('is-front', index === front));
+    play.href = tile.href; play.textContent = t('খেলুন', 'Play'); play.setAttribute('aria-disabled', String(off));
+    play.setAttribute('aria-label', `${tile.querySelector('h2').textContent}: ${play.textContent}`);
+    root.style.setProperty('--card-color', getComputedStyle(tile).getPropertyValue('--card-color') || '#176e5c');
+  }
+  function label() {
+    cards.forEach((card, index) => {
+      const tile = tiles[index]; card.href = tile.href;
+      card.querySelector('b').textContent = tile.querySelector('h2').textContent;
+      card.querySelector('small').textContent = tile.querySelector('.tile-players')?.textContent.trim() || '';
+    });
+    root.setAttribute('aria-label', t('খেলা বেছে নিন', 'Choose a game'));
+    root.querySelector('[data-step="-1"]').setAttribute('aria-label', t('আগের খেলা', 'Previous game'));
+    root.querySelector('[data-step="1"]').setAttribute('aria-label', t('পরের খেলা', 'Next game'));
+    paint();
+  }
+  /* A critically damped spring, the way iOS settles a card. */
+  function tick(time) {
+    frame = 0;
+    let dt = last ? Math.min((time - last) / 1000, .25) : 1 / 60; last = time;
+    for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); speed += ((target - position) * 190 - speed * 27.5) * h; position += speed * h; }
+    if (Math.abs(target - position) < .002 && Math.abs(speed) < .02) { position = target = wrap(target); speed = 0; draw(); return; }
+    draw(); frame = requestAnimationFrame(tick);
+  }
+  function go(to) {
+    target = to; live.textContent = tiles[wrap(to)].querySelector('h2').textContent;
+    if (still.matches) { position = target = wrap(to); draw(); } else if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
+  }
+
+  root.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return; moved = false;
+    if (!e.target.closest('.game-fan-cards')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: position, start: position, lastX: e.clientX, time: e.timeStamp, v: 0, unit: cards[0].offsetWidth * .6 };
+  });
+  root.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!moved) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      moved = true; root.setPointerCapture(e.pointerId); cancelAnimationFrame(frame); frame = 0; speed = 0; drag.x = e.clientX; drag.from = position;
+    }
+    const gap = Math.max(e.timeStamp - drag.time, 1); drag.v = drag.v * .5 - (e.clientX - drag.lastX) / gap / drag.unit * .5; drag.lastX = e.clientX; drag.time = e.timeStamp;
+    position = target = drag.from - (e.clientX - drag.x) / drag.unit; draw();
+  });
+  const release = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const v = e.timeStamp - drag.time > 90 ? 0 : drag.v, start = drag.start; drag = null;
+    if (moved) { speed = Math.max(-8, Math.min(8, v * 1000)); go(landing(position, v, start)); }
+  };
+  root.addEventListener('pointerup', release); root.addEventListener('pointercancel', release);
+  root.addEventListener('click', e => {
+    if (moved) { e.preventDefault(); moved = false; return; }
+    const step = e.target.closest('[data-step]'), card = e.target.closest('.game-fan-card');
+    if (step) return go(Math.round(target) + Number(step.dataset.step));
+    const index = card ? Number(card.dataset.index) : front;
+    if (card && index !== front) { e.preventDefault(); go(Math.round(position + offset(index, position, count))); }
+    else if (tiles[index].classList.contains('is-off')) e.preventDefault();
+  });
+  root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(target) + (e.key === 'ArrowRight' ? 1 : -1)); } });
+
+  let queued = 0; const relabel = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; label(); }); };
+  new MutationObserver(relabel).observe(document.querySelector('.game-tiles'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["href", "class"] });
+  addEventListener('app-language-change', relabel);
+  draw(); label();
+}
+if (typeof document !== 'undefined') build();
