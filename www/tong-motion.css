@@ -1,0 +1,61 @@
+/* Tong motion: compositor-only effects around the games, never on board pieces. */
+:root { --tong-spring:cubic-bezier(.18,.85,.28,1); }
+.tong-roll { --card-color:#176e5c; --r:150px; --w:92px; position:relative; margin:4px 0 24px; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
+.tong-roll.is-dragging { cursor:grabbing; }
+.tong-roll-viewport { position:relative; height:196px; margin-inline:calc(50% - 50vw); perspective:820px; overflow:hidden; }
+.tong-roll-tilt { position:absolute; left:50%; top:47%; transform:rotateX(-24deg); transform-style:preserve-3d; }
+.tong-roll-track { transform-style:preserve-3d; will-change:transform; }
+.tong-roll-card {
+  position:absolute; width:var(--w); aspect-ratio:3/2; margin:calc(var(--w) / -3) 0 0 calc(var(--w) / -2);
+  transform:rotateY(var(--roll-angle)) translateZ(var(--r)) rotateY(-68deg); border-radius:10px; overflow:hidden;
+  box-shadow:0 0 0 1px #ffffffb8; cursor:pointer; transition:transform .35s var(--tong-spring);
+}
+.tong-roll-card img { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.tong-roll-card.is-front { transform:rotateY(var(--roll-angle)) translateZ(calc(var(--r) + 16px)) rotateY(0) scale(1.12); }
+.tong-roll-preview { position:relative; z-index:2; max-width:460px; margin:-8px auto 0; }
+.tong-roll-open { display:block; padding:8px; border-radius:32px; color:inherit; text-decoration:none; -webkit-user-drag:none; transition:scale .3s var(--tong-spring); }
+.tong-roll-open:active { scale:.98; }
+.tong-roll-art { display:block; border-radius:25px; overflow:hidden; aspect-ratio:2/1; background:#e7e3d4; }
+.tong-roll-art img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 38%; }
+.tong-roll-row { display:flex; align-items:center; gap:12px; padding:11px 6px 5px 12px; }
+.tong-roll-text { flex:1; min-width:0; }
+.tong-roll-text strong { display:block; overflow:hidden; font-size:19px; font-weight:700; line-height:1.45; letter-spacing:-.2px; white-space:nowrap; text-overflow:ellipsis; }
+.tong-roll-text small { display:block; font-size:13px; line-height:1.4; color:var(--ios-2,#5d665f); }
+.tong-roll-play { flex:none; display:grid; place-items:center; min-width:92px; min-height:46px; padding:0 20px; border-radius:99px; background:var(--card-color); color:#fff; font-size:16px; font-weight:600; }
+.tong-roll-open[aria-disabled=true] { opacity:.55; }
+.tong-roll-step { position:absolute; top:calc((100% - 78px) / 2); display:grid; place-items:center; width:44px; height:44px; margin-top:-18px; padding:0; border:0; border-radius:50%; color:#1d2b26; cursor:pointer; }
+.tong-roll-step[data-roll="-1"] { left:18px; }
+.tong-roll-step[data-roll="1"] { right:18px; }
+.tong-roll-step svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+@media(min-width:760px) { .tong-roll { --r:330px; --w:150px; } .tong-roll-viewport { height:350px; perspective:1300px; } .tong-roll-preview { margin-top:-70px; } }
+@media(max-width:374px) { .tong-roll { --r:128px; --w:82px; } .tong-roll-viewport { height:172px; } }
+
+/* One short ink splash for buttons; no DOM is added inside controls. */
+body.tong-motion-ready :is(.btn,.tong-tea-button,.tong-filter,.play-switch button,.tong-roll-play) { position:relative; overflow:hidden; }
+body.tong-motion-ready .tong-motion-hit::after {
+  content:''; position:absolute; left:var(--ink-x,50%); top:var(--ink-y,50%);
+  width:18px; height:18px; margin:-9px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,#fff9,#ffe5a25c 40%,transparent 72%);
+  animation:tong-ink .5s ease-out both;
+}
+@keyframes tong-ink { from { transform:scale(.2); opacity:.85; } to { transform:scale(20); opacity:0; } }
+body.tong-motion-ready .screen-in>* { animation:none; }
+body.tong-motion-ready :is(.dialog,.room-dialog,.rank-sheet,.score-sheet) { animation:none; }
+body.tong-motion-ready .kit-tab.is-active .icon { animation:tong-tab .38s var(--tong-spring) both; }
+@keyframes tong-tab { 0% { translate:0 3px; } 55% { translate:0 -3px; } 100% { translate:0 0; } }
+body.tong-motion-ready :is(.du-seat.is-on,.tg-seat.is-on,.cr-seat.is-on,.dt-p.is-turn,.seat4.is-turn,.rs-seat.is-turn,.rs-you.is-turn) {
+  animation:tong-turn 2.2s ease-in-out infinite;
+}
+@keyframes tong-turn {
+  0%,100% { box-shadow:0 0 0 2px color-mix(in srgb,var(--game-color,#176e5c) 13%,transparent); }
+  50% { box-shadow:0 0 0 4px color-mix(in srgb,var(--game-color,#176e5c) 28%,transparent),0 3px 14px color-mix(in srgb,var(--game-color,#176e5c) 10%,transparent); }
+}
+body.tong-motion-ready :is(.ludo-seg,.cr-seg,.tg-seg,.dt-seg,.du-seg,.rs-seg,.num-row) button { transition:background-color .18s,border-color .18s,box-shadow .18s; }
+.tong-confetti { position:fixed; inset:0; z-index:90; overflow:hidden; pointer-events:none; }
+.tong-confetti i { position:absolute; top:-14px; left:var(--conf-x); width:7px; height:12px; border-radius:2px; background:var(--conf-color); animation:tong-confetti 1.9s var(--conf-delay) cubic-bezier(.15,.4,.5,1) both; }
+@keyframes tong-confetti { from { transform:translate3d(0,-15px,0) rotate(0); opacity:0; } 12% { opacity:.9; } to { transform:translate3d(var(--conf-drift),88vh,0) rotate(var(--conf-turn)); opacity:0; } }
+body.tong-motion-sleep :is(.du-seat,.tg-seat,.cr-seat,.dt-p,.seat4,.rs-seat,.rs-you) { animation-play-state:paused; }
+@media(prefers-reduced-motion:reduce) {
+  body.tong-motion-ready *,body.tong-motion-ready *::before,body.tong-motion-ready *::after { animation:none !important; }
+  .tong-roll-track { will-change:auto; }
+}
