@@ -12,6 +12,7 @@ const historical={
  bodyguard:['Mohanlal','Siraj’s trusted ally','Siraj promoted Mohanlal to peshkar of the diwan’s office. He was influential at court and a trusted ally of Siraj.'],
  doctor:['Hakim Ali Gilani','The age of Akbar and Jahangir','Physician and medical author Ali Gilani served at the courts of Akbar and Jahangir. His Mughal era preceded Siraj’s lifetime.'],
  astrologer:['Varahamihira','Ujjain · sixth century','Varahamihira was an astronomer and mathematician. His important works include Brihat Samhita and Brihat Jataka. He lived many centuries before Plassey.'],
+ saint:['An unnamed saint','On the roads of Bengal · eighteenth century','Fakirs and sannyasis travelled between Bengal’s villages in groups, living on alms. Company rule restricted their movement and collections. In the later eighteenth century they resisted the Company; Fakir Majnu Shah was one of their main leaders. This character is one of them, name unknown.'],
  villager:['An unnamed villager','Rural Bengal · eighteenth century','His name is absent from the records: one of Bengal’s millions of peasants. Maratha raids devastated western Bengal in the 1740s, recorded in Gangaram’s Maharashtra Purana (1751). After Plassey, the Company gained revenue rights in 1765 and taxation intensified. In 1772 Warren Hastings reported that the famine of 1769–70 had killed about a third of Bengal’s population; revenue collected in 1771 nevertheless exceeded earlier years.']
 };
 for(const entry of Object.values(CHARACTERS.bn))for(const c of(Array.isArray(entry)?entry:[entry])){const english=historical[c.asset];['name','era','history'].forEach((field,i)=>WORLD_PAIRS.push([c[field],english[i]]));}
@@ -25,7 +26,8 @@ const sicilian=[
  ['লুকা ব্রাসি','ভিটোর দুর্ধর্ষ সহচর। অবিশ্বস্ত হওয়ার ভান করে প্রতিদ্বন্দ্বীদের কাছ থেকে খবর সংগ্রহ করতে যান।'],
  ['কার্লো রিজি','কনির স্বামী সনিকে ফাঁদে ফেলতে সাহায্য করে বিশ্বাসঘাতকতা করেন। পরে পরিবার প্রতিশোধ নেয়।'],
  ['টম হেগেন','পরিবারের আইনজীবী ও উপদেষ্টা। জোট, দায়িত্ব এবং প্রতিটি সিদ্ধান্তের মূল্য বিচার করেন।'],
- ['আমেরিগো বোনাসেরা','ন্যায়বিচারের জন্য ডন করলিওনের কাছে আসা অন্ত্যেষ্টিক্রিয়ার ব্যবসায়ী। তাঁর আবেদন থেকেই উপন্যাসের অনুগ্রহ ও দায়বদ্ধতার জগৎ শুরু।']
+ ['আমেরিগো বোনাসেরা','ন্যায়বিচারের জন্য ডন করলিওনের কাছে আসা অন্ত্যেষ্টিক্রিয়ার ব্যবসায়ী। তাঁর আবেদন থেকেই উপন্যাসের অনুগ্রহ ও দায়বদ্ধতার জগৎ শুরু।'],
+ ['মামা করলিওনে','ভিটোর ধর্মপ্রাণ স্ত্রী পারিবারিক ব্যবসার বাইরে থাকেন। রোজ সকালে গির্জায় যান, স্বামীর আত্মার জন্য প্রার্থনা করেন।']
 ];
 Object.values(CHARACTERS.en).flat().forEach((c,i)=>{WORLD_PAIRS.push([sicilian[i][0],c.name],[sicilian[i][1],c.history],['দ্য গডফাদার · মারিও পুজো',c.era]);});
 const classic=[
@@ -34,6 +36,7 @@ const classic=[
  ['জামাল','পরিশ্রমী সাধারণ গ্রামবাসী। সামর্থ্য অল্প, বিচারবুদ্ধি তীক্ষ্ণ।'],
  ['কনস্টেবল করিম','পাড়ার পুলিশ কর্মকর্তা; প্রশ্ন করেন একটু বেশিই।'],
  ['মিন্টু','চায়ের দোকানের নিয়মিত মুখ; আড্ডার খবরের চেয়েও দ্রুত তাঁর পক্ষ বদলায়।'],
+ ['ফকির চাচা','শান্ত স্বভাবের প্রবীণ, সবাই আগে তাঁকেই সালাম দেয়। পাড়ার কেউ তাঁর ক্ষতি করার সাহস পায় না।'],
  ['চায়ের ওস্তাদ কুদ্দুস','হোস্ট চা ঢালেন, রোল বণ্টন করেন আর আসর সামলান।']
 ];
 Object.values(CHARACTERS.classic).forEach((c,i)=>WORLD_PAIRS.push([classic[i][0],c.name],[classic[i][1],c.history],['ক্লাসিক · বাংলাদেশ',c.era]));
@@ -46,9 +49,9 @@ WORLD_PAIRS.push(
  ['পলাশীর যুদ্ধ হয় ১৭৫৭ সালের ২৩ জুন। সিরাজের প্রতিপক্ষ কোম্পানির বাহিনীর নেতৃত্বে ছিলেন ক্লাইভ।','The Battle of Plassey took place on 23 June 1757. Clive commanded the Company forces opposing Siraj.'],
  ['সিসিলির আসর','A Sicilian Affair'],['সিসিলি · পরিবারের আসর','SICILY · THE FAMILY’S TABLE'],
  ['বিশ্বস্ততার মূল্য আছে।','Loyalty has a price.'],['কে সেই মূল্য দেবে?','Who will pay?'],
- ['দশটি মুখ। অনিশ্চিত বিশ্বস্ততা।','Ten faces. Uncertain loyalties.'],
+ ['এগারোটি মুখ। অনিশ্চিত বিশ্বস্ততা।','Eleven faces. Uncertain loyalties.'],
  ['সিসিলির এই গ্রামে অনুগ্রহ নীরবতা কেনে, চেনা মুখও ভরসা দেয় না। মাফিয়া তাদের পরিকল্পনা করেছে। কাউকে বিশ্বাসঘাতক বলার আগে ভাবুন, কার বিশ্বস্ততার মূল্য আপনি দিতে পারবেন।',UNIVERSES.en.story],
- ['পাড়ার গোপন কথা','The neighborhood has secrets'],['বাংলাদেশ · পাড়ার আসর','BANGLADESH · THE NEIGHBORHOOD TABLE'],['চেনা বন্ধুরা।','Same friends.'],['নতুন সন্দেহ।','New suspicions.'],['পাঁচ রোল। সন্দেহভাজনে ভরা এক পাড়া।','Five roles. A whole neighborhood of suspects.'],
+ ['পাড়ার গোপন কথা','The neighborhood has secrets'],['বাংলাদেশ · পাড়ার আসর','BANGLADESH · THE NEIGHBORHOOD TABLE'],['চেনা বন্ধুরা।','Same friends.'],['নতুন সন্দেহ।','New suspicions.'],['ছয় রোল। সন্দেহভাজনে ভরা এক পাড়া।','Six roles. A whole neighborhood of suspects.'],
  ['চা এসেছে। চেনা মুখেরা জমেছে। কেউ বিপজ্জনক গোপন কথা লুকোয়, কেউ আপনাকে বাঁচায়, কেউ প্রকাশের চেয়েও বেশি জানে। বন্ধুদের বিশ্বাস করুন, ভেবেচিন্তে।',UNIVERSES.classic.story],
  ['মানুষের প্রথম কর্তব্য নিজেকে বাঁচিয়ে রাখা।','A man’s first duty is to keep himself alive.'],['সত্য একদিন প্রকাশ পাবেই।','The truth will out.'],['মুখে রাখো মিথ্যে হাসি, মনের গোপন কথা ঢেকে।','False face must hide what the false heart doth know.'],
  ['মারিও পুজো · দ্য সিসিলিয়ান','Mario Puzo · The Sicilian'],['উইলিয়াম শেক্‌সপিয়র · দ্য মার্চেন্ট অব ভেনিস','William Shakespeare · The Merchant of Venice'],['উইলিয়াম শেক্‌সপিয়র · ম্যাকবেথ','William Shakespeare · Macbeth']

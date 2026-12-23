@@ -135,3 +135,10 @@ html{scroll-padding-block:100px 110px}body:not(.village-home){background:var(--b
 .village-home .tong-hero>.hang-lantern svg{background:#172c25e8;border:1px solid #d6b36f;border-radius:10px;padding:3px;box-sizing:content-box}.table-playing .bag-panel{position:relative!important;inset:auto!important}.table-playing .bag-panel .bag-end-game{position:absolute;top:12px;right:12px;bottom:auto;width:auto;min-width:96px;margin:0}.table-playing .bag-panel>.eyebrow,.table-playing .bag-panel>h2{padding-right:104px}.table-playing .bag-panel>h2{min-height:27px}
 
 .global-language[hidden]{display:none!important}
+
+/* Rows carrying a night-immunity note (Scientist, Saint) need room for a third line. */
+.mafia-host-playing .host-row:has(.immunity-note){min-height:78px}
+/* The tea-stall results page is light, so the Mafia-win theme must not darken its bars and pills under dark text. */
+:root.mafia-victory[data-period] :is(.kit-tabs,.kit-pill){background:#fff8e9!important;color:#233e37!important}
+:root.mafia-victory[data-period] .kit-pill :is(small,strong,span){color:#233e37!important}
+:root.mafia-victory[data-period] .rank-table thead th{color:#fbe9e5!important}

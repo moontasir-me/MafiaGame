@@ -5,11 +5,12 @@ export const ROLES = {
  VILLAGER: {name:'গ্রামবাসী',enName:'Villager',icon:'person',color:'gray',team:'VILLAGER',description:'পকেট হালকা, বুদ্ধি ভারী! গামছা কাঁধে চা খাও আর কথার ফাঁকে মাফিয়া খুঁজে বের করো। গ্রাম জিতলে তোমার ১ পয়েন্ট।',enDescription:'A humble villager with a sharp mind. Sip your cha, listen to the gossip and vote out the Mafia. Village win: 1 point.'},
  BETRAYER: {name:'বিশ্বাসঘাতক',enName:'Betrayer',icon:'mask',color:'purple',team:'MAFIA',optional:true,description:'মুখে বন্ধু, মনে মাফিয়া! তুমি মাফিয়া দলের গোপন সঙ্গী। ভোটে ওদের সাহায্য করো। সব আসল মাফিয়া বাদ গেলে তোমার একার হাতে রাতের আক্রমণ নেই।',enDescription:'A friend on the outside, a Mafia ally inside. Help them in the vote. You count with the Mafia at parity, but cannot keep night attacks going after all actual Mafia are out.'},
  ASTROLOGER: {name:'বিজ্ঞানী',enName:'Biggani',icon:'spark',color:'gold',team:'VILLAGER',optional:true,description:'হাত দেখে বলি—আজ চায়ে চিনি কম! মাফিয়ার রাতের আক্রমণ তোমাকে মারতে পারে না। তবে সবার ভোটে তুমি বাদ পড়তে পারো।',enDescription:'The Gonok has seen it in the stars: tonight’s tea needs more sugar! Mafia night attacks cannot kill you. A village vote can still send you out.'},
- BODYGUARD: {name:'বডিগার্ড',enName:'Bodyguard',icon:'shield',color:'olive',team:'VILLAGER',optional:true,description:'টংয়ের পাহারাদার বড় ভাই! প্রতি রাতে একজনকে পাহারা দাও। কাকে রক্ষা করছ হোস্টকে বলো—হোস্ট মুখে রাতের ঘটনা চালাবে।',enDescription:'The tong’s protective big brother. Guard one person each night through the host. The host resolves protection in person. Village win: 1 point.'}
+ BODYGUARD: {name:'বডিগার্ড',enName:'Bodyguard',icon:'shield',color:'olive',team:'VILLAGER',optional:true,description:'টংয়ের পাহারাদার বড় ভাই! প্রতি রাতে একজনকে পাহারা দাও। কাকে রক্ষা করছ হোস্টকে বলো—হোস্ট মুখে রাতের ঘটনা চালাবে।',enDescription:'The tong’s protective big brother. Guard one person each night through the host. The host resolves protection in person. Village win: 1 point.'},
+ SAINT: {name:'সাধু',enName:'Saint',icon:'spark',color:'gold',team:'VILLAGER',optional:true,description:'মাফিয়া রাতে তোমাকে মারতে পারে না। কিন্তু ভোটে তুমি বাদ পড়লে মাফিয়া সঙ্গে সঙ্গে জিতে যায়। গ্রাম জিতলে তোমার ১ পয়েন্ট।',enDescription:'The Mafia cannot kill you at night. But if the village votes you out, the Mafia win at once. Village win: 1 point.'}
 };
-export const CONFIGURABLE_ROLES=['MAFIA','DOCTOR','POLICE','BETRAYER','ASTROLOGER','BODYGUARD'];
+export const CONFIGURABLE_ROLES=['MAFIA','DOCTOR','POLICE','BETRAYER','ASTROLOGER','BODYGUARD','SAINT'];
 export const maxMafia=n=>Math.floor((n-1)/2);
-export const defaultRoleCounts=n=>({MAFIA:Math.max(1,Math.floor(n/4)),DOCTOR:1,POLICE:1,BETRAYER:0,ASTROLOGER:0,BODYGUARD:0});
+export const defaultRoleCounts=n=>({MAFIA:Math.max(1,Math.floor(n/4)),DOCTOR:1,POLICE:1,BETRAYER:0,ASTROLOGER:0,BODYGUARD:0,SAINT:0});
 export const teamOf=role=>ROLES[role==='CITIZEN'?'VILLAGER':role]?.team??'VILLAGER';
 export function roleCounts(n,config){
  const counts=Object.fromEntries(CONFIGURABLE_ROLES.map(r=>[r,config[r]??0]));
@@ -48,8 +49,11 @@ export function eliminatePlayer(game,id,cause){
  if(!['NIGHT','VOTE'].includes(cause))throw Error('INVALID_CAUSE');
  const p=game.players.find(p=>p.id===id);if(!p||!p.isAlive||game.status!=='host')throw Error('INVALID_ELIMINATION');
  if(p.role==='ASTROLOGER'&&cause==='NIGHT')throw Error('JOTISHI_IMMUNE');
+ if(p.role==='SAINT'&&cause==='NIGHT')throw Error('SAINT_IMMUNE');
  p.isAlive=false;p.diedInRound=game.currentRound;p.deathCause=cause;
 }
+// Voting out a Saint hands the Mafia the game at once, with no final police guess.
+export const saintVotedOut=game=>!!game?.players?.some(p=>p.role==='SAINT'&&!p.isAlive&&p.deathCause==='VOTE');
 export function canGuessPolice(game){return game.players.some(p=>p.role==='MAFIA')&&game.players.some(p=>p.role==='POLICE')&&!game.finalGuess;}
 export function victoryPoints(player,winner){
  if(teamOf(player.role)!==winner)return 0;
@@ -84,6 +88,8 @@ export function migrateGame(game){
  if(game.winner==='CITIZEN')game.winner='VILLAGER';
  if(game.lastSuggestion==='CITIZEN')game.lastSuggestion='VILLAGER';
  if(!game.roleCounts){game.roleCounts=game.players.length?Object.fromEntries(CONFIGURABLE_ROLES.map(r=>[r,game.players.filter(p=>p.role===r).length])):{...defaultRoleCounts(game.names.length),MAFIA:game.mafiaCount||1};}
+ // Setups saved before a role existed start that role at zero.
+ CONFIGURABLE_ROLES.forEach(r=>{game.roleCounts[r]??=0;});
  // Preserve legacy results and manually entered scores without retroactive awards.
  if(game.status==='over')game.awardsApplied=true;
  return game;

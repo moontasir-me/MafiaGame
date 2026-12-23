@@ -14,7 +14,7 @@ export function nextQuote(locale,storage=localStorage){
 }
 const nam='https://collection.nam.ac.uk/detail.php?acc=1968-06-269-1';
 const umichand='https://en.banglapedia.org/index.php/Umichand';
-export const HISTORICAL_ROLES=Object.fromEntries(['MAFIA','BETRAYER','POLICE','DOCTOR','VILLAGER','ASTROLOGER','BODYGUARD'].map(role=>{const c=characterFor(role,'bn');return [role,{name:c.name,note:c.history,url:c.source}];}));
+export const HISTORICAL_ROLES=Object.fromEntries(['MAFIA','BETRAYER','POLICE','DOCTOR','VILLAGER','ASTROLOGER','BODYGUARD','SAINT'].map(role=>{const c=characterFor(role,'bn');return [role,{name:c.name,note:c.history,url:c.source}];}));
 export const HISTORY_CARDS=[
  ...Object.values(HISTORICAL_ROLES).filter(x=>x.url),
  {name:'উমিচাঁদ',note:'উমিচাঁদ ছিলেন বণিক ও দরবারের আলোচনার মধ্যস্থতাকারী; সেনাপতি নন। পলাশীর ষড়যন্ত্রে তাঁর যোগ ছিল।',url:umichand},
