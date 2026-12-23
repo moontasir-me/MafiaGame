@@ -2,7 +2,7 @@ import {scheduleViewportFit} from './viewport-fit.mjs';
 import {mamaHomeMarkup} from './ui-kit.mjs';
 import {enhancePlayerSuggestions} from './player-suggestions.mjs';
 import {getLanguage,saveLanguage,t} from './locale.mjs';
-export function applyLight(){let lit=true;try{lit=localStorage.getItem('shitolpati.light')!=='moon';}catch{}document.documentElement.dataset.light=lit?'lamp':'moon';document.documentElement.dataset.period=lit?'night':'day';return lit;}
+export const applyLight=()=>window.paintTheme();
 export function switchLanguage(){saveLanguage(getLanguage()==='en'?'bn':'en');dispatchEvent(new Event('app-language-change'));}
 const keys={mafia:'mafia.game.v1',spy:'mafia.spy.pass.v1',kalidas:'kalidas.v1',pen:'pen.v2',fib:'fib.v2',shotoronji:'shotoronji.v1',chor:'chor.v1',ludo:'ludo.v1',carrom:'carrom.v1',dots:'dots.v1',tinguti:'tinguti.v1',katakuti:'katakuti.v1',pool:'pool.v1'};
 export function resetForSetup(slug,storage,session){const key=keys[slug];if(slug==='mafia')storage.removeItem(key);else if(key){const s=JSON.parse(storage.getItem(key)||'null');if(s){Object.assign(s,{phase:'setup',match:null,g:null,round:null,set:null,online:null});for(const p of s.players||[])Object.assign(p,{alive:true,isAlive:true,quit:false,out:false});storage.setItem(key,JSON.stringify(s));}}session.removeItem(slug+'.online');}

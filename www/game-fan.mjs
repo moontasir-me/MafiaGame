@@ -1,5 +1,5 @@
 /* The home page's card fan: every cover faces the player, the front one opens its game.
-   Swipe, tap a side card, use the arrows or the arrow keys. The tiles below stay the full list. */
+   It glides on by itself until someone touches it. Swipe, tap a side card, use the arrows or the arrow keys. The tiles below stay the full list. */
 import { t } from './locale.mjs';
 
 /* How far a card sits from the front, the short way round the loop. */
@@ -33,7 +33,7 @@ function build() {
   });
   place.before(root);
 
-  let position = 0, target = 0, front = -1, speed = 0, frame = 0, last = 0, drag = null, moved = false;
+  let position = 0, target = 0, front = -1, speed = 0, frame = 0, last = 0, drag = null, moved = false, soft = false;
   const wrap = n => ((n % count) + count) % count;
   function draw() {
     cards.forEach((card, index) => {
@@ -71,14 +71,23 @@ function build() {
   function tick(time) {
     frame = 0;
     let dt = last ? Math.min((time - last) / 1000, .25) : 1 / 60; last = time;
-    for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); speed += ((target - position) * 190 - speed * 27.5) * h; position += speed * h; }
+    for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); speed += ((target - position) * (soft ? 40 : 190) - speed * (soft ? 12.6 : 27.5)) * h; position += speed * h; }
     if (Math.abs(target - position) < .002 && Math.abs(speed) < .02) { position = target = wrap(target); speed = 0; draw(); return; }
     draw(); frame = requestAnimationFrame(tick);
   }
-  function go(to) {
-    target = to; live.textContent = tiles[wrap(to)].querySelector('h2').textContent;
+  function go(to, alone = false) {
+    target = to; soft = alone; if (!alone) live.textContent = tiles[wrap(to)].querySelector('h2').textContent;
     if (still.matches) { position = target = wrap(to); draw(); } else if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
   }
+
+  /* By itself: on to the next card every few seconds, never under a finger, a pointer or the keyboard, nor out of sight. */
+  let timer = 0, seen = false;
+  const REST = 3200, AFTER_TOUCH = 7000;
+  const busy = () => drag || document.hidden || !seen || still.matches || root.matches(':focus-within') && root.querySelector(':focus-visible') || matchMedia('(hover: hover)').matches && root.matches(':hover') || document.querySelector('.home-scrim:not([hidden]),.scrim:not([hidden])');
+  const wait = (time = REST) => { clearTimeout(timer); timer = still.matches ? 0 : setTimeout(() => { if (!busy()) go(Math.round(target) + 1, true); wait(); }, time); };
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (seen) wait(); else clearTimeout(timer); }, { threshold: .5 }).observe(deck);
+  still.addEventListener('change', () => wait());
+  for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'keydown', 'click']) root.addEventListener(type, () => wait(AFTER_TOUCH));
 
   root.addEventListener('pointerdown', e => {
     if (e.button !== 0) return; moved = false;
