@@ -6,7 +6,7 @@
     const night = window.isNight(), set = (name, value) => { const meta = document.querySelector(`meta[name="${name}"]`); if (meta && meta.content !== value) meta.content = value; };
     if (root.dataset.period !== (night ? 'night' : 'day')) root.dataset.period = night ? 'night' : 'day';
     if (root.dataset.light !== (night ? 'lamp' : 'moon')) root.dataset.light = night ? 'lamp' : 'moon';
-    set('theme-color', night ? '#000000' : '#f3f2f0'); set('color-scheme', night ? 'dark' : 'only light');
+    set('theme-color', night ? '#000000' : '#f7efe3'); set('color-scheme', night ? 'dark' : 'only light');
     return night;
   };
   window.paintTheme();

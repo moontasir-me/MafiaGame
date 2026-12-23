@@ -54,7 +54,7 @@ function build() {
     cards.forEach((card, index) => card.classList.toggle('is-front', index === front));
     play.href = tile.href; play.textContent = t('খেলুন', 'Play'); play.setAttribute('aria-disabled', String(off));
     play.setAttribute('aria-label', `${tile.querySelector('h2').textContent}: ${play.textContent}`);
-    root.style.setProperty('--card-color', getComputedStyle(tile).getPropertyValue('--card-color') || '#176e5c');
+    root.style.setProperty('--card-color', getComputedStyle(tile).getPropertyValue('--card-color') || '#b8532a');
   }
   function label() {
     cards.forEach((card, index) => {

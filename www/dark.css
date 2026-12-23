@@ -2,162 +2,139 @@
    Real boards, cards and artwork keep their own colours. */
 :root:root[data-period=night] {
   color-scheme:dark; background:#000;
-  --ios-1:#f5f5f7; --ios-2:#a1a1a8; --ios-bg:#000; --ios-card:#1c1c1e; --ios-solid:#1c1c1e; --ios-raised:#48484a; --ios-hint:#aeaeb4; --ios-fill:#7878803d; --ios-line:#54545899;
-  --page-edge:#000000d9; --glass-bg:#2c2c2e94; --glass-solid:#1c1c1e;
+  --ios-1:#f7efe6; --ios-2:#b5a698; --ios-bg:#000; --ios-card:#1e1916; --ios-solid:#1e1916; --ios-raised:#51453d; --ios-hint:#bfb1a3; --ios-fill:#a58a7538; --ios-line:#6b584a99;
+  --page-edge:#000000d9; --glass-bg:#2e272394; --glass-solid:#1e1916;
   --glass-edge:inset 0 0 0 .5px #ffffff2e,inset 1px 1.5px 1px -1px #ffffff7a,inset -1px -1.5px 1px -1px #ffffff4d;
   --glass-shadow:0 0 0 .5px #0008,0 8px 26px #0009;
-  --tint-text:color-mix(in srgb,var(--tint) 36%,#fff); --tint-deep:color-mix(in srgb,var(--tint) 32%,#fff); --ios-tint-text:#4fdcbd;
-  --game-ink:#f5f5f7; --game-muted:#a1a1a8; --game-paper:#1c1c1e; --game-light:color-mix(in srgb,var(--game-color) 26%,#1c1c1e);
-  --bg:#000; --text:#f5f5f7; --muted:#a1a1a8; --surface:#1c1c1e; --border:#3a3a3c; --ui-ink:#f5f5f7; --ui-muted:#a1a1a8;
+  --tint-text:color-mix(in srgb,var(--tint) 36%,#fff); --tint-deep:color-mix(in srgb,var(--tint) 32%,#fff); --ios-tint-text:#f0b489;
+  --game-ink:#f7efe6; --game-muted:#b5a698; --game-paper:#1e1916; --game-light:color-mix(in srgb,var(--game-color) 26%,#1e1916);
+  --bg:#000; --text:#f7efe6; --muted:#b5a698; --surface:#1e1916; --border:#403630; --ui-ink:#f7efe6; --ui-muted:#b5a698;
 }
-:root:root[data-period=night] body .kit-main>.content { --muted:#a1a1a8; --border:#3a3a3c; }
-:root:root[data-period=night] body.village-home { --home-ink:#f5f5f7; --home-muted:#a1a1a8; --home-line:#3a3a3c; --home-paper:#1c1c1e; --home-accent:#4fdcbd; --tong-paper:#000; --tong-ink:#f5f5f7; --tong-muted:#a1a1a8; --tong-line:#3a3a3c; }
+:root:root[data-period=night] body .kit-main>.content { --muted:#b5a698; --border:#403630; }
+:root:root[data-period=night] body.village-home { --home-ink:#f7efe6; --home-muted:#b5a698; --home-line:#403630; --home-paper:#1e1916; --home-accent:#f0b489; --tong-paper:#000; --tong-ink:#f7efe6; --tong-muted:#b5a698; --tong-line:#403630; }
 
-/* One vivid accent per game, each 4.5:1 or better under white text */
-:root:root[data-period=night] { --game-color:#de2b4b; --game-second:#0b8573; }
-:root:root[data-period=night][data-universe=noir] { --game-color:#3566f5; }
-:root:root[data-period=night][data-universe=kalidas] { --game-color:#9450ec; }
-:root:root[data-period=night]:is([data-universe=pen],[data-universe=dots]) { --game-color:#0a74d6; }
-:root:root[data-period=night]:is([data-universe=fib],[data-universe=carrom]) { --game-color:#00857a; }
-:root:root[data-period=night][data-universe=ludo] { --game-color:#de2f45; }
-:root:root[data-period=night]:has(.shotoronji-page) { --game-color:#6a5cf0; }
-:root:root[data-period=night]:has(.chor-page) { --game-color:#c05800; }
-:root:root[data-period=night]:is([data-universe=tinguti],[data-universe=baghaduli]) { --game-color:#cb4d11; }
-:root:root[data-period=night][data-universe=katakuti] { --game-color:#3f68f0; }
-:root:root[data-period=night]:is([data-universe=pool],[data-universe=dhoni]) { --game-color:#08855a; }
-:root:root[data-period=night][data-universe=rush] { --game-color:#ae42c8; }
-:root:root[data-period=night][data-universe=poker] { --game-color:#cf3580; }
-:root:root[data-period=night] { --game-deep:color-mix(in srgb,var(--game-color) 52%,#000); }
 @supports (color:oklch(from red l c h)) {
-  :root:root[data-period=night] { --tint-text:oklch(from var(--tint) .83 .125 h); --tint-deep:oklch(from var(--tint) .85 .115 h); }
+  :root:root[data-period=night] { --tint-text:oklch(from var(--tint) .84 .09 h); --tint-deep:oklch(from var(--tint) .86 .08 h); }
 }
-:root:root[data-period=night] body.village-home { --ios-tint:#0b8573; }
-:root:root[data-period=night] body.village-home .game-tile { --card-color:#de2b4b; }
-:root:root[data-period=night] body.village-home .game-tile:is(.spy-tile,.pen-tile,.dots-tile,.katakuti-tile) { --card-color:#0a74d6; }
-:root:root[data-period=night] body.village-home .game-tile:is(.kalidas-tile,.chess-tile,.rush-tile) { --card-color:#9450ec; }
-:root:root[data-period=night] body.village-home .game-tile:is(.fib-tile,.carrom-tile,.pool-tile,.dhoni-tile) { --card-color:#08855a; }
-:root:root[data-period=night] body.village-home .game-tile:is(.chor-tile,.tinguti-tile,.baghaduli-tile) { --card-color:#cb4d11; }
-:root:root[data-period=night] body.village-home .game-tile.poker-tile { --card-color:#cf3580; }
-
-/* Greys stay neutral: secondary buttons and unpicked choices are plain, only what is picked is coloured */
-:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.app-menu-dialog,.app-menu-items,.room-menu-items) .btn.secondary:not(.danger,.wrong-btn),:root:root[data-period=night] body.room-page .btn.secondary:not(.danger) { background:#2c2c2e !important; color:var(--tint-text) !important; }
-:root:root[data-period=night] body :is(.dialog,.room-dialog) .btn.secondary:not(.danger,.wrong-btn) { background:#3a3a3c !important; }
-:root:root[data-period=night] body .content :is(.cg-card,.cg-modes>button,.cg-colour>button,.cg-levels>button,.pen-modes>button,.fib-modes>button,.cpu-level>button,.dh-chips>button):not(.is-on):not([aria-checked=true]):not([aria-pressed=true]) { background:#2c2c2e !important; }
-:root:root[data-period=night] body.room-page :is(.controller-card,.personal-stats>div:not(.expired),.panel,.cast-card) { background:#1c1c1e !important; border-color:transparent !important; }
+/* Quiet espresso tones: secondary buttons and unpicked choices are plain, only what is picked is coloured */
+:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.app-menu-dialog,.app-menu-items,.room-menu-items) .btn.secondary:not(.danger,.wrong-btn),:root:root[data-period=night] body.room-page .btn.secondary:not(.danger) { background:#2e2723 !important; color:var(--tint-text) !important; }
+:root:root[data-period=night] body :is(.dialog,.room-dialog) .btn.secondary:not(.danger,.wrong-btn) { background:#403630 !important; }
+:root:root[data-period=night] body .content :is(.cg-card,.cg-modes>button,.cg-colour>button,.cg-levels>button,.pen-modes>button,.fib-modes>button,.cpu-level>button,.dh-chips>button):not(.is-on):not([aria-checked=true]):not([aria-pressed=true]) { background:#2e2723 !important; }
+:root:root[data-period=night] body.room-page :is(.controller-card,.personal-stats>div:not(.expired),.panel,.cast-card) { background:#1e1916 !important; border-color:transparent !important; }
 
 /* True black behind everything */
 :root:root[data-period=night] body:not(.village-home) { background:#000 !important; }
 :root:root[data-period=night] body.village-home { background:#000 !important; }
 
 /* Glass */
-:root:root[data-period=night] body .kit-tabs { background:#2c2c2ea6 !important; box-shadow:var(--glass-edge),0 0 0 .5px #0008,0 10px 34px #000a !important; }
+:root:root[data-period=night] body .kit-tabs { background:#2e2723a6 !important; box-shadow:var(--glass-edge),0 0 0 .5px #0008,0 10px 34px #000a !important; }
 :root:root[data-period=night] body .kit-tabs .kit-tab.is-active { background:#ffffff24 !important; }
-:root:root[data-period=night] body .global-controls .global-end { color:#ff7a70; }
+:root:root[data-period=night] body .global-controls .global-end { color:#f59a83; }
 :root:root[data-period=night] body :is(.scrim,.room-scrim,.home-scrim) { background:#0000008c !important; }
-:root:root[data-period=night] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) { background:#1c1c1ee6 !important; box-shadow:var(--glass-edge),0 20px 60px #000c !important; }
-:is(:root[data-period=night]) :is(.dialog,.room-dialog,.home-dialog,.rank-sheet)::before { background:#ebebf54d; }
-:root:root[data-period=night] body #toast { background:#3a3a3ce6; }
-:root:root[data-period=night] body.village-home .profile-menu { background:#1c1c1eeb !important; }
-:root:root[data-period=night] body.village-home .tong-filter { background:#1c1c1e; }
+:root:root[data-period=night] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) { background:#1e1916e6 !important; box-shadow:var(--glass-edge),0 20px 60px #000c !important; }
+:is(:root[data-period=night]) :is(.dialog,.room-dialog,.home-dialog,.rank-sheet)::before { background:#f7efe64d; }
+:root:root[data-period=night] body #toast { background:#403630e6; }
+:root:root[data-period=night] body.village-home .profile-menu { background:#1e1916eb !important; }
+:root:root[data-period=night] body.village-home .tong-filter { background:#1e1916; }
 :root:root[data-period=night] body.village-home .tong-filter[aria-pressed=true] { background:var(--ios-tint); }
-:root:root[data-period=night] body .universe-option { background:#2c2c2e !important; }
+:root:root[data-period=night] body .universe-option { background:#2e2723 !important; }
 
 /* Warnings */
-:root:root[data-period=night] body :is(.content,.dialog,.room-dialog) .btn:is(.danger,.wrong-btn) { background:#45120f !important; color:#ff8f86 !important; }
-:root:root[data-period=night] body .content .win-banner { background:#45120f !important; color:#ff8f86 !important; }
-:root:root.mafia-victory[data-period=night] body .over-heading h1 { color:#ff7a70 !important; }
-:root:root[data-period=night] body :is(.content,.dialog,.room-dialog) .btn:disabled { color:#98989f !important; }
+:root:root[data-period=night] body :is(.content,.dialog,.room-dialog) .btn:is(.danger,.wrong-btn) { background:#4a1f17 !important; color:#ffab96 !important; }
+:root:root[data-period=night] body .content .win-banner { background:#4a1f17 !important; color:#ffab96 !important; }
+:root:root.mafia-victory[data-period=night] body .over-heading h1 { color:#f59a83 !important; }
+:root:root[data-period=night] body :is(.content,.dialog,.room-dialog) .btn:disabled { color:#a99a8c !important; }
 
 /* Pages set these further down the tree, so they are set again where they are read */
 :root:root[data-period=night] body,:root:root[data-period=night] body .content,:root:root[data-period=night] body .kit-main>.content,:root:root[data-period=night] body #screen {
-  --text:#f5f5f7 !important; --muted:#a1a1a8 !important; --bg:#000 !important; --surface:#1c1c1e !important; --border:#3a3a3c !important;
-  --ui-ink:#f5f5f7 !important; --ui-muted:#a1a1a8 !important; --ui-paper:#1c1c1e !important; --ui-border:#3a3a3c !important;
-  --game-ink:#f5f5f7; --game-muted:#a1a1a8; --game-paper:#1c1c1e; --accent:var(--tint-text) !important;
+  --text:#f7efe6 !important; --muted:#b5a698 !important; --bg:#000 !important; --surface:#1e1916 !important; --border:#403630 !important;
+  --ui-ink:#f7efe6 !important; --ui-muted:#b5a698 !important; --ui-paper:#1e1916 !important; --ui-border:#403630 !important;
+  --game-ink:#f7efe6; --game-muted:#b5a698; --game-paper:#1e1916; --accent:var(--tint-text) !important;
 }
-:root:root[data-period=night] body :is(.lede,.eyebrow,.ol-note,.pen-hint,.table-note,.kit-title small,.app-credit,.rank-note,.ol-me small,.ol-or,.ol-or span,.pen-standings small) { color:#a1a1a8 !important; }
+:root:root[data-period=night] body :is(.lede,.eyebrow,.ol-note,.pen-hint,.table-note,.kit-title small,.app-credit,.rank-note,.ol-me small,.ol-or,.ol-or span,.pen-standings small) { color:#b5a698 !important; }
 :root:root[data-period=night] body .mama-home,:root:root[data-period=night] body .universe-toggle,:root:root[data-period=night] body .universe-toggle span { color:var(--ios-1) !important; }
 :root:root[data-period=night] body :is(.room-hero-copy,.room-welcome,.room-lobby-hero,.page-head) h1 { color:var(--ios-1) !important; }
 :root:root[data-period=night] body :is(.room-hero-copy h1 em,.ol-link,.content .btn.text,.room-code b) { color:var(--tint-text) !important; }
 :root:root[data-period=night] body.village-home :is(.games-brand,.brand-label,.profile-pill,.profile-menu :is(a,button)) { color:var(--ios-1) !important; }
-:root:root[data-period=night] body.village-home .profile-face { background:#3a3a3c !important; color:#f5f5f7 !important; }
-:root:root[data-period=night] body.village-home .tile-art { background:#2c2c2e; }
+:root:root[data-period=night] body.village-home .profile-face { background:#403630 !important; color:#f7efe6 !important; }
+:root:root[data-period=night] body.village-home .tile-art { background:#2e2723; }
 :root:root[data-period=night] body.village-home .tile-players,:root:root[data-period=night] body.village-home .tile-players span { color:color-mix(in srgb,var(--card-color) 38%,#fff) !important; }
 :root:root[data-period=night] body.village-home .tile-badge { background:#ffffff1f !important; color:#fff !important; }
 
 /* Fields */
-:root:root[data-period=night] body :is(input,select,textarea):not([type=range],[type=checkbox],[type=radio]) { color:#f5f5f7 !important; }
-:root:root[data-period=night] body :is(.otp-box,.otp-show b) { background:#2c2c2e !important; border-color:#48484a !important; color:#f5f5f7 !important; }
+:root:root[data-period=night] body :is(input,select,textarea):not([type=range],[type=checkbox],[type=radio]) { color:#f7efe6 !important; }
+:root:root[data-period=night] body :is(.otp-box,.otp-show b) { background:#2e2723 !important; border-color:#51453d !important; color:#f7efe6 !important; }
 :root:root[data-period=night] body .rs-seg button:not(.is-on) :is(b,small) { color:var(--ios-1) !important; }
 
 /* Tables, seats and result colours */
-:root:root[data-period=night] body .rank-table thead th { background:#2c2c2e; color:#c7c7cc !important; }
-:root:root[data-period=night] body .rank-table tr.leader { background:#2c2c2e; }
-:root:root[data-period=night] body .rank-table tr.leader .rank-no { background:#ffd60a; border-color:#ffd60a; color:#1c1c1e; }
-:root:root[data-period=night] body .rank-table tr.leader .rank-no svg { color:#1c1c1e; stroke:currentColor; }
+:root:root[data-period=night] body .rank-table thead th { background:#2e2723; color:#d6c8b9 !important; }
+:root:root[data-period=night] body .rank-table tr.leader { background:#2e2723; }
+:root:root[data-period=night] body .rank-table tr.leader .rank-no { background:#f2c14e; border-color:#f2c14e; color:#1e1916; }
+:root:root[data-period=night] body .rank-table tr.leader .rank-no svg { color:#1e1916; stroke:currentColor; }
 :root:root[data-period=night] body .table-ledger article,:root:root[data-period=night] body .table-ledger article :is(b,span,strong,small) { color:var(--ios-1) !important; }
 :root:root[data-period=night] body .table-ledger article small { color:var(--ios-2) !important; }
 :root:root[data-period=night] body .content .dt-p strong { color:color-mix(in srgb,var(--ink) 45%,#fff); }
 :root:root[data-period=night] body .content :is(.cr-seat,.tg-seat).is-on small { color:var(--tint-text); }
-:root:root[data-period=night] body .cr-meter-bar { background:#3a3a3c; }
-:root:root[data-period=night] body .cr-powder { background:#2c2c2e; border-color:#636366; color:var(--ios-1); }
-:root:root[data-period=night] body.table-playing .bag-panel .bag-end-game { background:#45120f !important; border:0 !important; color:#ff8f86 !important; }
+:root:root[data-period=night] body .cr-meter-bar { background:#403630; }
+:root:root[data-period=night] body .cr-powder { background:#2e2723; border-color:#6b5c51; color:var(--ios-1); }
+:root:root[data-period=night] body.table-playing .bag-panel .bag-end-game { background:#4a1f17 !important; border:0 !important; color:#ffab96 !important; }
 :root:root[data-period=night] body .pen-tap-controls>summary,:root:root[data-period=night] body .bag-access>summary { color:var(--ios-1) !important; }
 
 /* Kalidas: night paper */
 :root:root[data-period=night] body .content .riddle-card .riddle-text { color:var(--ios-1) !important; }
 :root:root[data-period=night] body .ol-face { background:var(--game-color); color:#fff; }
-:root:root[data-period=night] body.kalidas-page .riddle-card,:root:root[data-period=night] body .content .riddle-card { background-color:#1c1c1e !important; border-color:#3a3a3c !important; box-shadow:none !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body.kalidas-page .riddle-card,:root:root[data-period=night] body .content .riddle-card { background-color:#1e1916 !important; border-color:#403630 !important; box-shadow:none !important; color:var(--ios-1) !important; }
 :root:root[data-period=night] body .riddle-card::after { opacity:.25; }
-:root:root[data-period=night] body .content .riddle-answer { background:#2c2c2e !important; border:0 !important; }
-:root:root[data-period=night] body .content .riddle-answer strong { color:#ffd60a !important; }
-:root:root[data-period=night] body .content .riddle-answer span { color:#a1a1a8 !important; }
-:root:root[data-period=night] body .content .kd-chip.lv-easy { background:#0c3a1f; color:#6fe39a; }
-:root:root[data-period=night] body .content .kd-chip.lv-medium { background:#3d2a00; color:#ffd166; }
-:root:root[data-period=night] body .content .kd-chip.lv-hard { background:#45120f; color:#ff8f86; }
+:root:root[data-period=night] body .content .riddle-answer { background:#2e2723 !important; border:0 !important; }
+:root:root[data-period=night] body .content .riddle-answer strong { color:#f2c14e !important; }
+:root:root[data-period=night] body .content .riddle-answer span { color:#b5a698 !important; }
+:root:root[data-period=night] body .content .kd-chip.lv-easy { background:#26391f; color:#a9d490; }
+:root:root[data-period=night] body .content .kd-chip.lv-medium { background:#40301a; color:#f0c36b; }
+:root:root[data-period=night] body .content .kd-chip.lv-hard { background:#4a1f17; color:#ffab96; }
 
 /* Paper boards become slate; wooden and cloth boards keep their colour. Never a colour filter: it turns paper olive. */
-:root:root[data-period=night] body .dt-paper { background:linear-gradient(90deg,transparent 22px,#ff453a66 22px 24px,transparent 24px),repeating-linear-gradient(#0000 0 19px,#ffffff0d 19px 20px),repeating-linear-gradient(90deg,#0000 0 19px,#ffffff08 19px 20px),#1c1c1e; box-shadow:none; }
-:root:root[data-period=night] body .dt-dots circle { fill:#e5e5ea; }
+:root:root[data-period=night] body .dt-paper { background:linear-gradient(90deg,transparent 22px,#ff453a66 22px 24px,transparent 24px),repeating-linear-gradient(#0000 0 19px,#ffffff0d 19px 20px),repeating-linear-gradient(90deg,#0000 0 19px,#ffffff08 19px 20px),#1e1916; box-shadow:none; }
+:root:root[data-period=night] body .dt-dots circle { fill:#efe4d6; }
 :root:root[data-period=night] body .dt-board :is(.dt-line,.ghost,.dt-box) { filter:brightness(1.5) saturate(1.15); }
-:root:root[data-period=night] body .kk-page { background:linear-gradient(90deg,transparent 7%,#ff453a66 7% calc(7% + 2px),transparent calc(7% + 2px)),repeating-linear-gradient(#1c1c1e 0 calc(6.25% - 1px),#2c2c30 calc(6.25% - 1px) 6.25%); box-shadow:none; }
-:root:root[data-period=night] body .kk-lines { stroke:#8e8e93; }
-:root:root[data-period=night] body :is(.kk-mark,.kk-strike):not(.side-1) { stroke:#4b9dff; }
-:root:root[data-period=night] body :is(.kk-mark,.kk-strike).side-1 { stroke:#ff5a50; }
-:root:root[data-period=night] body .du-seg button[aria-checked=true] .kk-mark:not(.side-1) { stroke:#8cc2ff; }
-:root:root[data-period=night] body .chit { background:repeating-linear-gradient(#2c2c2e 0 17px,#3f3f44 17px 18px); box-shadow:none; color:#f5f5f7; }
+:root:root[data-period=night] body .kk-page { background:linear-gradient(90deg,transparent 7%,#ff453a66 7% calc(7% + 2px),transparent calc(7% + 2px)),repeating-linear-gradient(#1e1916 0 calc(6.25% - 1px),#332b26 calc(6.25% - 1px) 6.25%); box-shadow:none; }
+:root:root[data-period=night] body .kk-lines { stroke:#9c8d7f; }
+:root:root[data-period=night] body :is(.kk-mark,.kk-strike):not(.side-1) { stroke:#7fb0d6; }
+:root:root[data-period=night] body :is(.kk-mark,.kk-strike).side-1 { stroke:#ee7a62; }
+:root:root[data-period=night] body .du-seg button[aria-checked=true] .kk-mark:not(.side-1) { stroke:#a9cbe4; }
+:root:root[data-period=night] body .chit { background:repeating-linear-gradient(#2e2723 0 17px,#453a33 17px 18px); box-shadow:none; color:#f7efe6; }
 :root:root[data-period=night] body .chit:before { background:#ff453a80; }
 :root:root[data-period=night] body .chit .fold { background:#ffffff40; box-shadow:0 -14px 0 #ffffff24,0 14px 0 #ffffff24; }
 :root:root[data-period=night] body .chit.open b { color:color-mix(in srgb,var(--ink) 45%,#fff); }
-:root:root[data-period=night] body .chit.open small { color:#c7c7cc; }
-:root:root[data-period=night] body .chit.open em { color:#5fe08a; }
-:root:root[data-period=night] body .content .dh-board { border-color:#0c6b4b; background:#3a3a3c; box-shadow:none; }
-:root:root[data-period=night] body .dh-cell { --paper:#1c1c1e; color:#f5f5f7; }
-:root:root[data-period=night] body .dh-cell.is-owned { background:color-mix(in srgb,var(--owner) 34%,#1c1c1e); }
-:root:root[data-period=night] body .dh-corner { --paper:#2c2c2e; }
-:root:root[data-period=night] body .dh-mortgaged { background:repeating-linear-gradient(135deg,#1c1c1e 0 4px,#3a3a3c 4px 7px) !important; }
-:root:root[data-period=night] body .dh-centre { background:radial-gradient(circle at center,#0b4a35,#06271c 78%); color:#f5f5f7; }
-:root:root[data-period=night] body .dh-centre :is(h2,p,.dh-turn-clock:not(.is-expired)) { color:#f5f5f7 !important; }
-:root:root[data-period=night] body .dh-turn-clock.is-expired { color:#ff8f86; }
-:root:root[data-period=night] body .dh-chance { background:#352b00; color:#ffe08a; }
-:root:root[data-period=night] body .dh-players article { background:#1c1c1e; border-color:#3a3a3c; border-bottom-color:var(--player); }
-:root:root[data-period=night] body .dh-players article.is-turn { background:#2c2c2e; border-color:var(--player); }
-:root:root[data-period=night] body .dh-players article strong { color:#5fe08a; }
+:root:root[data-period=night] body .chit.open small { color:#d6c8b9; }
+:root:root[data-period=night] body .chit.open em { color:#a3cf8b; }
+:root:root[data-period=night] body .content .dh-board { border-color:#6b5433; background:#403630; box-shadow:none; }
+:root:root[data-period=night] body .dh-cell { --paper:#1e1916; color:#f7efe6; }
+:root:root[data-period=night] body .dh-cell.is-owned { background:color-mix(in srgb,var(--owner) 34%,#1e1916); }
+:root:root[data-period=night] body .dh-corner { --paper:#2e2723; }
+:root:root[data-period=night] body .dh-mortgaged { background:repeating-linear-gradient(135deg,#1e1916 0 4px,#403630 4px 7px) !important; }
+:root:root[data-period=night] body .dh-centre { background:radial-gradient(circle at center,#3a4a30,#1d2618 78%); color:#f7efe6; }
+:root:root[data-period=night] body .dh-centre :is(h2,p,.dh-turn-clock:not(.is-expired)) { color:#f7efe6 !important; }
+:root:root[data-period=night] body .dh-turn-clock.is-expired { color:#ffab96; }
+:root:root[data-period=night] body .dh-chance { background:#3d3017; color:#ffe08a; }
+:root:root[data-period=night] body .dh-players article { background:#1e1916; border-color:#403630; border-bottom-color:var(--player); }
+:root:root[data-period=night] body .dh-players article.is-turn { background:#2e2723; border-color:var(--player); }
+:root:root[data-period=night] body .dh-players article strong { color:#a3cf8b; }
 :root[data-period=night] :is(.board-wrap,.cr-board-wrap,.tg-ground,.bench-wrap,.bag-board-wrap) { filter:brightness(.92); }
 
 /* Headings, lists and small helpers */
 :root:root[data-period=night] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) :is(h1,h2,h3,.icon-btn,.picker-title button,.dialog-close) { color:var(--ios-1) !important; }
-:root:root[data-period=night] body .seat4 .seat4-prompt { color:#ff8f86 !important; }
-:root:root[data-period=night] body .rs-hand-wrap { background:#1c1c1e !important; border-color:#3a3a3c !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body .seat4 .seat4-prompt { color:#ffab96 !important; }
+:root:root[data-period=night] body .rs-hand-wrap { background:#1e1916 !important; border-color:#403630 !important; color:var(--ios-1) !important; }
 :root:root[data-period=night] body .rs-hand-wrap :is(p,small):not(.rc *) { color:var(--ios-2) !important; }
 :root:root[data-period=night] body .rs-you>b { color:var(--ios-1) !important; }
-:root:root[data-period=night] body .content :is(.rules-list article,.fame-section,.rank-empty,.cast-card,.name-row,.acc-chip,.host-row,.call-row,.suspect,.move-log li,.plan-note,.score-row) { background:#1c1c1e !important; border-color:#3a3a3c !important; box-shadow:none !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body .content :is(.rules-list article,.fame-section,.rank-empty,.cast-card,.name-row,.acc-chip,.host-row,.call-row,.suspect,.move-log li,.plan-note,.score-row) { background:#1e1916 !important; border-color:#403630 !important; box-shadow:none !important; color:var(--ios-1) !important; }
 :root:root[data-period=night] body .content :is(.rank-empty p,.fame-section p) { color:var(--ios-2) !important; }
-:root:root[data-period=night] body .content .rules-list b { background:#2c2c2e; color:var(--tint-text); }
-:root:root[data-period=night] body .content .shop-icon { background:#2c2c2e; }
+:root:root[data-period=night] body .content .rules-list b { background:#2e2723; color:var(--tint-text); }
+:root:root[data-period=night] body .content .shop-icon { background:#2e2723; }
 :root:root[data-period=night] body .content .acc-chip .player-dot { color:#fff; }
 
 /* Choices that are not picked yet */
-:root:root[data-period=night] body .content :is(.cg-card,.cg-modes>button,.cg-colour>button,.cg-levels>button,.pen-modes>button,.fib-modes>button,.cpu-level>button,.dh-chips>button,.kd-level,.fib-level):not(.is-on,[aria-checked=true],[aria-pressed=true]) { background:#2c2c2e !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body .content :is(.cg-card,.cg-modes>button,.cg-colour>button,.cg-levels>button,.pen-modes>button,.fib-modes>button,.cpu-level>button,.dh-chips>button,.kd-level,.fib-level):not(.is-on,[aria-checked=true],[aria-pressed=true]) { background:#2e2723 !important; color:var(--ios-1) !important; }
 :root:root[data-period=night] body .content :is(.cg-card,.cg-modes>button,.cg-colour>button,.cg-levels>button,.pen-modes>button,.fib-modes>button,.cpu-level>button,.dh-chips>button,.kd-level,.fib-level):not(.is-on,[aria-checked=true],[aria-pressed=true]) :is(b,strong,span,em,svg):not(.cg-side,.kd-lamps *) { color:inherit !important; }
 :root:root[data-period=night] body .content :is(.cg-card,.cg-modes>button,.cg-colour>button,.cg-levels>button,.pen-modes>button,.fib-modes>button,.cpu-level>button,.kd-level,.fib-level):not(.is-on,[aria-checked=true],[aria-pressed=true]) small { color:var(--ios-2) !important; }
 :root:root[data-period=night] body .content :is(.cpu-level,.fib-count) { background:transparent !important; border-color:transparent !important; }
@@ -168,58 +145,60 @@
 :root:root[data-period=night] body .content :is(.list-heading span,.num-label,.empty h3,.empty p,.lamp-label) { color:var(--ios-2) !important; }
 
 /* Mid-game cards, answers and notes */
-:root:root[data-period=night] body .content :is(.fib-opt:not(.is-answer,.is-miss),.guess-option:not(:has(:checked)),.kd-acc,.kd-bubble,.kd-scores span,.pen-standing,.dh-auction-seats button,.dh-properties>button,.dh-news,.notice,.online-invite,.role-biography,.ledger-row,.house-note,.game-empty,.cause-vote,.cause-quit,.single-host-card,.role-count-control button) { background:#2c2c2e !important; border-color:transparent !important; color:var(--ios-1) !important; }
-:root:root[data-period=night] body .content :is(.fib-opt.is-answer,.fib-why.right) { background:#0c3a1f !important; border-color:#2c9a55 !important; color:#9af2b9 !important; }
-:root:root[data-period=night] body .content :is(.fib-opt.is-miss,.fib-why.wrong,.discussion-timer.expired,.discussion-timer.is-expired,.timer.expired) { background:#45120f !important; border-color:#a3362c !important; color:#ffb3ab !important; }
-:root:root[data-period=night] body .content :is(.cause-vote,.cause-quit):has(:checked) { background:#45120f !important; border-color:#ff7a70 !important; }
-:root:root[data-period=night] body .content .kd-stars i { background:#352b00; }
+:root:root[data-period=night] body .content :is(.fib-opt:not(.is-answer,.is-miss),.guess-option:not(:has(:checked)),.kd-acc,.kd-bubble,.kd-scores span,.pen-standing,.dh-auction-seats button,.dh-properties>button,.dh-news,.notice,.online-invite,.role-biography,.ledger-row,.house-note,.game-empty,.cause-vote,.cause-quit,.single-host-card,.role-count-control button) { background:#2e2723 !important; border-color:transparent !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body .content :is(.fib-opt.is-answer,.fib-why.right) { background:#26391f !important; border-color:#6d9a58 !important; color:#c9e6b8 !important; }
+:root:root[data-period=night] body .content :is(.fib-opt.is-miss,.fib-why.wrong,.discussion-timer.expired,.discussion-timer.is-expired,.timer.expired) { background:#4a1f17 !important; border-color:#a3362c !important; color:#ffc4b3 !important; }
+:root:root[data-period=night] body .content :is(.cause-vote,.cause-quit):has(:checked) { background:#4a1f17 !important; border-color:#f59a83 !important; }
+:root:root[data-period=night] body .content .kd-stars i { background:#3d3017; }
 :root:root[data-period=night] body .content .acc-chip.is-on { border-color:var(--tint-text) !important; box-shadow:inset 0 0 0 1px var(--tint-text) !important; }
-:root:root[data-period=night] body .dh-property-dialog { background:#1c1c1e !important; }
-:root:root[data-period=night] body .content .room-code b { background:#2c2c2e; }
-:root:root[data-period=night] body .content .bag-access summary,:root:root[data-period=night] body .content .pen-tap-controls summary { background:#2c2c2e; }
-:root:root[data-period=night] body :is(.app-menu-items,.room-menu-items) .btn { background:#2c2c2e !important; color:var(--ios-1) !important; }
-:root:root[data-period=night] body :is(.app-menu-items,.room-menu-items) .btn.tone-danger { color:#ff8f86 !important; }
-:root:root[data-period=night] body .home-dialog input { background:#2c2c2e !important; }
-:root:root[data-period=night] body :is(.vote-choice,.room-status .pill,.room-mode-pill,.score-controls button,.dt-choice,.cg-choice,.tg-choice,.cr-choice,.chip):not(.is-on,:has(:checked)) { background:#2c2c2e !important; border-color:transparent !important; color:var(--ios-1) !important; }
-:root:root[data-period=night] body .vote-choice b { background:#48484a; color:#fff; }
-:root:root[data-period=night] body.room-page :is(input:not([type=checkbox]),select,textarea) { background-color:#2c2c2e !important; }
-:root:root[data-period=night] body .winner-pick .guess-option:has(:checked) { background:#0c3a1f; color:#9af2b9; }
-:root:root[data-period=night] body .winner-pick .guess-option.is-nobody:has(:checked) { background:#45120f; color:#ffb3ab; }
-:root:root[data-period=night] body .strength-meter { background:#48484a; }
-:root:root[data-period=night] body .acc-mini button { background:#2c2c2e !important; border-color:transparent !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body .dh-property-dialog { background:#1e1916 !important; }
+:root:root[data-period=night] body .content .room-code b { background:#2e2723; }
+:root:root[data-period=night] body .content .bag-access summary,:root:root[data-period=night] body .content .pen-tap-controls summary { background:#2e2723; }
+:root:root[data-period=night] body :is(.app-menu-items,.room-menu-items) .btn { background:#2e2723 !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body :is(.app-menu-items,.room-menu-items) .btn.tone-danger { color:#ffab96 !important; }
+:root:root[data-period=night] body .home-dialog input { background:#2e2723 !important; }
+:root:root[data-period=night] body :is(.vote-choice,.room-status .pill,.room-mode-pill,.score-controls button,.dt-choice,.cg-choice,.tg-choice,.cr-choice,.chip):not(.is-on,:has(:checked)) { background:#2e2723 !important; border-color:transparent !important; color:var(--ios-1) !important; }
+:root:root[data-period=night] body .vote-choice b { background:#51453d; color:#fff; }
+:root:root[data-period=night] body.room-page :is(input:not([type=checkbox]),select,textarea) { background-color:#2e2723 !important; }
+:root:root[data-period=night] body .winner-pick .guess-option:has(:checked) { background:#26391f; color:#c9e6b8; }
+:root:root[data-period=night] body .winner-pick .guess-option.is-nobody:has(:checked) { background:#4a1f17; color:#ffc4b3; }
+:root:root[data-period=night] body .strength-meter { background:#51453d; }
+:root:root[data-period=night] body .acc-mini button { background:#2e2723 !important; border-color:transparent !important; color:var(--ios-1) !important; }
 :root:root[data-period=night] body .room-world-option small { color:var(--ios-2) !important; }
-:root:root[data-period=night] body .room-world-option>b { color:#ffd166 !important; }
+:root:root[data-period=night] body .room-world-option>b { color:#f0c36b !important; }
 :root:root[data-period=night] body .content .fame-section { padding:16px; border-radius:26px; }
-:root:root[data-period=night] body .content .kd-scores b { color:#ff8f86; }
+:root:root[data-period=night] body .content .kd-scores b { color:#ffab96; }
 
 /* Secret cards, timers and roles */
 :root:root[data-period=night] body .content .secret-word,:root:root[data-period=night] body .content .secret-word span { color:var(--ios-1) !important; }
-:root:root[data-period=night] body .content :is(.red:not(.playing-card),.secret-title.red) { color:#ff7a70 !important; }
-:root:root[data-period=night] body .content :is(.green,.secret-title.green) { color:#5fe08a !important; }
-:root:root[data-period=night] body .content :is(.expired,.is-expired) :is(.timer-digits,.timer-state) { color:#ffb3ab !important; }
-:root:root[data-period=night] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) :is(p,small,label) { color:#c7c7cc !important; }
-:root:root[data-period=night] body .content .optional-tag { background:#352b00; color:#ffd166; }
+:root:root[data-period=night] body .content :is(.red:not(.playing-card),.secret-title.red) { color:#f59a83 !important; }
+:root:root[data-period=night] body .content :is(.green,.secret-title.green) { color:#a3cf8b !important; }
+:root:root[data-period=night] body .content :is(.expired,.is-expired) :is(.timer-digits,.timer-state) { color:#ffc4b3 !important; }
+:root:root[data-period=night] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) :is(p,small,label) { color:#d6c8b9 !important; }
+:root:root[data-period=night] body .content .optional-tag { background:#3d3017; color:#f0c36b; }
 :root:root[data-period=night] body .content :is(.role-config-row small,.assignment-switch button) { color:var(--ios-1) !important; }
-:root:root[data-period=night] body .content :is(.blue,.secret-title.blue,.badge.blue) { color:#6cb4ff !important; }
-:root:root[data-period=night] body .content :is(.gold,.amber,.purple):is(.secret-title,.badge) { color:#ffd166 !important; }
-:root:root[data-period=night] body .content .icon-btn { background:#2c2c2e; border-color:#48484a; color:var(--ios-1); }
-:root:root[data-period=night] body .content .icon-btn.eliminate { background:#45120f !important; border-color:transparent !important; color:#ff8f86 !important; }
-:root:root[data-period=night] body .content .fib-opt>i { background:#48484a; color:#fff; }
-:root:root[data-period=night] body .content .field-label { color:#c7c7cc !important; }
+:root:root[data-period=night] body .content :is(.blue,.secret-title.blue,.badge.blue) { color:#9cc3e0 !important; }
+:root:root[data-period=night] body .content :is(.gold,.amber,.purple):is(.secret-title,.badge) { color:#f0c36b !important; }
+:root:root[data-period=night] body .content .icon-btn { background:#2e2723; border-color:#51453d; color:var(--ios-1); }
+:root:root[data-period=night] body .content .icon-btn.eliminate { background:#4a1f17 !important; border-color:transparent !important; color:#ffab96 !important; }
+:root:root[data-period=night] body .content .fib-opt>i { background:#51453d; color:#fff; }
+:root:root[data-period=night] body .content .field-label { color:#d6c8b9 !important; }
 :root:root[data-period=night] body .content .dh-board .dh-news { background:#ffffff24 !important; color:#fff !important; }
-:root:root[data-period=night] body.village-home .tong-brand-mark svg { stroke:#4fdcbd; color:#4fdcbd; }
+:root:root[data-period=night] body.village-home .tong-brand-mark svg { stroke:#f0b489; color:#f0b489; }
 :root:root[data-period=night] body .dh-tools,:root:root[data-period=night] body .dh-tools :is(span,b) { color:var(--ios-2) !important; }
 
 /* The online Mafia room */
 :root:root[data-period=night] body.room-page :is(h1,h2,h3,h4,p,li,strong,b,label,summary,dt,dd,output,td,th):not(.btn,.btn *,.ol-face,.mafia-qr *,.badge) { color:var(--ios-1) !important; }
 :root:root[data-period=night] body.room-page :is(small,.room-help,.host-name,.joined-summary,.eyebrow,.lede,.connection,.field-label):not(.btn,.btn *) { color:var(--ios-2) !important; }
-:root:root[data-period=night] body.room-page .connection:not(.lost) { color:#5fe08a !important; }
-:root:root[data-period=night] body.room-page .connection.lost { color:#ff7a70 !important; }
+:root:root[data-period=night] body.room-page .connection:not(.lost) { color:#a3cf8b !important; }
+:root:root[data-period=night] body.room-page .connection.lost { color:#f59a83 !important; }
 :root:root[data-period=night] body.room-page :is(.btn.text,.mafia-join-link) { color:var(--tint-text) !important; }
-:root:root[data-period=night] body.room-page .room-exit { color:#ff7a70 !important; }
-:root:root[data-period=night] body.room-page .room-counts label { background:#2c2c2e; border-color:#48484a; }
-:root:root[data-period=night] body .content .expired :is(#timer-clock,#timer-state,#room-clock,small) { color:#ffb3ab !important; }
-:root:root[data-period=night] body.room-page .role-biography a { color:#6cb4ff !important; }
+:root:root[data-period=night] body.room-page .room-exit { color:#f59a83 !important; }
+:root:root[data-period=night] body.room-page .room-counts label { background:#2e2723; border-color:#51453d; }
+:root:root[data-period=night] body .content .expired :is(#timer-clock,#timer-state,#room-clock,small) { color:#ffc4b3 !important; }
+:root:root[data-period=night] body.room-page .role-biography a { color:#9cc3e0 !important; }
 :root:root[data-period=night] body:is(.lamp-page,.rush-page) .kit-main { background-image:none !important; }
-:root:root[data-period=night] body .dh-building { color:#f5f5f7; }
-:root:root[data-period=night] body .dh-cell svg:not(.dh-building *) { color:#f5f5f7; }
+:root:root[data-period=night] body .dh-building { color:#f7efe6; }
+:root:root[data-period=night] body .dh-cell svg:not(.dh-building *) { color:#f7efe6; }
+:root:root[data-period=night] body .fib-clock.is-urgent span { color:#ffab96; }
+:root:root[data-period=night] body .fib-clock.is-urgent .ring { stroke:#f59a83; }
