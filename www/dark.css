@@ -292,3 +292,6 @@
 :root:root:root:root:root[data-period=night] body.village-home .tea-question { text-shadow:var(--lit); }
 :root:root[data-period=night] body .content .rank-table .num strong { color:var(--ios-1) !important; }
 :root:root[data-period=night] body .dh-eyebrow { color:var(--ios-2) !important; }
+:root:root:root:root:root[data-period=night] body.village-home .play-switch button.is-on { box-shadow:var(--tube-bright) !important; text-shadow:var(--lit); }
+:root:root:root:root:root[data-period=night] body.village-home[data-play=online] .play-switch button.is-on { --neon:#4dff9a; --tube-bright:0 0 0 1.6px #4dff9a,0 0 12px #4dff9aa6,0 0 34px #4dff9a61; --lit:0 0 12px #4dff9a80; color:#9dffc6 !important; }
+:root:root[data-period=night] body .content .dh-code { color:var(--tint-text); text-shadow:var(--lit); }

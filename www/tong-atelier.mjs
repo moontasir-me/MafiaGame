@@ -41,17 +41,21 @@ if (teaButton && teaHost && teaHero) {
 
 function filterGames() {
   const query = search.value.trim().normalize('NFKC').toLocaleLowerCase();
+  const online = document.body.dataset.play === 'online';
+  // A kind with no online game (riddles) is not offered while online.
+  for (const button of filters) button.hidden = online && button.dataset.tongFilter !== 'all' && !slots.some(slot => slot.querySelector('a').dataset.online && groups[button.dataset.tongFilter]?.has(slugOf(slot).replace(/^room$/, 'mafia')));
+  if (filters.find(button => button.dataset.tongFilter === category)?.hidden) category = 'all';
   let count = 0;
   for (const slot of slots) {
-    const slug = slugOf(slot);
+    const slug = slugOf(slot).replace(/^room$/, 'mafia'); // online Mafia lives at room.html
     const title = slot.querySelector('h2')?.textContent || '';
-    const matches = (category === 'all' || groups[category]?.has(slug)) &&
+    const matches = (!online || Boolean(slot.querySelector('a').dataset.online)) && (category === 'all' || groups[category]?.has(slug)) &&
       `${title} ${aliases[slug] || slug}`.normalize('NFKC').toLocaleLowerCase().includes(query);
     slot.hidden = !matches;
     if (matches) count++;
   }
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tongFilter === category)));
-  results.textContent = query || category !== 'all' ? t(`${number(count)}টি খেলা`, `${number(count)} games`) : '';
+  results.textContent = online ? t(`অনলাইনে ${number(count)}টি খেলা`, `${number(count)} online ${count === 1 ? 'game' : 'games'}`) : query || category !== 'all' ? t(`${number(count)}টি খেলা`, `${number(count)} games`) : '';
   empty.hidden = count > 0;
 }
 
@@ -75,6 +79,7 @@ if (browse && search && results && empty) {
     if (event.key === 'Escape') { search.value = ''; filterGames(); }
   });
   addEventListener('app-language-change', localize);
+  addEventListener('app-play-change', filterGames);
   localize();
 }
 

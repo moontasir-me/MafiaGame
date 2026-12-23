@@ -33,6 +33,7 @@ paintLight();
 const playOnline = () => { try { return localStorage.getItem('shitolpati.online') === '1'; } catch { return false; } };
 function paintPlay() {
   const on = playOnline();
+  document.body.dataset.play = on ? 'online' : 'offline';
   document.querySelectorAll('[data-play-set]').forEach(b => { const me = (b.dataset.playSet === 'online') === on; b.classList.toggle('is-on', me); b.setAttribute('aria-checked', me); });
   document.querySelectorAll('.game-tile').forEach(a => {
     const ok = !a.dataset.onlyOnline || on;
@@ -44,6 +45,7 @@ function paintPlay() {
     if (on) a.querySelector('.tile-copy').insertAdjacentHTML('beforeend', `<span class="tile-badge">${a.dataset.online?'অনলাইন':'এক ফোনে'}</span>`);
     else if (a.dataset.onlyOnline) a.querySelector('.tile-copy').insertAdjacentHTML('beforeend', '<span class="tile-badge">শুধু অনলাইনে</span>');
   });
+  dispatchEvent(new Event('app-play-change'));
 }
 document.querySelectorAll('[data-play-set]').forEach(b => b.onclick = () => { try { localStorage.setItem('shitolpati.online', b.dataset.playSet === 'online' ? '1' : '0'); } catch { } paintPlay(); });
 document.querySelectorAll('.game-tile').forEach(a => a.addEventListener('click', e => { if (a.classList.contains('is-off')) e.preventDefault(); }));

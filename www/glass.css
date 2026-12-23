@@ -323,6 +323,8 @@ body.village-home .game-tile :is(.tile-art,.tile-art img) { border:0 !important;
 .game-fan-card span { display:flex; align-items:center; justify-content:space-between; gap:8px; height:calc(var(--w) * .235); padding:0 16px; }
 .game-fan-card b { min-width:0; overflow:hidden; font-size:clamp(15px,calc(var(--w) * .067),18px); font-weight:700; line-height:1.35; letter-spacing:-.2px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
 .game-fan-card small { flex:none; color:var(--ios-2); font-size:12px; }
+.game-fan-card.is-online small::before,:root:root[data-period] body.village-home[data-play=online] .tile-badge::before { content:''; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#2fae5f; box-shadow:0 0 6px #2fae5f99; vertical-align:1px; }
+.tong-filter[hidden] { display:none !important; }
 .game-fan-bar { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:10px; }
 .game-fan-play { display:grid; place-items:center; width:168px; min-height:50px; border-radius:99px; background:var(--card-color,#b8532a); color:#fff; font-size:17px; font-weight:600; text-decoration:none; box-shadow:inset 0 1px 1px #ffffff73,0 6px 18px color-mix(in srgb,var(--card-color) 28%,transparent); transition:background-color .25s,transform .2s; }
 .game-fan-play[aria-disabled=true] { opacity:.5; }

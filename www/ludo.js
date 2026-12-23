@@ -6,19 +6,29 @@ import { saveMatch, readHistory, overallRanking, hallOfFame } from './history.mj
 import { readAccounts, ensureAccount } from './accounts.mjs';
 import { esc, icon, appShell, pageHead, rankTable, fameTable, enterScreen, leaveScreen } from './ui-kit.mjs';
 import { $, $$, bn, toast, confirmBox, openMenu, SHELL_LABELS, TABS, BACK } from './lamp.mjs';
+import { invitationCode } from './online-invite.mjs';
 import { onlineEntry, bindOnlineEntry, onlineLobby, bindLobby, tableApi, isOnlineMode, ONLINE_ERRORS } from './online-ui.mjs';
 // The home page's Online/Offline switch decides which version opens.
 const ONLINE = isOnlineMode() || new URLSearchParams(location.search).has('online');
 
 /* লুডু: the four-colour board or সাপ লুডু, on one phone, against the computer, or online with a join code. */
-const KEY = 'ludo.v1', ART = 'assets/ludo/cover-tile.webp', CPU_NAMES = ['কম্পিউটার ১', 'কম্পিউটার ২', 'কম্পিউটার ৩'];
+/* Offline and online games are kept apart, so an unfinished board on this phone never hides the online page, or the other way round. */
+const OFFLINE_KEY = 'ludo.v1', KEY = ONLINE ? 'ludo.online.v1' : OFFLINE_KEY, ART = 'assets/ludo/cover-tile.webp', CPU_NAMES = ['কম্পিউটার ১', 'কম্পিউটার ২', 'কম্পিউটার ৩'];
 const KINDS = { ludo: 'লুডু', snake: 'সাপ লুডু' };
 const MODES = { local: 'এক ফোনে', cpu: 'কম্পিউটার' };
 const ERR = { ...ONLINE_ERRORS, ROOM_GONE: 'এই কোডের কোনো ঘর নেই।', FULL: 'ঘরে চারজন হয়ে গেছে।', STARTED: 'খেলা শুরু হয়ে গেছে।', NAME_TAKEN: 'এই নাম ঘরে আছে, অন্য নাম দিন।', NAME: 'নাম লিখুন।', TURN: 'এখন আপনার চাল নয়।', COUNTS: 'অন্তত দুজন লাগবে।', RATE_LIMIT: 'একটু পরে আবার চেষ্টা করুন।' };
 
 function fresh() { return { v: 1, kind: 'ludo', mode: 'local', count: 2, names: ['', '', '', ''], cpus: 1, humans: 1, level: 'medium', phase: 'setup', match: null, online: null, saved: false }; }
 let s = fresh(), view = 'play', lastScreen = '', busy = false, poll = 0, rolling = false, cpuGeneration = 0;
-try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.v === 1) s = { ...fresh(), ...d }; } catch { }
+try {
+  const read = key => { const d = JSON.parse(localStorage.getItem(key)); return d?.v === 1 ? d : null; }, old = read(OFFLINE_KEY);
+  // Rooms used to be saved in the offline slot: move one over instead of losing it.
+  if (old?.online && !read('ludo.online.v1')) localStorage.setItem('ludo.online.v1', JSON.stringify(old));
+  if (old?.online) localStorage.setItem(OFFLINE_KEY, JSON.stringify({ ...old, online: null, match: null, phase: 'setup', saved: false }));
+  const d = read(KEY), invited = ONLINE && invitationCode(location.search, 5);
+  if (d) s = { ...fresh(), ...d };
+  if (ONLINE && (!s.online || invited && invited !== s.online.code)) s = { ...s, online: null, match: null, phase: 'setup', saved: false };
+} catch { }
 {const c=mixedCounts(s.humans,s.cpus);s.humans=c.humans;s.cpus=c.bots;}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { } };
 const button = (label, action, cls, ic, extra = '') => `<button type="button" class="btn ${cls}" data-action="${action}" ${extra}>${icon(ic)}${label}</button>`;

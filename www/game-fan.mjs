@@ -18,7 +18,10 @@ export const landing = (position, speed, start) => {
 function build() {
   const place = document.querySelector('.tong-browse'), tiles = [...document.querySelectorAll('.game-tiles .game-tile')];
   if (!place || !tiles.length) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)'), count = tiles.length;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  /* Which tiles are in the fan just now: all of them, or the ones with an online room. */
+  const online = () => document.body.dataset.play === 'online', members = () => tiles.map((_, i) => i).filter(i => !online() || tiles[i].dataset.online);
+  let ring = members(), count = ring.length;
   const chevron = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const root = document.createElement('section');
   root.className = 'game-fan'; root.dataset.noTranslate = '';
@@ -40,7 +43,8 @@ function build() {
   const wrap = n => ((n % count) + count) % count;
   function draw() {
     cards.forEach((card, index) => {
-      const d = offset(index, position, count), a = Math.abs(d), side = Math.sign(d);
+      const spot = ring.indexOf(index); if (spot < 0) { card.style.visibility = 'hidden'; return; }
+      const d = offset(spot, position, count), a = Math.abs(d), side = Math.sign(d);
       card.style.visibility = a > 3.7 ? 'hidden' : 'visible';
       if (a > 3.7) return;
       const near = Math.min(a, 1), far = Math.max(a - 1, 0);
@@ -57,17 +61,18 @@ function build() {
   }
   const colours = [];
   function paint() {
-    const tile = tiles[front], off = tile.classList.contains('is-off');
-    cards.forEach((card, index) => card.classList.toggle('is-front', index === front));
-    play.href = tile.href; play.textContent = t('খেলুন', 'Play'); play.setAttribute('aria-disabled', String(off));
+    const tile = tiles[ring[front]], off = tile.classList.contains('is-off');
+    cards.forEach((card, index) => card.classList.toggle('is-front', index === ring[front]));
+    play.href = tile.href; play.textContent = online() ? t('অনলাইনে খেলুন', 'Play online') : t('খেলুন', 'Play'); play.setAttribute('aria-disabled', String(off));
     play.setAttribute('aria-label', `${tile.querySelector('h2').textContent}: ${play.textContent}`);
-    root.style.setProperty('--card-color', colours[front] ||= getComputedStyle(tile).getPropertyValue('--card-color') || '#b8532a');
+    root.style.setProperty('--card-color', colours[ring[front]] ||= getComputedStyle(tile).getPropertyValue('--card-color') || '#b8532a');
   }
   function label() {
     cards.forEach((card, index) => {
       const tile = tiles[index]; card.href = tile.href;
       card.querySelector('b').textContent = tile.querySelector('h2').textContent;
       card.querySelector('small').textContent = tile.querySelector('.tile-players')?.textContent.trim() || '';
+      card.classList.toggle('is-online', online());
     });
     root.setAttribute('aria-label', t('খেলা বেছে নিন', 'Choose a game'));
     root.querySelector('[data-step="-1"]').setAttribute('aria-label', t('আগের খেলা', 'Previous game'));
@@ -90,7 +95,7 @@ function build() {
     draw(); frame = requestAnimationFrame(tick);
   }
   function go(to, alone = false) {
-    const resting = !frame && Math.abs(speed) < .01; target = to; glide = resting && Math.abs(to - position) > .01 ? { from: position, t: 0, time: alone ? .85 : .6 } : null; if (!alone) live.textContent = tiles[wrap(to)].querySelector('h2').textContent;
+    const resting = !frame && Math.abs(speed) < .01; target = to; glide = resting && Math.abs(to - position) > .01 ? { from: position, t: 0, time: alone ? .85 : .6 } : null; if (!alone) live.textContent = tiles[ring[wrap(to)]].querySelector('h2').textContent;
     if (still.matches) { position = target = wrap(to); draw(); } else if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
   }
 
@@ -129,8 +134,8 @@ function build() {
     if (moved) { e.preventDefault(); moved = false; return; }
     const step = e.target.closest('[data-step]'), card = e.target.closest('.game-fan-card');
     if (step) return go(Math.round(target) + Number(step.dataset.step));
-    const index = card ? Number(card.dataset.index) : front;
-    if (card && index !== front) { e.preventDefault(); go(Math.round(position + offset(index, position, count))); }
+    const index = card ? Number(card.dataset.index) : ring[front];
+    if (card && index !== ring[front]) { e.preventDefault(); go(Math.round(position + offset(ring.indexOf(index), position, count))); }
     else if (tiles[index].classList.contains('is-off')) e.preventDefault();
   });
   root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(target) + (e.key === 'ArrowRight' ? 1 : -1)); } });
@@ -138,6 +143,11 @@ function build() {
   let queued = 0; const relabel = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; label(); }); };
   new MutationObserver(relabel).observe(document.querySelector('.game-tiles'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["href", "class"] });
   addEventListener('app-language-change', relabel);
+  // Switching between offline and online changes who is in the fan; the front card stays if it can.
+  addEventListener('app-play-change', () => {
+    const kept = ring[front]; cancelAnimationFrame(frame); frame = 0; speed = 0; glide = null; drag = null;
+    ring = members(); count = ring.length; position = target = Math.max(0, ring.indexOf(kept)); front = -1; draw(); label(); wait(AFTER_TOUCH);
+  });
   addEventListener('app-light-change', () => { colours.length = 0; relabel(); });
   draw(); label();
 }
