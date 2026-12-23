@@ -19,4 +19,5 @@
 ## Pool
 
 - `strike(ball, vx, vy, {side, top})` adds spin; `trace()` draws the shot by simulating it, cushions included.
+- The aiming line stops 130 units after the first cushion; only a press or drag on the table moves the cue.
 - The fan rests 1.9 s between cards and 4 s after a touch.

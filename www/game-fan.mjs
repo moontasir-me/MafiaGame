@@ -27,34 +27,41 @@ function build() {
   const cards = tiles.map((tile, index) => {
     const card = document.createElement('a'), source = tile.querySelector('img');
     card.className = 'game-fan-card'; card.draggable = false; card.dataset.index = index; card.tabIndex = -1; card.setAttribute('aria-hidden', 'true');
-    card.innerHTML = '<img alt="" width="600" height="400" decoding="async" draggable="false"><span><b></b><small></small></span>';
+    card.innerHTML = '<img alt="" width="600" height="400" decoding="async" draggable="false"><span><b></b><small></small></span><i></i>';
     const image = card.querySelector('img'); image.sizes = '270px'; image.srcset = source.getAttribute('srcset') || ''; image.src = source.getAttribute('src');
     deck.append(card); return card;
   });
+  const shades = cards.map(card => card.querySelector('i')), glow = document.createElement('div'); glow.className = 'game-fan-glow'; deck.append(glow);
+  // Unpack every cover early, so none has to be decoded in the middle of a slide.
+  setTimeout(() => cards.forEach(card => card.querySelector('img').decode?.().catch(() => {})), 600);
   place.before(root);
 
-  let position = 0, target = 0, front = -1, speed = 0, frame = 0, last = 0, drag = null, moved = false, soft = false;
+  let position = 0, target = 0, front = -1, speed = 0, frame = 0, last = 0, drag = null, moved = false, glide = null;
   const wrap = n => ((n % count) + count) % count;
   function draw() {
     cards.forEach((card, index) => {
       const d = offset(index, position, count), a = Math.abs(d), side = Math.sign(d);
-      card.style.visibility = a > 2.7 ? 'hidden' : 'visible';
-      if (a > 2.7) return;
+      card.style.visibility = a > 3.7 ? 'hidden' : 'visible';
+      if (a > 3.7) return;
       const near = Math.min(a, 1), far = Math.max(a - 1, 0);
-      card.style.transform = `translate3d(${(side * (near * 58 + far * 24)).toFixed(2)}%,${(near * -1 + far * 1).toFixed(2)}%,0) rotate(${(side * (near * 5 + far * 4)).toFixed(2)}deg) scale(${(1 - near * .16 - far * .1).toFixed(3)})`;
+      const at = `translate3d(${(side * (near * 58 + far * 24)).toFixed(4)}%,${(far - near).toFixed(4)}%,0) rotate(${(side * (near * 5 + far * 4)).toFixed(4)}deg) scale(${(1 - near * .16 - far * .1).toFixed(5)})`;
+      card.style.transform = at;
+      // The glow belongs to the front card: it fades as that card leaves and comes up under the next one.
+      if (a <= .5) { glow.style.transform = at; glow.style.opacity = Math.max(0, 1 - a * 2.4).toFixed(3); }
       card.style.zIndex = String(100 - Math.round(a * 10));
-      card.style.setProperty('--dim', (near * .1 + far * .12).toFixed(3));
+      shades[index].style.opacity = (near * .1 + far * .12).toFixed(3);
       card.style.opacity = a > 2 ? String(Math.max(0, (2.7 - a) / .7)) : '1';
     });
     const now = wrap(Math.round(position));
     if (now !== front) { front = now; paint(); if (drag) navigator.vibrate?.(5); }
   }
+  const colours = [];
   function paint() {
     const tile = tiles[front], off = tile.classList.contains('is-off');
     cards.forEach((card, index) => card.classList.toggle('is-front', index === front));
     play.href = tile.href; play.textContent = t('খেলুন', 'Play'); play.setAttribute('aria-disabled', String(off));
     play.setAttribute('aria-label', `${tile.querySelector('h2').textContent}: ${play.textContent}`);
-    root.style.setProperty('--card-color', getComputedStyle(tile).getPropertyValue('--card-color') || '#b8532a');
+    root.style.setProperty('--card-color', colours[front] ||= getComputedStyle(tile).getPropertyValue('--card-color') || '#b8532a');
   }
   function label() {
     cards.forEach((card, index) => {
@@ -67,16 +74,23 @@ function build() {
     root.querySelector('[data-step="1"]').setAttribute('aria-label', t('পরের খেলা', 'Next game'));
     paint();
   }
-  /* A critically damped spring, the way iOS settles a card. */
+  /* From rest a card eases away and eases in. After a swipe, or when interrupted, a critically damped spring carries the speed on, the way iOS does.
+     A late frame only pauses the slide; it never makes a card jump. */
   function tick(time) {
     frame = 0;
-    let dt = last ? Math.min((time - last) / 1000, .25) : 1 / 60; last = time;
-    for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); speed += ((target - position) * (soft ? 130 : 300) - speed * (soft ? 22.8 : 34.6)) * h; position += speed * h; }
-    if (Math.abs(target - position) < .002 && Math.abs(speed) < .02) { position = target = wrap(target); speed = 0; draw(); return; }
+    let dt = last ? Math.min((time - last) / 1000, .034) : 1 / 60; last = time;
+    if (glide) {
+      const p = Math.min(1, (glide.t += dt) / glide.time), e = p * p * p * (p * (p * 6 - 15) + 10), before = position;
+      position = glide.from + (target - glide.from) * e; speed = (position - before) / dt;
+      if (p === 1) { glide = null; position = target = wrap(target); speed = 0; draw(); return; }
+      draw(); frame = requestAnimationFrame(tick); return;
+    }
+    for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); speed += ((target - position) * 210 - speed * 29) * h; position += speed * h; }
+    if (Math.abs(target - position) < .0005 && Math.abs(speed) < .005) { position = target = wrap(target); speed = 0; draw(); return; }
     draw(); frame = requestAnimationFrame(tick);
   }
   function go(to, alone = false) {
-    target = to; soft = alone; if (!alone) live.textContent = tiles[wrap(to)].querySelector('h2').textContent;
+    const resting = !frame && Math.abs(speed) < .01; target = to; glide = resting && Math.abs(to - position) > .01 ? { from: position, t: 0, time: alone ? .85 : .6 } : null; if (!alone) live.textContent = tiles[wrap(to)].querySelector('h2').textContent;
     if (still.matches) { position = target = wrap(to); draw(); } else if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
   }
 
@@ -99,15 +113,16 @@ function build() {
     const dx = e.clientX - drag.x;
     if (!moved) {
       if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
-      moved = true; root.setPointerCapture(e.pointerId); cancelAnimationFrame(frame); frame = 0; speed = 0; drag.x = e.clientX; drag.from = position;
+      moved = true; root.setPointerCapture(e.pointerId); cancelAnimationFrame(frame); frame = 0; speed = 0; glide = null; drag.x = e.clientX; drag.from = position;
     }
     const gap = Math.max(e.timeStamp - drag.time, 1); drag.v = drag.v * .5 - (e.clientX - drag.lastX) / gap / drag.unit * .5; drag.lastX = e.clientX; drag.time = e.timeStamp;
-    position = target = drag.from - (e.clientX - drag.x) / drag.unit; draw();
+    position = target = drag.from - (e.clientX - drag.x) / drag.unit;
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(); });
   });
   const release = e => {
     if (!drag || e.pointerId !== drag.id) return;
     const v = e.timeStamp - drag.time > 90 ? 0 : drag.v, start = drag.start; drag = null;
-    if (moved) { speed = Math.max(-8, Math.min(8, v * 1000)); go(landing(position, v, start)); }
+    if (moved) { cancelAnimationFrame(frame); frame = 0; last = 0; speed = Math.max(-8, Math.min(8, v * 1000)); const to = landing(position, v, start), room = Math.abs(to - position) * 14; speed = Math.sign(speed) === Math.sign(to - position) ? Math.sign(speed) * Math.min(Math.abs(speed), room) : 0; go(to); } // never slides past the card and back
   };
   root.addEventListener('pointerup', release); root.addEventListener('pointercancel', release);
   root.addEventListener('click', e => {
@@ -123,6 +138,7 @@ function build() {
   let queued = 0; const relabel = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; label(); }); };
   new MutationObserver(relabel).observe(document.querySelector('.game-tiles'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["href", "class"] });
   addEventListener('app-language-change', relabel);
+  addEventListener('app-light-change', () => { colours.length = 0; relabel(); });
   draw(); label();
 }
 if (typeof document !== 'undefined') build();

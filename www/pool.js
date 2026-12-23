@@ -8,7 +8,10 @@ import { t } from './locale.mjs';
    Phones see the table upright, wide screens see it lying down; the game itself never knows. */
 const COLOUR = { 1: '#f2b91d', 2: '#2456b8', 3: '#d5352c', 4: '#6b3fa0', 5: '#ee7b22', 6: '#1c8a55', 7: '#8b2331', 8: '#1b1b1d' };
 const paint = id => COLOUR[id > 8 ? id - 8 : id], RAIL = 38;
-let angle = 0, pull = 0, log = null, raf = 0, ctx = null, k = 1, upright = true, moving = null, stick = 0, sinking = [], spin = { side: 0, top: 0 };
+let angle = 0, pull = 0, log = null, raf = 0, ctx = null, k = 1, upright = true, moving = null, stick = 0, sinking = [], spin = { side: 0, top: 0 }, aimed = false;
+/* How far the aiming line runs on: after a cushion, for the ball that is hit, and for the white ball afterwards. */
+const AFTER_RAIL = 130, BALL_LINE = 95, WHITE_LINE = 50;
+const cut = (points, most) => { const out = points.slice(0, 1); for (let i = 1, gone = 0; i < points.length; i++) { const [x, y] = out[out.length - 1], [nx, ny] = points[i], far = Math.hypot(nx - x, ny - y); if (gone + far >= most) { const f = (most - gone) / far; out.push([x + (nx - x) * f, y + (ny - y) * f]); return out; } gone += far; out.push(points[i]); } return out; };
 
 const dot = (id, out) => `<i class="po-ball ${kindOf(id)}${out ? ' is-out' : ''}" style="--c:${paint(id)}"></i>`;
 const mark = side => `<i class="po-ball ${side ? 'stripe' : 'solid'}" style="--c:${side ? '#2456b8' : '#d5352c'}"></i>`;
@@ -47,13 +50,16 @@ function draw() {
   for (const f of sinking) drawBall(f, f.life, f.life);
   const game = d.g, white = cue(game), aiming = !log && game.winner === null && (d.canAct() || stick);
   if (aiming && !white.in) {
-    const ux = Math.cos(angle), uy = Math.sin(angle), force = Math.max(.12, d.canAct() ? strength(pull || .72) : .5) * POWER, path = trace(game, ux * force, uy * force, d.canAct() ? spin : null), good = path.target === null || mayHit(game, path.target);
+    const ux = Math.cos(angle), uy = Math.sin(angle), force = .62 * POWER, path = trace(game, ux * force, uy * force, d.canAct() ? spin : null), good = path.target === null || mayHit(game, path.target);
     if (d.canAct() && game.group[game.turn]) for (const b of game.balls) if (b.id && !b.in && mayHit(game, b.id)) { g.strokeStyle = '#ffe9a8b0'; g.lineWidth = 1.8 * k; g.beginPath(); g.arc(...toScreen(b.x, b.y), (R + 3.4) * k, 0, 7); g.stroke(); }
     const line = (points, colour, width, dash) => { if (points.length < 2) return; g.strokeStyle = colour; g.lineWidth = width * k; g.setLineDash(dash.map(n => n * k)); g.lineJoin = g.lineCap = 'round'; g.beginPath(); points.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...toScreen(...q))); g.stroke(); g.setLineDash([]); };
-    line(path.cue, '#fffe', 2, [7, 6]);
-    if (path.spot) {
+    // The same line however hard the pull, so it never shifts while the cue is drawn back.
+    let rail = 0, bend = -1; path.cue.forEach(([x, y], i) => { if (i) { if (bend < 0) rail += Math.hypot(x - path.cue[i - 1][0], y - path.cue[i - 1][1]); if (bend < 0 && (x < R + 4 || x > W - R - 4 || y < R + 4 || y > H - R - 4)) bend = i; } });
+    const reach = bend < 0 ? Infinity : rail + AFTER_RAIL, shown = cut(path.cue, reach), end = shown[shown.length - 1];
+    line(shown, '#fffe', 2, [7, 6]);
+    if (path.spot && Math.hypot(end[0] - path.spot[0], end[1] - path.spot[1]) < 1) {
       const [hx, hy] = toScreen(...path.spot), tint = good ? '#fff' : '#ff8b7d';
-      if (good) { line(path.on, '#9fe0ff', 2, [2, 6]); line(path.ball, path.pot ? '#ffd34d' : '#fff', 2.8, []); }
+      if (good) { line(cut(path.on, WHITE_LINE), '#9fe0ff', 2, [2, 6]); line(cut(path.ball, BALL_LINE), path.pot ? '#ffd34d' : '#fff', 2.8, []); }
       g.strokeStyle = tint; g.lineWidth = 2 * k; g.beginPath(); g.arc(hx, hy, R * k, 0, 7); g.stroke();
       if (!good) { g.beginPath(); g.moveTo(hx - 5 * k, hy - 5 * k); g.lineTo(hx + 5 * k, hy + 5 * k); g.moveTo(hx + 5 * k, hy - 5 * k); g.lineTo(hx - 5 * k, hy + 5 * k); g.stroke(); }
     }
@@ -86,7 +92,7 @@ function news(g) {
   if (l.foul) toast(l.scratch ? t('সাদা বল পকেটে — ফাউল', 'White ball potted — foul') : t('ফাউল — ভুল বল', 'Foul — wrong ball'));
   else if (l.claimed) toast(`${d.name(l.side)}: ${l.claimed === 'solid' ? t('পুরো রঙ', 'solids') : t('ডোরাকাটা', 'stripes')}`);
 }
-const aimAtPack = () => { const g = d.g, c = cue(g), near = g.balls.filter(b => !b.in && mayHit(g, b.id)).sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y))[0]; if (near) angle = Math.atan2(near.y - c.y, near.x - c.x); };
+const aimAtPack = () => { aimed = false; const g = d.g, c = cue(g), near = g.balls.filter(b => !b.in && mayHit(g, b.id)).sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y))[0]; if (near) angle = Math.atan2(near.y - c.y, near.x - c.x); };
 function ended(shot) {
   const g = d.g; settle(g, log2); news(g); d.finish(); d.save(); aimAtPack();
   if (d.online && shot) share(shot); d.render(); d.cpu();
@@ -119,23 +125,37 @@ function openTip() {
 function bind() {
   const c = $('#pool'), p = $('#power'); size(); showTip(); if ($('#tip')) $('#tip').onclick = openTip;
   const world = e => { const b = c.getBoundingClientRect(), f = c.width / b.width, sx = (e.clientX - b.left) * f / k - RAIL, sy = (e.clientY - b.top) * f / k - RAIL; return upright ? [W - sy, sx] : [sx, sy]; };
-  const aim = e => { const [x, y] = world(e), w = cue(d.g); if (Math.hypot(x - w.x, y - w.y) > R) { angle = Math.atan2(y - w.y, x - w.x); draw(); } };
-  /* A tap points the cue there. A drag turns it from where it was, so the finger never covers the target; a slow drag turns it finely. */
-  let held = false, grab = null;
-  const bearing = e => { const [x, y] = world(e), w = cue(d.g); return Math.atan2(y - w.y, x - w.x); };
-  const turnBy = e => { const now = bearing(e), delta = Math.atan2(Math.sin(now - grab.at), Math.cos(now - grab.at)), pace = Math.hypot(e.clientX - grab.x, e.clientY - grab.y) / Math.max(1, e.timeStamp - grab.time); angle += delta * (pace < .06 ? .3 : pace < .2 ? .65 : 1); Object.assign(grab, { at: now, x: e.clientX, y: e.clientY, time: e.timeStamp }); draw(); };
+  const aim = e => { const [x, y] = world(e), w = cue(d.g); if (Math.hypot(x - w.x, y - w.y) > R) { angle = Math.atan2(y - w.y, x - w.x); aimed = true; draw(); } };
+  /* A tap points the cue there; on a ball, at its middle. A drag turns it steadily from where it was, more finely than the finger moves,
+     and equally near and far from the white ball. Nothing else moves the cue: not a mouse passing over, nor the finger lifting off. */
+  const LEVER = 260, GAIN = .6; let held = false, grab = null;
+  const tapAt = e => { const [x, y] = world(e), w = cue(d.g), ball = d.g.balls.filter(b => b.id && !b.in).map(b => [Math.hypot(b.x - x, b.y - y), b]).sort((p, q) => p[0] - q[0])[0]; if (ball && ball[0] < R * 2.2) { angle = Math.atan2(ball[1].y - w.y, ball[1].x - w.x); aimed = true; draw(); } else aim(e); };
+  const turnBy = e => {
+    const [x, y] = world(e), w = cue(d.g), rx = x - w.x, ry = y - w.y, far = Math.hypot(rx, ry) || 1;
+    angle += (rx * (y - grab.y) - ry * (x - grab.x)) / far / Math.max(far, LEVER) * GAIN; aimed = true;
+    grab.x = x; grab.y = y; grab.trail.push([e.timeStamp, angle, e.clientX, e.clientY]); if (grab.trail.length > 24) grab.trail.shift(); draw();
+  };
+  // A lifting finger rolls a little: go back to where the aim rested just before.
+  const steady = e => { const rest = grab.trail.filter(q => e.timeStamp - q[0] > 70).pop(); if (rest && Math.hypot(e.clientX - rest[2], e.clientY - rest[3]) < 7) { angle = rest[1]; draw(); } };
   c.onpointerdown = e => {
-    if (!d.canAct()) return; closeTip(); e.preventDefault(); c.focus({ preventScroll: true }); try { c.setPointerCapture(e.pointerId); } catch { } held = true; const [x, y] = world(e), w = cue(d.g);
-    if (d.g.hand && Math.hypot(x - w.x, y - w.y) < R * 3.4) moving = { x: w.x, y: w.y }; else if (e.pointerType === 'mouse') aim(e); else grab = { at: bearing(e), x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, time: e.timeStamp, far: false };
+    if (!d.canAct() || held !== false) return; closeTip(); e.preventDefault(); c.focus({ preventScroll: true }); try { c.setPointerCapture(e.pointerId); } catch { } held = e.pointerId; const [x, y] = world(e), w = cue(d.g);
+    if (d.g.hand && Math.hypot(x - w.x, y - w.y) < R * 3.4) moving = { x: w.x, y: w.y, dx: w.x - x, dy: w.y - y, x0: e.clientX, y0: e.clientY, far: false }; else if (e.pointerType === 'mouse') aim(e); else grab = { x, y, x0: e.clientX, y0: e.clientY, far: false, trail: [] };
   };
   c.onpointermove = e => {
-    if (!d.canAct()) return;
-    if (moving) { const [x, y] = world(e), w = cue(d.g); w.x = Math.max(R, Math.min(W - R, x)); w.y = Math.max(R, Math.min(H - R, y)); return draw(); }
-    if (grab) { if (!grab.far && Math.hypot(e.clientX - grab.x0, e.clientY - grab.y0) < 6) return; if (!grab.far) Object.assign(grab, { far: true, at: bearing(e) }); return turnBy(e); }
-    if (held || e.pointerType === 'mouse') aim(e);
+    if (!d.canAct() || held !== e.pointerId) return;
+    const first = moving || grab;
+    if (first && !first.far) { if (Math.hypot(e.clientX - first.x0, e.clientY - first.y0) < 10) return; first.far = true; if (grab) { [grab.x, grab.y] = world(e); return; } }
+    if (moving) { const [x, y] = world(e), w = cue(d.g); w.x = Math.max(R, Math.min(W - R, x + moving.dx)); w.y = Math.max(R, Math.min(H - R, y + moving.dy)); return draw(); }
+    if (grab) return turnBy(e);
+    aim(e);
   };
-  c.onpointerup = c.onpointercancel = e => { held = false; if (grab) { const tapped = !grab.far && e.type === 'pointerup'; grab = null; if (tapped && d.canAct()) aim(e); return; } if (!moving) return; const w = cue(d.g), { x, y } = w; if (!place(d.g, x, y)) Object.assign(w, moving); moving = null; aimAtPack(); d.save(); draw(); };
-  c.onkeydown = e => { const turn = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -.2, ArrowDown: .2 }[e.key]; if (turn) { e.preventDefault(); angle += turn * .03; draw(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shoot(.6); } };
+  c.onpointerup = c.onpointercancel = e => {
+    if (held !== e.pointerId) return; held = false;
+    if (grab) { if (d.canAct()) { if (grab.far) steady(e); else if (e.type === 'pointerup') tapAt(e); } grab = null; return; }
+    if (!moving) return; const w = cue(d.g), { x, y } = w, was = moving; moving = null; if (!was.far) return draw();
+    if (!place(d.g, x, y)) Object.assign(w, { x: was.x, y: was.y }); if (!aimed) aimAtPack(); d.save(); draw();
+  };
+  c.onkeydown = e => { const turn = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -.2, ArrowDown: .2 }[e.key]; if (turn) { e.preventDefault(); angle += turn * .03; aimed = true; draw(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); shoot(.6); } };
   if (!p) return; let from = null;
   const set = v => { pull = Math.max(0, Math.min(1, v)); p.style.setProperty('--pull', pull); p.setAttribute('aria-valuenow', Math.round(pull * 100)); draw(); };
   p.onpointerdown = e => { if (!d.canAct()) return; e.preventDefault(); try { p.setPointerCapture(e.pointerId); } catch { } from = e.clientY; };
@@ -148,7 +168,7 @@ addEventListener('resize', () => requestAnimationFrame(size));
 
 const d = duel({
   slug: 'pool', title: ['এইট বল পুল', '8 Ball Pool'], icon: 'pool', mark, seat, table, bind,
-  rules: [['চেপে নিশানা করুন, টেনে ঘোরান। আস্তে টানলে সূক্ষ্ম নিশানা।', 'Tap to aim, drag to turn. Drag slowly for a fine aim.'], ['সাদা বলের বোতাম চেপে ঠিক করুন কোথায় মারবেন: উপরে মারলে বল এগোয়, নিচে মারলে ফেরে, পাশে মারলে কুশনে ঘুরে যায়।', 'Press the white-ball button to choose where to hit it: high rolls on, low comes back, the sides turn it off the cushion.'], ['নিশানার রেখা কুশনে ধাক্কা খাওয়ার পথও দেখায়। হলুদ রেখা মানে বল পকেটে যাবে।', 'The aiming line shows the way off the cushions too. A yellow line means the ball will drop.'], ['ডান দিকের লাঠি নিচে টেনে ছাড়ুন। যত টান, তত জোর।', 'Pull the cue on the right down and let go. Pull further for more power.'], ['প্রথম যে ধরনের বল ফেলবেন, পুরো রঙ বা ডোরাকাটা, সেটাই আপনার।', 'The first kind you pot, solids or stripes, is yours.'], ['নিজের বল পড়লে আবার শট।', 'Pot one of yours and you shoot again.'], ['সাদা বল পকেটে গেলে বা আগে ভুল বলে লাগলে ফাউল: প্রতিপক্ষ সাদা বল ইচ্ছেমতো বসাবে।', 'Potting the white, or hitting a wrong ball first, is a foul: your opponent places the white anywhere.'], ['নিজের সাতটা শেষ করে কালো ৮ ফেললেই জয়। আগে ফেললে হার।', 'Clear your seven, then pot the black 8 to win. Pot it early and you lose.']],
+  rules: [['চেপে নিশানা করুন, টেনে একটু একটু ঘোরান।', 'Tap to aim, then drag to turn the cue little by little.'], ['সাদা বলের বোতাম চেপে ঠিক করুন কোথায় মারবেন: উপরে মারলে বল এগোয়, নিচে মারলে ফেরে, পাশে মারলে কুশনে ঘুরে যায়।', 'Press the white-ball button to choose where to hit it: high rolls on, low comes back, the sides turn it off the cushion.'], ['কুশনে লেগে বল কোন দিকে ফিরবে, রেখা সেটাও দেখায়। হলুদ রেখা মানে বল পকেটে যাবে।', 'The aiming line also shows which way the ball comes off a cushion. A yellow line means the ball will drop.'], ['ডান দিকের লাঠি নিচে টেনে ছাড়ুন। যত টান, তত জোর।', 'Pull the cue on the right down and let go. Pull further for more power.'], ['প্রথম যে ধরনের বল ফেলবেন, পুরো রঙ বা ডোরাকাটা, সেটাই আপনার।', 'The first kind you pot, solids or stripes, is yours.'], ['নিজের বল পড়লে আবার শট।', 'Pot one of yours and you shoot again.'], ['সাদা বল পকেটে গেলে বা আগে ভুল বলে লাগলে ফাউল: প্রতিপক্ষ সাদা বল ইচ্ছেমতো বসাবে।', 'Potting the white, or hitting a wrong ball first, is a foul: your opponent places the white anywhere.'], ['নিজের সাতটা শেষ করে কালো ৮ ফেললেই জয়। আগে ফেললে হার।', 'Clear your seven, then pot the black 8 to win. Pot it early and you lose.']],
   newGame: () => { angle = 0; return newGame(0); },
   stop() { cancelAnimationFrame(raf); log = null; pull = 0; stick = 0; moving = null; sinking = []; spin = { side: 0, top: 0 }; seq = undefined; dealing = false; },
   async cpu() {

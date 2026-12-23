@@ -312,11 +312,13 @@ body.village-home .game-tile :is(.tile-art,.tile-art img) { border:0 !important;
 }
 
 /* ── Card fan ── */
-.game-fan { --w:min(66vw,270px); position:relative; isolation:isolate; margin:2px 0 26px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
-.game-fan-cards { position:relative; height:calc(var(--w) * 1.15); margin-inline:calc(50% - 50vw); overflow:hidden; touch-action:pan-y; cursor:grab; }
+.game-fan { --w:min(66vw,270px); position:relative; isolation:isolate; margin:-16px 0 26px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.game-fan-cards { position:relative; height:calc(var(--w) * 1.15 + 22px); margin-inline:calc(50% - 50vw); overflow:hidden; touch-action:pan-y; cursor:grab; }
 .game-fan-cards:active { cursor:grabbing; }
-.game-fan-card { position:absolute; left:50%; top:8px; width:var(--w); margin-left:calc(var(--w) / -2); border-radius:28px; overflow:hidden; background:var(--ios-solid); color:var(--ios-1); text-decoration:none; transform-origin:50% 120%; box-shadow:0 0 0 .5px #00000014,0 8px 22px #2e241d26; will-change:transform; -webkit-user-drag:none; }
-.game-fan-card::after { content:''; position:absolute; inset:0; background:#2e241d; opacity:var(--dim,0); pointer-events:none; }
+.game-fan-card { position:absolute; left:50%; top:30px; width:var(--w); margin-left:calc(var(--w) / -2); border-radius:28px; overflow:hidden; background:var(--ios-solid); color:var(--ios-1); text-decoration:none; transform-origin:50% 120%; box-shadow:0 0 0 .5px #00000014,0 8px 22px #2e241d26; will-change:transform; -webkit-user-drag:none; }
+.game-fan-card i { position:absolute; inset:0; background:#2e241d; opacity:0; pointer-events:none; will-change:opacity; }
+.game-fan-glow { --glow:var(--card-color,#b8532a); position:absolute; z-index:95; left:50%; top:30px; width:var(--w); height:calc(var(--w) * .965); margin-left:calc(var(--w) / -2); border-radius:28px; transform-origin:50% 120%; opacity:0; pointer-events:none; will-change:transform,opacity; box-shadow:0 0 0 2px color-mix(in srgb,var(--glow) 70%,#fff),0 0 26px 3px color-mix(in srgb,var(--glow) 60%,transparent),0 0 44px 8px color-mix(in srgb,#f2b75c 40%,transparent); }
+:root[data-period=night] .game-fan-glow { --glow:color-mix(in srgb,var(--card-color,#b8532a) 72%,#ffd9a0); }
 .game-fan-card img { display:block; width:100%; height:calc(var(--w) * .73); object-fit:cover; pointer-events:none; }
 .game-fan-card span { display:flex; align-items:center; justify-content:space-between; gap:8px; height:calc(var(--w) * .235); padding:0 16px; }
 .game-fan-card b { min-width:0; overflow:hidden; font-size:clamp(15px,calc(var(--w) * .067),18px); font-weight:700; line-height:1.35; letter-spacing:-.2px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
