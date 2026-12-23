@@ -202,3 +202,93 @@
 :root:root[data-period=night] body .dh-cell svg:not(.dh-building *) { color:#f7efe6; }
 :root:root[data-period=night] body .fib-clock.is-urgent span { color:#ffab96; }
 :root:root[data-period=night] body .fib-clock.is-urgent .ring { stroke:#f59a83; }
+
+/* ── Neon ── Night only. A bright tube line with a soft halo, in the game's own colour. Nothing here is animated or filtered
+   on large areas, so phones paint it once. Text keeps its solid colour; the halo only sits behind it. */
+:root:root[data-period=night],:root:root[data-period=night] body.village-home,:root:root[data-period=night] body.village-home .game-tile,:root:root[data-period=night] .game-fan {
+  --neon-from:var(--tint); --neon:color-mix(in srgb,var(--neon-from) 62%,#fff);
+  --tube:0 0 0 1.2px color-mix(in srgb,var(--neon) 72%,transparent),0 0 14px color-mix(in srgb,var(--neon) 34%,transparent),inset 0 0 18px color-mix(in srgb,var(--neon) 9%,transparent);
+  --tube-bright:0 0 0 1.6px var(--neon),0 0 12px color-mix(in srgb,var(--neon) 65%,transparent),0 0 34px color-mix(in srgb,var(--neon) 38%,transparent);
+  --lit:0 0 5px color-mix(in srgb,var(--neon) 70%,transparent),0 0 18px color-mix(in srgb,var(--neon) 60%,transparent);
+}
+:root:root[data-period=night] body.village-home { --neon-from:#ff8a3d; }
+:root:root[data-period=night] body.village-home .game-tile,:root:root[data-period=night] .game-fan { --neon-from:var(--card-color); }
+@supports (color:oklch(from red l c h)) {
+  :root:root[data-period=night],:root:root[data-period=night] body.village-home,:root:root[data-period=night] body.village-home .game-tile,:root:root[data-period=night] .game-fan { --neon:oklch(from var(--neon-from) .74 .22 h); }
+  :root:root[data-period=night] { --tint-text:oklch(from var(--tint) .85 .13 h); --tint-deep:oklch(from var(--tint) .86 .12 h); }
+}
+
+/* Panels, seats and lists: a thin tube */
+:root:root:root:root:root[data-period=night] body :is(.cr-panel,.ludo-panel,.tg-panel,.rs-panel,.dt-panel,.lamp-panel,.bag-panel,.pk-panel,.ol-card,.riddle-card,.host-tools,.fib-ready,.fib-bar,.dh-card,.pen-steps>li,.cg-name,.shop-item,.pro-pen,.match-card,.rank-table-wrap,.cast-drawer>summary,.rules-list article,.controller-card,.panel,.discussion-timer,.score-row,.set-progress,.dh-players article,.rs-hand-wrap,.dt-p,.du-seat,.tg-seat,.cr-seat,.seat4,.table-ledger article):not(.is-on,.is-turn,.active,.expired) { box-shadow:var(--tube) !important; }
+:root:root:root:root:root[data-period=night] body :is(.fame-section,.rank-section) :is(.rank-empty,.rank-table-wrap) { box-shadow:none !important; }
+:root:root:root:root:root[data-period=night] body .fame-section { box-shadow:var(--tube) !important; }
+/* Whoever's turn it is: fully lit */
+:root:root:root:root:root[data-period=night] body :is(.du-seat,.tg-seat,.cr-seat,.seat4,.dt-p,.dh-players article,.table-ledger article):is(.is-on,.is-turn,.active) { border-color:var(--neon) !important; box-shadow:var(--tube-bright) !important; }
+
+/* Buttons and picked choices */
+:root:root:root:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.home-dialog,.pen-go) .btn:not(.secondary,.text,.danger,.wrong-btn,:disabled) { box-shadow:inset 0 1px 1px #ffffff73,var(--tube-bright) !important; text-shadow:0 0 10px #ffffff80; }
+:root:root:root:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.room-page) .btn.secondary:not(.danger,.wrong-btn,:disabled) { box-shadow:var(--tube) !important; }
+:root:root:root:root:root[data-period=night] body .btn:is(.danger,.wrong-btn):not(:disabled) { box-shadow:0 0 0 1.2px #ff7a5ecc,0 0 14px #ff5a3c55 !important; }
+:root:root:root:root:root[data-period=night] body .content :is(.ludo-seg,.cr-seg,.dt-seg,.tg-seg,.lamp-seg,.du-seg,.rs-seg,.mixed-seat-options,.num-row) button:is(.is-on,[aria-checked=true],[aria-pressed=true]),
+:root:root:root:root:root[data-period=night] body .content :is(.cg-card,.cg-modes>button,.cg-colour>button,.cg-levels>button,.pen-modes>button,.fib-modes>button,.cpu-level>button,.kd-level,.fib-level,.acc-chip,.dh-chips>button):is(.is-on,[aria-checked=true],[aria-pressed=true]),
+:root:root:root:root:root[data-period=night] body :is(.guess-option,.vote-choice):has(:checked),
+:root:root:root:root:root[data-period=night] body .universe-option:is(.selected,.is-active,[aria-pressed=true],[aria-checked=true]) { box-shadow:var(--tube-bright) !important; }
+
+/* Game banners and lettering */
+:root:root:root:root:root[data-period=night] body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.rs-head,.fib-head,.lamp-head,.pen-head,.cg-hero,.hero,.kd-hero,.fib-hero,.dh-hero,.table-hero) { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body :is(.content,.room-page,.dialog,.room-dialog,.home-dialog) :is(h1,h2):not(.dh-centre *,.chit *) { text-shadow:var(--lit); }
+:root:root:root:root:root[data-period=night] body :is(.timer-digits,#timer-clock,#room-clock,.fib-clock span,.fib-score b,.otp-show b,.room-code b) { text-shadow:var(--lit); }
+
+/* Glass: the bars, round buttons and sheets */
+:root:root:root:root:root[data-period=night] body :is(.kit-tabs,.global-controls,.kit-top .kit-pill,.kit-top .mama-home,.app-menu-toggle,.room-header .mama-home,.room-header .universe-toggle,.game-fan-step,.profile-menu,.world-chip) { box-shadow:var(--glass-edge),0 0 0 1px color-mix(in srgb,var(--neon) 55%,transparent),0 0 16px color-mix(in srgb,var(--neon) 30%,transparent) !important; }
+:root:root:root:root:root[data-period=night] body .kit-tabs .kit-tab.is-active { background:color-mix(in srgb,var(--neon) 18%,#1e1916) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neon) 60%,transparent),0 0 14px color-mix(in srgb,var(--neon) 40%,transparent) !important; text-shadow:var(--lit); }
+:root:root:root:root:root[data-period=night] body .kit-tabs .kit-tab.is-active svg { filter:drop-shadow(0 0 4px var(--neon)); }
+:root:root:root:root:root[data-period=night] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) { box-shadow:var(--glass-edge),var(--tube-bright),0 20px 60px #000c !important; }
+:root:root:root:root:root[data-period=night] body #toast { box-shadow:var(--tube-bright); }
+
+/* Fields */
+:root:root:root:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.home-dialog,.room-page) :is(input,select,textarea):not([type=range],[type=checkbox],[type=radio],[type=hidden]),:root:root:root:root:root[data-period=night] body .otp-box { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--neon) 38%,transparent) !important; }
+:root:root:root:root:root[data-period=night] body :is(.content,.dialog,.room-dialog,.home-dialog,.room-page) :is(input,select,textarea):not([type=range],[type=checkbox],[type=radio],[type=hidden]):focus { box-shadow:var(--tube-bright) !important; }
+
+/* Boards sit in a lit frame; pencil lines become tubes */
+:root:root:root:root:root[data-period=night] body :is(#pool,.dt-paper,.kk-page,.dh-board,.po-power,.chit) { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body .chit { box-shadow:var(--tube) !important; }
+:root:root:root:root:root[data-period=night] body .content .dh-board { border-color:color-mix(in srgb,var(--neon) 60%,#1e1916); }
+:root:root[data-period=night] body .kk-lines { stroke:var(--neon); filter:drop-shadow(0 0 3px var(--neon)); }
+:root:root[data-period=night] body :is(.kk-mark,.kk-strike):not(.side-1) { stroke:#35d6ff; filter:drop-shadow(0 0 4px #35d6ff); }
+:root:root[data-period=night] body :is(.kk-mark,.kk-strike).side-1 { stroke:#ff5fa2; filter:drop-shadow(0 0 4px #ff5fa2); }
+:root:root[data-period=night] body .dt-dots circle { fill:#fff; }
+:root:root[data-period=night] body .dt-board .dt-line { filter:brightness(1.7) saturate(1.3) drop-shadow(0 0 3px #ffffff66); }
+
+/* Home */
+:root:root:root:root:root[data-period=night] body.village-home .tong-hero { border-color:transparent; box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body.village-home :is(h1,.tong-section-title,.games-shell>h2,.tong-games-head h2) { text-shadow:var(--lit); }
+:root:root:root:root:root[data-period=night] body.village-home .game-tile { box-shadow:var(--tube) !important; }
+:root:root:root:root:root[data-period=night] body.village-home .game-tile:active { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body.village-home .tong-brand-mark { box-shadow:var(--tube); }
+:root:root:root:root:root[data-period=night] body.village-home .tong-brand-mark svg { filter:drop-shadow(0 0 3px var(--neon)); }
+:root:root:root:root:root[data-period=night] body.village-home .tong-filter { box-shadow:var(--tube) !important; }
+:root:root:root:root:root[data-period=night] body.village-home .tong-filter[aria-pressed=true] { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] .game-fan-glow { --glow:var(--neon); box-shadow:0 0 0 2.5px var(--neon),0 0 22px 3px color-mix(in srgb,var(--neon) 70%,transparent),0 0 54px 10px color-mix(in srgb,var(--neon) 38%,transparent); }
+:root:root:root:root:root[data-period=night] .game-fan-play { box-shadow:inset 0 1px 1px #ffffff73,var(--tube-bright); text-shadow:0 0 10px #ffffff80; }
+
+/* Wide screens: the side menu */
+:root:root:root:root:root[data-period=night] body .kit-side { background:linear-gradient(180deg,color-mix(in srgb,var(--tint) 26%,#0b0807),#000) !important; box-shadow:1px 0 0 var(--neon),0 0 26px color-mix(in srgb,var(--neon) 32%,transparent); }
+
+/* Answer tiles, plain choices and wooden boards */
+:root:root:root:root:root[data-period=night] body .content :is(.guess-option:not(:has(:checked)),.fib-opt:not(.is-answer,.is-miss),.dh-properties>button,.rs-seat,.name-row,.host-row) { box-shadow:0 0 0 1px color-mix(in srgb,var(--neon) 42%,transparent) !important; }
+:root:root:root:root:root[data-period=night] body .fib-opt.is-answer { box-shadow:0 0 0 1.6px #7dff8a,0 0 16px #7dff8a80 !important; }
+:root:root:root:root:root[data-period=night] body .fib-opt.is-miss { box-shadow:0 0 0 1.6px #ff7a5e,0 0 16px #ff5a3c80 !important; }
+:root:root:root:root:root[data-period=night] body :is(.board-wrap,.cr-board-wrap,.tg-ground,.bench-wrap,.bag-board-wrap,.pk-table,.poker-table) { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body.room-page .btn:not(.secondary,.text,.danger,.wrong-btn,.room-exit,:disabled) { box-shadow:inset 0 1px 1px #ffffff73,var(--tube-bright) !important; text-shadow:0 0 10px #ffffff80; }
+:root:root:root:root:root[data-period=night] body.room-page .btn.secondary:not(.danger,:disabled) { box-shadow:var(--tube) !important; }
+:root:root:root:root:root[data-period=night] body.room-page .otp-box { box-shadow:0 0 0 1px color-mix(in srgb,var(--neon) 55%,transparent),0 0 10px color-mix(in srgb,var(--neon) 24%,transparent) !important; }
+:root:root:root:root:root[data-period=night] body.room-page :is(h1,h2) { text-shadow:var(--lit); }
+/* The slips are cut to a torn edge, which would cut a shadow off too, so the table they lie on lights them. */
+:root:root[data-period=night] body :is(.chit-table,.chit-reveal,.open-all) { filter:drop-shadow(0 0 1px var(--neon)) drop-shadow(0 0 7px color-mix(in srgb,var(--neon) 65%,transparent)); }
+:root:root:root:root:root[data-period=night] body .poker-felt { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body .content :is(.guess-option:not(:has(:checked)),.fib-opt:not(.is-answer,.is-miss),.dh-properties>button):not(#_) { box-shadow:0 0 0 1px color-mix(in srgb,var(--neon) 48%,transparent),0 0 9px color-mix(in srgb,var(--neon) 18%,transparent) !important; }
+:root:root:root:root:root[data-period=night] body .content .fib-card:not(#_) { box-shadow:var(--tube-bright) !important; }
+:root:root:root:root:root[data-period=night] body.village-home .tea-question { text-shadow:var(--lit); }
+:root:root[data-period=night] body .content .rank-table .num strong { color:var(--ios-1) !important; }
+:root:root[data-period=night] body .dh-eyebrow { color:var(--ios-2) !important; }

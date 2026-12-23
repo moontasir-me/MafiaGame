@@ -21,3 +21,8 @@
 - `strike(ball, vx, vy, {side, top})` adds spin; `trace()` draws the shot by simulating it, cushions included.
 - The aiming line stops 130 units after the first cushion; only a press or drag on the table moves the cue.
 - The fan rests 1.9 s between cards and 4 s after a touch.
+
+## Neon (night only)
+
+- `--neon` comes from the game's `--tint`; `--tube` is the quiet edge for panels, `--tube-bright` for buttons, picked choices, the player whose turn it is and boards, `--lit` for headings.
+- Static shadows only: no pulsing and no filters on large areas, so phones stay smooth.
