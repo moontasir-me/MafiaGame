@@ -437,6 +437,120 @@ body.village-home .game-tile :is(.tile-art,.tile-art img) { border:0 !important;
 
 /* ── Fallbacks: solid when blur is missing, unwanted or hard to read ── */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { :root:root:root:root { --glass-bg:var(--glass-solid,#fbf4e9); } }
+/* ---------- Inside the games: nothing sits on top of anything else ---------- */
+/* Playing cards: the rank, then its suit under it. One card, one reading. */
+:root:root[data-period] body .content :is(.playing-card,.card-slot) { --cw:clamp(44px,13vw,64px); box-sizing:border-box; width:var(--cw) !important; min-width:0; height:calc(var(--cw)/.7) !important; max-height:none !important; aspect-ratio:auto; padding:0; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--cw)*.06); }
+:root:root[data-period] body .content .playing-card :is(b,i) { position:static; margin:0 !important; font-style:normal; line-height:1; text-align:center; }
+:root:root[data-period] body .content .playing-card b { font-size:calc(var(--cw)*.42) !important; font-weight:700; letter-spacing:-.02em; }
+:root:root[data-period] body .content .playing-card i { font-size:calc(var(--cw)*.48) !important; }
+:root:root[data-period] body .content .playing-card small { display:none; }
+:root:root[data-period] body .content .showdown-hand .playing-card { --cw:40px; }
+body.table-playing .table-play-layout>aside>.btn { width:100%; }
+.chit-table .chit { box-sizing:border-box; }
+.chit-table.open-all { gap:8px !important; }
+@media(max-width:700px) and (max-height:700px) { :root:root[data-period] body .content :is(.playing-card,.card-slot) { --cw:38px; } }
+@media(max-width:700px) and (max-height:600px) { :root:root[data-period] body .content :is(.playing-card,.card-slot) { --cw:32px; } :root:root[data-period] body .content .showdown-hand .playing-card { --cw:28px; } }
+/* Colour Rush: corner numbers stay clear of the middle circle, and Draw stays on its deck. */
+.rs-hand .rc-corner { top:3px; left:4px; font-size:10px; line-height:1; }
+.rs-hand .rc-corner.b { top:auto; left:auto; bottom:3px; right:4px; }
+@media(max-width:520px) { .rs-around .rc.top .rc-face { width:44px; height:44px; } .rs-around .rc.top .rc-corner { font-size:12px; line-height:1; } }
+/* Every card in the hand is on the screen: a big hand goes on to a second row instead of running off the sides. */
+.rs-hand-wrap .rs-hand.rs-hand { flex-wrap:wrap; justify-content:center; gap:8px 5px !important; max-height:232px; overflow:hidden auto !important; padding:8px 2px 6px; }
+.rs-hand-wrap .rs-hand.rs-hand .rc { margin:0 !important; transform:none !important; }
+.rs-around .rs-deck { padding:0; }
+.rs-around .rs-deck b { font-size:14px; padding:2px 6px; }
+/* Pool: a striped ball keeps its round edge on a light card. */
+.po-rack .po-ball { box-shadow:inset -1px -2px 3px #0003,0 0 0 1px var(--c); }
+.po-rack .is-out { opacity:.28; }
+/* ধনী: the token stands where the price was, instead of on top of it. */
+.dh-cell:has(.dh-token) small { visibility:hidden; }
+.dh-cell .dh-place { letter-spacing:-.04em; }
+.dh-corner .dh-place { max-width:78%; }
+html[lang=en] .dh-cell .dh-place.is-long { font-size:clamp(6.5px,1.75cqw,11px); letter-spacing:-.05em; }
+@media(max-width:350px) { .dh-place { font-size:7px; } .sq :is(.rk,.fl) { font-size:6px; } }
+.showdown-hand>div { gap:3px !important; justify-content:center; }
+.reveal-screen .page-head .lede,.reveal-screen .lede { text-align:inherit; margin-inline:0; }
+.lede { text-wrap:pretty; }
+:root:root[data-period] body .content :is(.progress span,.progress b,.form-bottom small) { font-size:11px; }
+:root:root[data-period=day] body .content :is(.progress .active,.progress .active b) { color:#96343c; }
+:root:root[data-period=day] body .content .form-bottom small { color:var(--ios-2); }
+.dh-content [data-action=share],.dh-content [data-action=copy],.dh-content [data-op=share],.dh-content [data-op=copy] { width:100%; margin:0 0 8px; }
+/* Short phones: your own cards always fit on the table and in the hand. */
+@media(max-width:700px) and (max-height:700px) {
+  .table-playing .poker-actions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .poker-actions>form { grid-column:1/-1; grid-row:2; }
+  .poker-actions>form~.btn { grid-column:auto !important; }
+  .table-playing .poker-actions .btn { padding-inline:4px !important; white-space:nowrap; }
+  .table-playing .poker-felt { display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .table-playing .poker-felt>* { margin-block:0 !important; }
+  .rush-playing .rs-hand-wrap .rs-hand.rs-hand { gap:5px 4px !important; padding:5px 0 3px; max-height:134px; }
+  .rush-playing .rs-hand.rs-hand .rc { width:38px; height:58px; flex-basis:38px; }
+  .rush-playing .rs-hand .rc-face { width:24px; height:24px; }
+  .rush-playing .rs-hand .rc-face span { font-size:14px; }
+  .rush-playing .rs-hand .rc-corner { font-size:9px; }
+  .rush-playing .rs-hand-wrap { padding:2px 4px 4px; margin-top:2px; }
+  .rush-playing .rs-around .rs-centre { min-height:0; max-height:150px; padding-block:8px 34px; }
+  .rush-playing .rs-around .rs-deck { width:50px; height:74px; }
+  .rush-playing .rs-around .rs-deck b { font-size:12px; }
+  .rush-playing .rs-around .rs-centre .rc.top { width:56px; height:82px; }
+  .rush-playing .rs-around .rc.top .rc-face { width:36px; height:36px; }
+}
+@media(max-width:700px) and (max-height:700px) {
+  .rush-playing .rs-around .rs-centre { flex-shrink:0; }
+  .rush-playing .rs-actions { flex-shrink:0; margin:0; }
+  .rush-playing .rs-table:has(.rs-actions .btn) :is(.rs-you,.rs-hand-n) { display:none; }
+  .rush-playing .rs-table .rs-actions .btn { min-height:44px; margin:0; }
+  .rush-playing .rs-around .rc.top .rc-face,.rush-playing .rs-around .rc.top .rc-face span { font-size:17px; }
+}
+@media(max-width:700px) and (max-height:600px) {
+  .table-playing .poker-felt { gap:2px; }
+  :root:root[data-period] body .content :is(.playing-card,.card-slot) { --cw:28px; }
+  :root:root[data-period] body.table-playing .content .poker-actions .btn { font-size:12.5px !important; }
+  .table-playing .poker-actions { grid-template-columns:1fr 1fr 1.3fr; }
+  .rush-playing .rs-around .rs-centre { min-height:118px !important; padding-block:4px 30px !important; }
+  .rush-playing .rs-around .rs-deck { width:44px; height:64px; }
+  .rush-playing .rs-around .rs-deck b { font-size:11px; padding:1px 4px; }
+  .rush-playing .rs-around .rs-centre .rc.top { width:46px; height:67px; }
+  .rush-playing .rs-around .rc.top .rc-face { width:28px; height:28px; }
+  .rush-playing .rs-around .rc.top .rc-face,.rush-playing .rs-around .rc.top .rc-face span { font-size:14px; }
+  .rush-playing .rs-around .rc.top .rc-corner { font-size:9px; }
+  .rush-playing .rs-call small { display:none; }
+  .rush-playing .rs-call { min-height:44px; }
+}
+/* Mafia: how a player goes out. */
+:root:root[data-period] body .cause-option small { font-size:11px; line-height:1.4; }
+:root:root[data-period] body .cause-option:first-of-type small { color:#d9cdbd !important; }
+/* Mafia host page: title and menu share a line, the round × has air around it, the clock starts under its heading. */
+.mafia-host-playing .host-heading { align-items:center !important; }
+.mafia-host-playing .host-heading>:last-child { margin-block:0; align-self:center; }
+.mafia-host-playing .host-heading :is(h1,.page-head) { margin-block:0 !important; }
+:root:root[data-period] body.mafia-host-playing .host-row { min-height:54px; align-items:center; }
+:root:root[data-period] body.mafia-host-playing .host-row>button { width:44px !important; min-width:44px; height:44px !important; min-height:44px; padding:0 !important; border-radius:50% !important; }
+:root:root[data-period] body:is(.mafia-host-playing,.spy-playing) .discussion-timer:not(.expired) { padding-inline:0 !important; }
+:root:root[data-period] body .content .host-row small { color:var(--ios-2); }
+:root:root[data-period] body .content .host-row .badge.gray { color:var(--ios-2); }
+/* Mafia PIN: the four boxes end where the button below them ends. */
+@media(max-width:700px) { .content .pin-entry { max-width:none; } }
+#unlock-form~.btn.text,form:has(.pin-entry)~.btn.text { width:100%; justify-content:center; }
+/* চোর: the calls and suspects are light cards by day. */
+:root:root[data-period=day] body .content :is(.call-row,.suspect,.move-log li) { background:var(--ios-card); color:var(--ios-1); border-color:var(--ios-line); }
+:root:root[data-period=day] body .content :is(.call-row,.suspect) :is(b,span):not(.player-dot,.chit,.chit *) { color:var(--ios-1); }
+.lamp-page .seat b { max-width:62%; }
+/* Pen shop: Pro sits after the name, not on it. */
+.pro-pen { flex-wrap:wrap; align-content:center; }
+.pro-pen span { flex:1 1 0; min-width:calc(100% - 62px); }
+.pro-pen i { position:static; flex:none; margin-left:62px; }
+@media(min-width:700px) { .pro-pen { flex-wrap:nowrap; } .pro-pen span { flex:none; min-width:0; } .pro-pen i { margin-left:0; } }
+:root:root[data-period] body .dh-player-name .dh-token { width:22px; height:22px; font-size:10px; }
+/* Poker: All in is a full row, like the raise above it. */
+.poker-actions>[data-op=all-in],.poker-actions>[data-op=allin],.poker-actions>form~.btn { grid-column:1/-1; width:100%; }
+/* গুপ্তচর: when time is up the clock is one short line, leaving the room for the names. */
+.spy-playing .timer-state { max-width:none; }
+.spy-playing .discussion-timer.expired { padding:6px 12px !important; }
+.spy-playing .discussion-timer.expired>div { display:flex; align-items:center; gap:12px; width:100%; }
+.spy-playing .discussion-timer.expired .timer-digits { font-size:24px !important; flex:none; }
+.spy-playing .discussion-timer.expired .timer-state { max-width:none; margin:0; }
+
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
   :root:root:root:root { --glass-bg:var(--glass-solid,#fbf4e9); --glass-blur:none; --ios-card:var(--ios-solid); }
   :root:root[data-period] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) { background:var(--glass-solid,#fbf4e9) !important; }
