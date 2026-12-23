@@ -5,7 +5,7 @@ import { readProfile, saveProfile } from './profile.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* Inside the Android app the pages come from the phone itself, so online calls go to the live site. */
-export const API_BASE = location.hostname === 'appassets.androidplatform.net' ? 'https://mafiagame-tau.vercel.app' : '';
+export const API_BASE = location.hostname === 'appassets.androidplatform.net' ? 'https://anwar-mama-tea-stall.vercel.app' : '';
 export const onlineName = () => readProfile().name || '';
 export const isOnlineMode = () => { try { return localStorage.getItem('shitolpati.online') === '1'; } catch { return false; } };
 

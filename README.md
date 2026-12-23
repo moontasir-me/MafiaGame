@@ -7,7 +7,7 @@
 
 A collection of Bangla party and board games for one phone or many. The home page is a moonlit village courtyard during loadshedding; tap the hanging hurricane lamp to light it.
 
-**Play:** [mafiagame-tau.vercel.app](https://mafiagame-tau.vercel.app) · **Android app:** [Shitolpati.apk](https://github.com/moontasir-me/MafiaGame/releases/download/apk-latest/Shitolpati.apk)
+**Play:** [anwar-mama-tea-stall.vercel.app](https://anwar-mama-tea-stall.vercel.app) · **Android app:** [Shitolpati.apk](https://github.com/moontasir-me/MafiaGame/releases/download/apk-latest/Shitolpati.apk)
 
 ## Games
 
