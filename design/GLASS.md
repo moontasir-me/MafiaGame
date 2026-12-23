@@ -9,3 +9,14 @@
 - Home card fan: `game-fan.mjs`, styled in `glass.css`. Covers always face the player; the front card and Play open the game.
 - Night: `theme.js` runs in the head of every page and sets `data-period` before the first paint (the lantern's saved choice, else the phone's setting). `dark.css` loads after `glass.css` and only applies to `data-period=night`. New light surfaces should use `--ios-card`, `--ios-solid`, `--ios-fill` and `--ios-1/2` so both modes work.
 - The card fan moves on every 3.2 s, and rests for 7 s after a touch. It stays still for reduced motion.
+
+## Night palette (v109)
+
+- Pages are plain `#000`; cards `#1c1c1e`, inner cards and secondary buttons `#2c2c2e`. Greys carry no tint.
+- Each game has one brighter accent at the top of `dark.css`, all 4.5:1 or better under white text. Accent text comes from it with `oklch(from …)`.
+- Never use a colour filter to darken a board: it turns paper olive. Boards have their own slate colours.
+
+## Pool
+
+- `strike(ball, vx, vy, {side, top})` adds spin; `trace()` draws the shot by simulating it, cushions included.
+- The fan rests 1.9 s between cards and 4 s after a touch.

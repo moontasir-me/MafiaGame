@@ -71,7 +71,7 @@ function build() {
   function tick(time) {
     frame = 0;
     let dt = last ? Math.min((time - last) / 1000, .25) : 1 / 60; last = time;
-    for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); speed += ((target - position) * (soft ? 40 : 190) - speed * (soft ? 12.6 : 27.5)) * h; position += speed * h; }
+    for (; dt > 0; dt -= .008) { const h = Math.min(dt, .008); speed += ((target - position) * (soft ? 130 : 300) - speed * (soft ? 22.8 : 34.6)) * h; position += speed * h; }
     if (Math.abs(target - position) < .002 && Math.abs(speed) < .02) { position = target = wrap(target); speed = 0; draw(); return; }
     draw(); frame = requestAnimationFrame(tick);
   }
@@ -82,7 +82,7 @@ function build() {
 
   /* By itself: on to the next card every few seconds, never under a finger, a pointer or the keyboard, nor out of sight. */
   let timer = 0, seen = false;
-  const REST = 3200, AFTER_TOUCH = 7000;
+  const REST = 1900, AFTER_TOUCH = 4000;
   const busy = () => drag || document.hidden || !seen || still.matches || root.matches(':focus-within') && root.querySelector(':focus-visible') || matchMedia('(hover: hover)').matches && root.matches(':hover') || document.querySelector('.home-scrim:not([hidden]),.scrim:not([hidden])');
   const wait = (time = REST) => { clearTimeout(timer); timer = still.matches ? 0 : setTimeout(() => { if (!busy()) go(Math.round(target) + 1, true); wait(); }, time); };
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (seen) wait(); else clearTimeout(timer); }, { threshold: .5 }).observe(deck);

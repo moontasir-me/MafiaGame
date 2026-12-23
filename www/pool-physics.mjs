@@ -3,6 +3,9 @@
 export const W = 1000, H = 500, R = 12.5, POWER = 2100, STEP = 1 / 240, HEAD = 250;
 export const POCKETS = [[-2, -2, 29], [W / 2, -9, 25], [W + 2, -2, 29], [-2, H + 2, 29], [W / 2, H + 9, 25], [W + 2, H + 2, 29]];
 const CORNER = 30, MIDDLE = 22, ROLL = 190, DRAG = .42, CUSHION = .78, HIT = .955;
+/* Spin on the cue ball. (sx, sy): how much faster than the cloth its surface turns, which the cloth slowly turns into speed: follow or draw.
+   w: side spin, positive when hit right of centre, which kicks the ball sideways off a cushion. */
+const GRIP = 420, FADE = 2.2, SIDE_GRIP = .36, SIDE_KEEP = .55, SIDE_FADE = .5, MAX_TIP = .7;
 
 export const kindOf = id => id === 0 ? 'cue' : id === 8 ? 'black' : id < 8 ? 'solid' : 'stripe';
 const ball = (id, x, y) => ({ id, x, y, vx: 0, vy: 0, in: false });
@@ -16,20 +19,35 @@ export function rack(rnd = Math.random) {
   return balls;
 }
 
+/* Hit the cue ball: (side, top) is where the tip lands, each -1…1 of the usable face, right and up positive. */
+export const tip = (side = 0, top = 0) => { const a = Number(side) || 0, b = Number(top) || 0, d = Math.max(1, Math.hypot(a, b)); return { side: a / d, top: b / d }; };
+export function strike(b, vx, vy, spin) { const { side, top } = tip(spin?.side, spin?.top), v = Math.hypot(vx, vy); Object.assign(b, { vx, vy, sx: vx * top * MAX_TIP * 1.3, sy: vy * top * MAX_TIP * 1.3, w: v * side * MAX_TIP }); }
+const spinning = b => !!(b.sx || b.sy);
+function calm(b) { b.vx = b.vy = 0; if ('w' in b) { delete b.w; delete b.sx; delete b.sy; } }
+/* A cushion with its outward direction (nx, ny): give back speed, let side spin push along the rail. */
+function bounce(b, nx, ny, log) {
+  if (nx) b.vx = -nx * Math.abs(b.vx) * CUSHION; else b.vy = -ny * Math.abs(b.vy) * CUSHION;
+  if (b.w) { b.vx += -ny * b.w * SIDE_GRIP; b.vy += nx * b.w * SIDE_GRIP; b.w *= SIDE_KEEP; }
+  if (spinning(b)) { b.sx *= .5; b.sy *= .5; }
+  log.rails++; if (b.id === 0) log.white = (log.white || 0) + 1;
+}
+
 /* One fixed step. log = {first: id the cue ball touched first, fell: [ids], hits: loudest contact, rails} */
 export function step(balls, log, dt = STEP) {
   const live = balls.filter(b => !b.in);
   for (const b of live) {
-    const speed = Math.hypot(b.vx, b.vy); if (!speed) continue;
-    const next = (speed - ROLL * dt) * (1 - DRAG * dt); if (next < 5) { b.vx = b.vy = 0; continue; }
+    if (spinning(b)) { const slip = Math.hypot(b.sx, b.sy), grip = Math.min(GRIP * dt, slip / FADE), left = Math.max(0, 1 - FADE * grip / slip); b.vx += b.sx / slip * grip; b.vy += b.sy / slip * grip; b.sx *= left; b.sy *= left; if (slip < 4) b.sx = b.sy = 0; }
+    if (b.w) b.w *= 1 - SIDE_FADE * dt;
+    const speed = Math.hypot(b.vx, b.vy); if (!speed) { if (!spinning(b)) calm(b); continue; }
+    const next = spinning(b) ? speed : (speed - ROLL * dt) * (1 - DRAG * dt); if (next < 5 && !spinning(b)) { calm(b); continue; }
     b.vx *= next / speed; b.vy *= next / speed; b.x += b.vx * dt; b.y += b.vy * dt;
-    for (const [px, py, pr] of POCKETS) if (Math.hypot(b.x - px, b.y - py) < pr) { b.in = true; b.vx = b.vy = 0; b.x = px; b.y = py; log.fell.push(b.id); break; }
+    for (const [px, py, pr] of POCKETS) if (Math.hypot(b.x - px, b.y - py) < pr) { b.in = true; calm(b); b.x = px; b.y = py; log.fell.push(b.id); break; }
     if (b.in) continue;
     // The cushions stop at the pocket mouths; past the mouth a ball can only drop.
     const mouthX = b.x < CORNER || b.x > W - CORNER || Math.abs(b.x - W / 2) < MIDDLE, mouthY = b.y < CORNER || b.y > H - CORNER;
-    if (b.y < R && !mouthX) { b.y = R; b.vy = Math.abs(b.vy) * CUSHION; log.rails++; } else if (b.y > H - R && !mouthX) { b.y = H - R; b.vy = -Math.abs(b.vy) * CUSHION; log.rails++; }
-    if (b.x < R && !mouthY) { b.x = R; b.vx = Math.abs(b.vx) * CUSHION; log.rails++; } else if (b.x > W - R && !mouthY) { b.x = W - R; b.vx = -Math.abs(b.vx) * CUSHION; log.rails++; }
-    if (b.x < 0 || b.x > W || b.y < 0 || b.y > H) { b.in = true; b.vx = b.vy = 0; log.fell.push(b.id); }
+    if (b.y < R && !mouthX) { b.y = R; bounce(b, 0, -1, log); } else if (b.y > H - R && !mouthX) { b.y = H - R; bounce(b, 0, 1, log); }
+    if (b.x < R && !mouthY) { b.x = R; bounce(b, -1, 0, log); } else if (b.x > W - R && !mouthY) { b.x = W - R; bounce(b, 1, 0, log); }
+    if (b.x < 0 || b.x > W || b.y < 0 || b.y > H) { b.in = true; calm(b); log.fell.push(b.id); }
   }
   for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
     const a = live[i], b = live[j]; if (a.in || b.in || (!a.vx && !a.vy && !b.vx && !b.vy)) continue;
@@ -41,7 +59,7 @@ export function step(balls, log, dt = STEP) {
   }
 }
 export const newLog = () => ({ first: null, fell: [], hits: 0, rails: 0 });
-export const resting = balls => balls.every(b => b.in || (!b.vx && !b.vy));
+export const resting = balls => balls.every(b => b.in || (!b.vx && !b.vy && !spinning(b)));
 export function simulate(balls, log = newLog()) { let n = 0; while (!resting(balls) && n++ < 6000) step(balls, log); return log; }
 
 /* ---------- Rules ---------- */
@@ -83,6 +101,25 @@ export function sight(g, ux, uy) {
   if (wall < best) { best = wall; target = null; }
   const x = c.x + ux * Math.max(0, best), y = c.y + uy * Math.max(0, best);
   return { x, y, target, tx: target ? (target.x - x) / (2 * R) : 0, ty: target ? (target.y - y) / (2 * R) : 0 };
+}
+/* The shot drawn before it is played: the cue ball's path with its cushions, then a short way on for both balls. */
+export function trace(g, vx, vy, spin, reach = 330, after = 150) {
+  const balls = g.balls.map(b => ({ ...b, vx: 0, vy: 0 })), c = balls.find(b => b.id === 0), log = newLog(), out = { cue: [[c.x, c.y]], ball: [], on: [], target: null, spot: null };
+  strike(c, vx, vy, spin); let hit = null, rails = 0, run = 0, roll = 0;
+  for (let n = 0; n < 1500 && !resting(balls); n++) {
+    const cx = c.x, cy = c.y, tx = hit?.x, ty = hit?.y; step(balls, log);
+    if (!hit) {
+      if (c.in) { out.cue.push([c.x, c.y]); return out; }
+      if ((log.white || 0) > rails) { rails = log.white; out.cue.push([c.x, c.y]); if (rails > 3) return out; }
+      else if (n % 6 === 0) out.cue.push([c.x, c.y]);
+      if (log.first !== null) { hit = balls.find(b => b.id === log.first); out.target = hit.id; out.spot = [cx, cy]; out.cue.push([cx, cy]); out.ball.push([hit.x, hit.y]); out.on.push([cx, cy]); }
+      continue;
+    }
+    if (run < reach) { run += Math.hypot(hit.x - tx, hit.y - ty); out.ball.push([hit.x, hit.y]); if (hit.in) { out.pot = true; run = reach; } }
+    if (roll < after && !c.in) { roll += Math.hypot(c.x - cx, c.y - cy); if (n % 4 === 0 || roll >= after) out.on.push([c.x, c.y]); }
+    if (run >= reach && roll >= after) break;
+  }
+  return out;
 }
 /* How big each pocket's opening looks from inside the table: aim a little in front of the mouth. */
 const AIM = [[8, 8], [W / 2, 2], [W - 8, 8], [8, H - 8], [W / 2, H - 2], [W - 8, H - 8]];

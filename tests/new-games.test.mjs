@@ -67,3 +67,24 @@ test('room codes are never put through the page translator, whose single letters
   for (const f of ['online-ui.mjs', 'rush.js']) assert.match(await read(f), /class="otp otp-show" data-no-translate/);
   assert.match(await read('localization.mjs'), /PROTECTED='[^']*\.otp,/);
 });
+
+/* Where the cue tip lands on the white ball */
+const hitWith=(spin,list,vx,vy=0)=>{const g=setup(list),c=P.cue(g);P.strike(c,vx,vy,spin);const log=P.simulate(g.balls);return {c,g,log};};
+test('8 ball spin: hitting low brings the white back, hitting high rolls it on, the middle stops near the ball',()=>{
+ const at={0:[300,250],3:[420,250]},x=top=>hitWith({side:0,top},at,700).c.x;
+ const low=x(-1),mid=x(0),high=x(1);assert.ok(low<mid-25,`${low} ${mid}`);assert.ok(high>mid+25,`${high} ${mid}`);assert.ok(low<395);
+});
+test('8 ball spin: side turns the white off a cushion, to the side that was hit',()=>{
+ const y=side=>hitWith({side,top:0},{0:[700,250]},900).c.y;
+ assert.ok(Math.abs(y(0)-250)<1);assert.ok(y(1)>280);assert.ok(Math.abs(y(1)-250+(y(-1)-250))<1,'left mirrors right');
+});
+test('8 ball spin: the tip stays on the ball, bad input is ignored and nothing spins for ever',()=>{
+ const far=P.tip(9,9);assert.ok(Math.hypot(far.side,far.top)<=1.0001);assert.deepEqual(P.tip('x',null),{side:0,top:0});
+ for(const top of [-1,0,1])for(const side of [-1,1]){const {g}=hitWith({side,top},{0:[250,250],1:[730,250],2:[752,262],9:[752,238]},P.POWER,40);assert.ok(P.resting(g.balls));for(const b of g.balls)assert.ok(!('w' in b)&&!('sx' in b)&&Number.isFinite(b.x));}
+});
+test('8 ball aim: the drawn path shows the cushions and matches the shot that follows',()=>{
+ const g=setup({0:[540,250],3:[860,250]}),a=Math.atan2(-237.5,180),v=900,t=P.trace(g,Math.cos(a)*v,Math.sin(a)*v,null);
+ assert.equal(g.balls.find(b=>b.id===0).vx,0,'the real table is untouched');
+ const top=t.cue.find(p=>p[1]<14);assert.ok(top,'the line reaches the cushion and turns');assert.ok(t.cue.at(-1)[1]>40);
+ const live=structuredClone(g),c=P.cue(live);P.strike(c,Math.cos(a)*v,Math.sin(a)*v,null);assert.equal(P.simulate(live.balls).first,t.target);
+});

@@ -227,10 +227,10 @@ body .content :is(input,select):focus-visible { outline:2px solid var(--tint) !i
 
 /* A phone on its side: bars get out of the board's way */
 @media(max-height:500px) and (orientation:landscape) {
-  :root { --dock:calc(46px + var(--dock-gap)); }
+  :root { --dock:calc(52px + var(--dock-gap)); }
   :root:root[data-period] body .kit-top { position:relative !important; padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px)) !important; }
   :root:root[data-period] body .kit-tabs { width:210px; }
-  :root:root[data-period] body .kit-tabs .kit-tab { min-height:38px; }
+  :root:root[data-period] body .kit-tabs .kit-tab { min-height:44px; }
   .kit-tabs .kit-tab span { position:absolute; opacity:0; }
   .kit-top::before,body.village-home .games-header::before { display:none; }
   :root:root[data-period] body.village-home .games-header { position:relative; }
@@ -378,6 +378,23 @@ body.village-home .game-tile :is(.tile-art,.tile-art img) { border:0 !important;
 
 :root:root[data-period] body .dialog-mark { display:grid; place-items:center; width:48px; height:48px; margin:0 0 12px; padding:0; border-radius:50%; }
 :root:root[data-period] body .dialog-mark svg { display:block; width:22px; height:22px; margin:0; }
+
+/* ── Every control is at least 44 points ── */
+:root:root[data-period] body .kit-top button.kit-title { min-height:44px; display:grid; align-content:center; }
+:root:root[data-period] body.village-home .games-header .games-brand { min-height:44px; display:inline-flex; align-items:center; }
+:root:root[data-period] body :is(.world-chip,.ol-link) { min-height:44px; min-width:44px; }
+:root:root[data-period] body .content .pc-arrow { width:44px; }
+
+:root:root[data-period] body .global-controls .global-end { font-size:22px; line-height:1; font-weight:500; }
+:root:root[data-period] body .content .rs-you { border:0 !important; box-shadow:none !important; background:none !important; outline:0; }
+
+:root:root[data-period] body .content :is(.ludo-head,.cr-head,.dt-head,.tg-head,.pen-head,.fib-head,.hero,.hero-copy) p { color:#fff !important; opacity:1; }
+:root:root[data-period] body .content .spy-source a { display:inline-flex; align-items:center; min-height:44px; }
+:root:root[data-period=day] body :is(.dialog,.room-dialog) .icon-btn { color:var(--ios-1) !important; }
+@media(max-width:700px) { .dh-place { font-size:8.5px; } .dh-cell small { font-size:8px; } }
+@media(max-width:350px) { .dh-place { font-size:7.5px; } .dh-cell small { font-size:7px; } }
+
+:root:root[data-period] body.room-page :is(details>summary,.role-biography a) { min-height:44px; display:flex; align-items:center; }
 
 /* ── Fallbacks: solid when blur is missing, unwanted or hard to read ── */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { :root:root:root:root { --glass-bg:var(--glass-solid,#fbfaf8); } }
