@@ -580,3 +580,50 @@ html[lang=en] .dh-cell .dh-place.is-long { font-size:clamp(6.5px,1.75cqw,11px); 
 @media(prefers-reduced-motion:reduce) { :root:root[data-period] body :is(.dialog,.room-dialog,.home-dialog,.score-sheet,.rank-sheet) { animation:none !important; } }
 :root:root body .content.kalidas-content .guess-players>.guess-option { width:auto; min-width:0; }
 @media(max-height:620px) { :root:root body.question-playing .content.kalidas-content .kd-scores { display:none; } }
+
+/* ── Sliding switches: language in the bar, appearance in the menu ── */
+.slide { --n:2; position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); align-items:center; }
+.slide::before { content:''; position:absolute; z-index:-1; inset:3px auto 3px 3px; width:calc((100% - 6px)/var(--n)); border-radius:99px; background:var(--ios-raised); box-shadow:0 0 0 .5px #0000000a,0 3px 8px #0000001f; transform:translateX(calc(var(--at,0)*100%)); transition:transform .34s cubic-bezier(.3,1.25,.5,1); }
+:root:root[data-period] body .global-controls .global-language.slide { width:82px; min-width:82px; min-height:44px; padding:3px; background:var(--ios-fill); color:var(--ios-2); font-size:14px; line-height:1; }
+.global-language.slide span { display:grid; place-items:center; height:38px; }
+.global-language.slide[aria-checked=false] span:first-child,.global-language.slide[aria-checked=true] span:last-child { color:var(--tint-text,var(--ios-1)); }
+.appearance { display:grid; gap:8px; padding:12px 12px 6px; color:var(--ios-1); font:500 15px/1.4 var(--ios-font); }
+.appearance .slide { --n:3; padding:3px; border-radius:99px; background:var(--ios-fill); }
+:root:root[data-period] body .appearance .slide button { display:block; min-width:0; min-height:44px; padding:0 4px; border:0; border-radius:99px; background:transparent !important; box-shadow:none !important; color:var(--ios-2) !important; font:600 15px/1.4 var(--ios-font); text-align:center; cursor:pointer; }
+:root:root[data-period] body .appearance .slide button[aria-checked=true] { color:var(--ios-1) !important; }
+@media(prefers-reduced-motion:reduce) { .slide::before { transition:none; } }
+
+/* ── Nothing cut off on a phone ── */
+:root { --bar:min(calc(100vw - 78px),366px); }
+:root:root[data-period] body .kit-tabs:has(+.tabs-more) { left:calc(50% - 27px); width:var(--bar); gap:0; grid-auto-columns:33.333%; scroll-snap-type:x mandatory; scroll-padding:4px; }
+:root:root[data-period] body .kit-tabs:has(+.tabs-more) .kit-tab { min-width:0; padding-inline:2px; white-space:nowrap; scroll-snap-align:start; }
+.tabs-more { position:fixed; z-index:7; left:calc(50% + var(--bar)/2 - 19px); bottom:calc(var(--dock-gap) + 6px); display:grid; place-items:center; width:46px; height:46px; padding:0; border:0; border-radius:50%; background:var(--ios-solid); color:var(--ios-1); box-shadow:var(--glass-edge),0 0 0 .5px #00000014,0 10px 34px #2e241d38; cursor:pointer; }
+.tabs-more .icon { width:20px; height:20px; }
+@media(min-width:900px) { .tabs-more { display:none; } }
+@media(max-height:500px) and (orientation:landscape) { :root { --bar:300px; } }
+@media(max-width:400px) {
+  :root:root[data-period] body .kit-top .global-controls .global-language.slide { width:70px; min-width:70px; font-size:13px; }
+}
+@media(max-width:340px) { .pro-pen img { width:40px; height:40px; } .pro-pen span { min-width:calc(100% - 50px); } .pro-pen i { margin-left:50px; } }
+@media(max-width:760px) {
+  /* The × in the bar already ends the game */
+  .table-playing .bag-panel .bag-end-game { display:none; }
+  .table-playing .bag-panel:has(.bag-access) { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .table-playing .bag-panel:has(.bag-access)>* { grid-column:1/-1; }
+  .table-playing .bag-panel:has(.bag-access)>h2 { grid-area:1/1; padding-right:0; }
+  .table-playing .bag-panel:has(.bag-access)>.eyebrow { grid-area:1/2; padding-right:0; }
+}
+@media(max-width:760px) and (max-height:640px) { .table-playing .bag-panel:has(.bag-access)>.bag-pull-hint { display:none; } }
+/* The four chits and the marble board stay above the bottom bar on short phones */
+@media(max-width:420px) and (max-height:700px) { .chit-table:not(.open-all) { max-width:min(100%,calc((100dvh - 350px)*.88)); margin-block:10px; } }
+@media(max-width:760px) {
+  .table-playing .bag-board-wrap { z-index:1; }
+  :root:root[data-period] body.table-playing .content .bag-panel:has(.bag-access) { padding:12px 14px; gap:2px 12px; }
+  .table-playing .bag-panel:has(.bag-access)>p { margin:0 !important; }
+}
+@media(max-width:760px) and (max-height:640px) { .table-playing .bag-panel:has(.bag-access)>#bag-flight-status { display:none; } }
+@media(max-width:700px) and (max-height:600px) {
+  .rush-playing .rs-around .rs-centre { max-height:none; padding-block:4px 28px; }
+  .rush-playing .rs-table.rs-table { gap:3px; }
+  .rush-playing .kit-main>.content.rush-content { padding-block:4px !important; }
+}
