@@ -6,7 +6,7 @@ export function factTeller(facts=TONG_FACTS,random=Math.random){let left=[],last
 export function bindMamaFacts(root,{sound=()=>{},random}={}){
   const text=root?.querySelector('#fact-text');if(!text)return;
   const title=root.querySelector('#fact-title'),more=root.querySelector('#fact-more'),tell=factTeller(TONG_FACTS,random);let fact=tell();
-  const paint=()=>{title.textContent=t('মামা জানেন নাকি?','Did you know, mama?');text.textContent=t(...fact);more.textContent=t('কইতে থাকেন হুনতাসি','Go on, I’m listening');};
+  const paint=()=>{title.textContent=t('মামা জানেন নাকি?','Did you know, mama?');const [bn,en,topic]=fact;root.querySelector('.mama-says').dataset.topic=topic;text.replaceChildren(...t(bn,en).split(/([০-৯\d]+(?:[.,][০-৯\d]+)*)/).map((part,i)=>{if(i%2===0)return part;const mark=document.createElement('mark');mark.textContent=part;return mark;}));more.textContent=t('কইতে থাকেন হুনতাসি','Go on, I’m listening');};
   more.onclick=()=>{fact=tell();paint();text.classList.remove('is-new');void text.offsetWidth;text.classList.add('is-new');sound('tap');};
   globalThis.addEventListener?.('app-language-change',paint);paint();
 }

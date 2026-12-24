@@ -24,7 +24,7 @@ const aliases = {
 let category = 'all';
 const slugOf = slot => new URL(slot.querySelector('a').href, location.href).pathname.split('/').pop().replace('.html', '');
 
-const teaButton = document.querySelector('.tong-tea-button');
+const teaButton = document.querySelector('#tea-ask');
 const teaHost = document.querySelector('#tea-mama');
 const teaHero = document.querySelector('.tong-hero');
 if (teaButton && teaHost && teaHero) {
@@ -32,7 +32,7 @@ if (teaButton && teaHost && teaHero) {
   const syncTeaButton = () => {
     teaButton.disabled = teaHero.dataset.tea === 'pouring';
     teaButton.setAttribute('aria-busy', String(teaButton.disabled));
-    teaButton.textContent = teaButton.disabled ? t('ঢালছি…', 'Pouring…') : t('চা নিন', 'Get tea');
+    teaButton.textContent = teaButton.disabled ? t('ঢালছি…', 'Pouring…') : t('চা দিয়েন', 'Tea, please');
   };
   new MutationObserver(syncTeaButton).observe(teaHero, { attributes: true, attributeFilter: ['data-tea'] });
   addEventListener('app-language-change', syncTeaButton);
