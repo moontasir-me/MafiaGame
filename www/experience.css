@@ -111,7 +111,7 @@ body.village-home{
 :root[data-light] .village-home .play-switch button.is-on{background:var(--home-accent);color:var(--home-on);box-shadow:0 3px 16px #edbc6c20}
 .village-home .play-switch button.is-on small{color:var(--home-on)}
 .library-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}
-.library-heading h1{font:600 20px/1.5 'Li Ador Noirrit','Noto Sans Bengali',Poppins,sans-serif;margin:0;color:var(--home-ink);letter-spacing:0}
+.library-heading h1{font:600 20px/1.5 var(--ios-font);margin:0;color:var(--home-ink);letter-spacing:0}
 
 :root[data-light] .village-home .game-tiles{margin:0;gap:20px!important;padding:0;background:none;border:0;border-radius:0;box-shadow:none;filter:none!important}
 .village-home .game-tile{--tile-surface:#584538;--tile-ink:var(--home-ink);--tile-line:#8b7055;--tile-detail:var(--home-accent);--tile-chip:var(--home-control);position:relative;display:flex;flex-direction:column;min-width:0;border-radius:16px;border:2px solid var(--tile-line)!important;background:repeating-linear-gradient(2deg,#24170b00 0 4px,#24170b18 5px 6px),linear-gradient(135deg,#ffffff0c,#00000014),var(--tile-surface)!important;box-shadow:0 6px 18px #00000025,inset 0 1px 0 #ffe5ad08;transition:transform .25s var(--ui-ease),box-shadow .25s,border-color .25s,background-color .25s,color .25s;animation:none;color:var(--tile-ink)!important}
@@ -201,7 +201,7 @@ body.village-home{
 .language-options{display:grid;gap:10px}
 .language-options button{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:12px 16px;border:1px solid var(--home-line);border-radius:12px;background:var(--home-control);color:var(--home-ink);font:inherit;cursor:pointer}
 .language-options button[aria-checked=true]{background:var(--home-accent);border-color:var(--home-accent);color:var(--home-on)}
-html[lang=en] .village-home .library-heading h1{font-family:Poppins,system-ui,sans-serif}
+html[lang=en] .village-home .library-heading h1{font-family:var(--ios-font)}
 
 /* A painted village and a welcoming tea-stall host, with the original soft UI. */
 :root[data-light] .village-home .night{background-size:cover;background-position:center bottom;background-repeat:no-repeat}

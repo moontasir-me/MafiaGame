@@ -1,1 +1,2 @@
-Poppins Regular and SemiBold: Google Fonts, SIL OFL; see Poppins-OFL.txt. Bundled for offline use. Li Ador Noirrit is configured as a locally installed preferred font only; Lipighor prohibits redistribution without permission (https://lipighor.com/AdorNoirrit.html). User approved fallback. Bengali uses the system Noto Sans Bengali/sans-serif fallback where Li Ador Noirrit is unavailable.
+Titles: Galada (Bangla) and Playfair Display (English). Reading text: Noto Serif Bengali and Jost.
+All four are Google Fonts under the SIL Open Font License (see the -OFL.txt files), bundled so they work offline.

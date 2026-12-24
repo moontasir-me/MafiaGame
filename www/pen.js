@@ -145,7 +145,7 @@ function drawDesk(g) {
     for (const [x, y, rx, ry] of [[92, 470, 30, 17], [380, 150, 18, 11], [250, 740, 22, 9]]) { d.globalAlpha = .22; d.fillStyle = '#16244d'; d.beginPath(); d.ellipse(x, y, rx, ry, .5, 0, 7); d.fill(); }
     d.globalAlpha = .55; d.fillStyle = '#4a2a0e'; for (const [x, y, r] of [[420, 610, 9], [40, 260, 6]]) { d.beginPath(); d.ellipse(x, y, r, r * .7, .3, 0, 7); d.fill(); }
     d.textAlign = 'center';
-    for (const [t, x, y, a, f] of CARVINGS) { d.save(); d.translate(x, y); d.rotate(a); d.font = `600 ${f}px Poppins, sans-serif`; d.globalAlpha = .4; d.strokeStyle = '#2e1806'; d.lineWidth = 1.6; d.strokeText(t, 0, 0); d.globalAlpha = .25; d.strokeStyle = '#e0b07a'; d.lineWidth = .8; d.strokeText(t, .8, .8); d.restore(); }
+    for (const [t, x, y, a, f] of CARVINGS) { d.save(); d.translate(x, y); d.rotate(a); d.font = `600 ${f}px Mama Text, sans-serif`; d.globalAlpha = .4; d.strokeStyle = '#2e1806'; d.lineWidth = 1.6; d.strokeText(t, 0, 0); d.globalAlpha = .25; d.strokeStyle = '#e0b07a'; d.lineWidth = .8; d.strokeText(t, .8, .8); d.restore(); }
     d.globalAlpha = .4; d.strokeStyle = '#2e1806'; d.lineWidth = 1.6; d.save(); d.translate(390, 520); d.rotate(.1);
     for (const v of [12, 24]) { d.beginPath(); d.moveTo(v, 0); d.lineTo(v, 36); d.moveTo(0, v); d.lineTo(36, v); d.stroke(); }
     d.beginPath(); d.arc(6, 6, 4, 0, 7); d.moveTo(14, 26); d.lineTo(22, 34); d.moveTo(22, 26); d.lineTo(14, 34); d.stroke(); d.restore();
@@ -170,7 +170,7 @@ export function paintPen(g, penKey, gear, L, colour, active, f = 1) {
   g.fillStyle = spec.cap; g.beginPath(); g.roundRect(body1 - capL, -R - 1, capL, R * 2 + 2, 4); g.fill(); g.stroke();
   const barrel=g.createLinearGradient(0,-R,0,R);barrel.addColorStop(0,'#ffffffbb');barrel.addColorStop(.35,'#ffffff25');barrel.addColorStop(1,'#40536144');g.fillStyle=barrel;g.beginPath();g.roundRect(body0,-R,body1-body0-capL+2,R*2,3);g.fill();
   g.fillStyle='#a8b7bf';g.fillRect(body1-capL-3,-R-1,4,R*2+2);g.strokeStyle='#263e49';g.lineWidth=1;g.strokeRect(body1-capL-3,-R-1,4,R*2+2);
-  g.save();g.beginPath();g.rect(body0+3,-R,body1-body0-capL-8,R*2);g.clip();g.fillStyle='#2f4854';g.font='600 5px Poppins';g.textAlign='center';g.fillText((spec.name.startsWith('Matador')?'MATADOR':'ECONO'),(body0+body1-capL)/2,2);g.restore();
+  g.save();g.beginPath();g.rect(body0+3,-R,body1-body0-capL-8,R*2);g.clip();g.fillStyle='#2f4854';g.font='600 5px Mama Text';g.textAlign='center';g.fillText((spec.name.startsWith('Matador')?'MATADOR':'ECONO'),(body0+body1-capL)/2,2);g.restore();
   // Grippers: ribbed rubber bands near the nib.
   for (let i = 0; i < (gr.gripper || 0); i++) { const x = body0 + 2 + i * 12; g.fillStyle = '#2f3a33'; g.beginPath(); g.roundRect(x, -R - 1.5, 10, R * 2 + 3, 3); g.fill(); g.strokeStyle = '#5d6b61'; g.lineWidth = 1; for (let k = 2; k < 10; k += 3) { g.beginPath(); g.moveTo(x + k, -R); g.lineTo(x + k, R); g.stroke(); } }
   if (gr.tape) { g.save(); g.beginPath(); g.rect(body0 + 38, -R, 34, R * 2); g.clip(); g.fillStyle = '#f1e7b3aa'; g.fillRect(body0 + 38, -R, 34, R * 2); g.strokeStyle = '#c9b56e'; for (let k = -10; k < 44; k += 6) { g.beginPath(); g.moveTo(body0 + 38 + k, -R); g.lineTo(body0 + 46 + k, R); g.stroke(); } g.restore(); }
@@ -193,11 +193,11 @@ function draw() {
   g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = '#3b210c'; g.fillRect(0, 0, W, H); g.setTransform(k, 0, 0, k, sx * k, sy * k); drawDesk(g);
   const r = s.round, idx = id => s.players.findIndex(p => p.id === id);
   for (const p of r.pens) drawPen(g, p, playerColour(byId(p.pid).name, idx(p.pid)), !r.moving && p.pid === r.turn && !p.out);
-  for (const p of r.pens) if (!p.out) { const n = byId(p.pid).name; g.font = '600 12px Poppins, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fffaf0'; g.strokeStyle = '#3b210c'; g.lineWidth = 3; g.strokeText(n, p.x, p.y - 22); g.fillText(n, p.x, p.y - 22); }
+  for (const p of r.pens) if (!p.out) { const n = byId(p.pid).name; g.font = '600 12px Mama Text, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fffaf0'; g.strokeStyle = '#3b210c'; g.lineWidth = 3; g.strokeText(n, p.x, p.y - 22); g.fillText(n, p.x, p.y - 22); }
   for (const e of fx) {
     const t = e.life / e.max;
     if (e.kind === 'dust') { g.globalAlpha = t * .8; g.fillStyle = '#f3dfbf'; g.beginPath(); g.arc(e.x, e.y, 1.5 + (1 - t) * 2.5, 0, 7); g.fill(); }
-    else { g.globalAlpha = Math.min(1, t * 2); g.font = '700 20px Poppins, sans-serif'; g.textAlign = 'center'; g.lineWidth = 5; g.strokeStyle = '#3b210c'; g.fillStyle = '#ffd34d'; g.strokeText(translateText(e.text), e.x, e.y); g.fillText(translateText(e.text), e.x, e.y); }
+    else { g.globalAlpha = Math.min(1, t * 2); g.font = '700 20px Mama Text, sans-serif'; g.textAlign = 'center'; g.lineWidth = 5; g.strokeStyle = '#3b210c'; g.fillStyle = '#ffd34d'; g.strokeText(translateText(e.text), e.x, e.y); g.fillText(translateText(e.text), e.x, e.y); }
   }
   g.globalAlpha = 1;
   if (aim) {
@@ -210,8 +210,8 @@ function draw() {
   if (bannerUp()) {
     const t = (banner.until - performance.now()) / 1600, a = Math.min(1, t * 3, (1 - t) * 6 + .2);
     g.globalAlpha = a * .55; g.fillStyle = '#1b0f05'; g.fillRect(0, H / 2 - 50, W, 100); g.globalAlpha = a;
-    g.font = '700 34px Poppins, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#ffd34d'; g.fillText(translateText(banner.text), W / 2, H / 2 + 4);
-    g.font = '500 15px Poppins, sans-serif'; g.fillStyle = '#fffaf0'; g.fillText(translateText(banner.sub), W / 2, H / 2 + 32); g.globalAlpha = 1;
+    g.font = '700 34px Mama Text, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#ffd34d'; g.fillText(translateText(banner.text), W / 2, H / 2 + 4);
+    g.font = '500 15px Mama Text, sans-serif'; g.fillStyle = '#fffaf0'; g.fillText(translateText(banner.sub), W / 2, H / 2 + 32); g.globalAlpha = 1;
   }
 }
 // Next frame: a repaint when the browser gives one, otherwise a timer, so a paused screen never stalls the game.

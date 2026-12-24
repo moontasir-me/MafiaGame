@@ -1,4 +1,15 @@
 import {t} from './locale.mjs';
+import {TONG_FACTS} from './tong-facts.mjs';
+
+/* Mama's facts, in a shuffled order that never repeats until all have been told. */
+export function factTeller(facts=TONG_FACTS,random=Math.random){let left=[],last=null;return ()=>{if(!left.length){left=[...facts];for(let i=left.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[left[i],left[j]]=[left[j],left[i]];}if(left.length>1&&left.at(-1)===last)left.unshift(left.pop());}return last=left.pop();};}
+export function bindMamaFacts(root,{sound=()=>{},random}={}){
+  const text=root?.querySelector('#fact-text');if(!text)return;
+  const title=root.querySelector('#fact-title'),more=root.querySelector('#fact-more'),tell=factTeller(TONG_FACTS,random);let fact=tell();
+  const paint=()=>{title.textContent=t('মামা জানেন নাকি?','Did you know, mama?');text.textContent=t(...fact);more.textContent=t('কইতে থাকেন হুনতাসি','Go on, I’m listening');};
+  more.onclick=()=>{fact=tell();paint();text.classList.remove('is-new');void text.offsetWidth;text.classList.add('is-new');sound('tap');};
+  globalThis.addEventListener?.('app-language-change',paint);paint();
+}
 
 // A small home-screen interaction, independent of player accounts and game state.
 export function bindTeaHost(root,{sound=()=>{},schedule=setTimeout,cancel=clearTimeout,now=()=>new Date(),reducedMotion=()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false}={}) {

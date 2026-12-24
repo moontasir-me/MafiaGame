@@ -48,7 +48,7 @@ body.village-home .brand-label { line-height: 1.3; }
 .tong-brand-caption {
   display: block;
   margin-top: 6px;
-  font: 400 9px/1.3 Poppins, sans-serif;
+  font: 400 9px/1.3 var(--ios-font);
   letter-spacing: 2.25px;
   color: #737967;
 }
@@ -128,7 +128,7 @@ body.village-home .tong-copy { align-self: center; padding: 0 0 24px; }
 .tong-title {
   margin: 0 0 15px;
   color: #fff5dc;
-  font-family: 'Li Ador Noirrit', 'Noto Sans Bengali', serif;
+  font-family: var(--ios-font);
   font-size: clamp(36px, 4.2vw, 58px);
   font-weight: 600;
   line-height: 1.35;
@@ -184,7 +184,7 @@ body.village-home .tea-sprite { filter: drop-shadow(0 12px 16px #061c2280); }
 .tong-hero-stamp::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #dfc68d; box-shadow: 0 0 9px #dfc68d80; }
 .tong-library-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 22px; }
 body.village-home .library-heading { display: block; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent !important; }
-.tong-section-kicker { display: block; margin-bottom: 4px; color: #7b7b62; font: 400 9px/1.6 Poppins, sans-serif; letter-spacing: 2px; }
+.tong-section-kicker { display: block; margin-bottom: 4px; color: #7b7b62; font: 400 9px/1.6 var(--ios-font); letter-spacing: 2px; }
 body.village-home .library-heading h1 { margin: 0; padding: 0; border: 0; background: transparent !important; box-shadow: none; font-size: 29px; font-weight: 600; letter-spacing: -.5px; color: var(--tong-ink); }
 body.village-home .play-switch {
   display: grid;
@@ -257,7 +257,7 @@ body.village-home .game-tile::after {
   border-radius: 50%;
   background: #fffaf1eb;
   color: #294c3b;
-  font: 16px/1 Poppins, sans-serif;
+  font: 16px/1 var(--ios-font);
   opacity: 0;
   transform: translate(-4px, 4px);
   transition: opacity .25s, transform .3s var(--tong-ease);
@@ -289,7 +289,7 @@ body.village-home .game-tile .tile-players {
   font-size: 11px;
 }
 body.village-home .tile-players svg { width: 14px; height: 14px; }
-body.village-home .tile-copy::after { content: none; position: absolute; right: 6px; bottom: 11px; color: #8a8d75; font: 9px/1 Poppins, sans-serif; letter-spacing: 1px; }
+body.village-home .tile-copy::after { content: none; position: absolute; right: 6px; bottom: 11px; color: #8a8d75; font: 9px/1 var(--ios-font); letter-spacing: 1px; }
 body.village-home .game-tile .tile-badge { margin: 0; padding: 3px 7px; color: #36583e !important; background: #e9ecdf; border-radius: 4px; font-size: 9px; }
 body.village-home .game-tile.is-off { opacity: .52; }
 body.village-home .game-tile:not(.is-off):focus-visible { outline: 3px solid #947039 !important; outline-offset: 4px; }
@@ -396,7 +396,7 @@ body.village-home .game-tile:focus-visible::after { opacity: 1; transform: none;
 .tong-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0 !important; margin: -1px !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 body.village-home .tea-question { display: block; margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: transparent !important; font-size: clamp(23px, 3vw, 34px); font-weight: 600; line-height: 1.4; box-shadow: none; }
 body.village-home .tea-hint { margin-top: 12px !important; max-width: 30ch; font-size: 12px !important; line-height: 1.6 !important; }
-.tong-tea-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 112px; min-height: 48px; padding: 12px 22px; border: 1px solid #ead6a7; border-radius: 12px; background: #f3dfaf; color: #203c30; font: 600 15px/1.4 Poppins, 'Noto Sans Bengali', sans-serif; cursor: pointer; box-shadow: 0 3px 0 #ad925c; transition: background-color .16s, transform .16s, box-shadow .16s; }
+.tong-tea-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 112px; min-height: 48px; padding: 12px 22px; border: 1px solid #ead6a7; border-radius: 12px; background: #f3dfaf; color: #203c30; font: 600 15px/1.4 var(--ios-font); cursor: pointer; box-shadow: 0 3px 0 #ad925c; transition: background-color .16s, transform .16s, box-shadow .16s; }
 .tong-tea-button:disabled { opacity: .65; cursor: wait; box-shadow: none; }
 body.village-home .global-controls button { min-width: 48px; min-height: 48px; padding: 10px; border: 1px solid #a4b09b; border-radius: 12px; background: #fffdf5; color: #203e35; font-size: 12px; font-weight: 600; }
 body.village-home .profile-pill { min-width: 48px; min-height: 48px; border: 1px solid #a4b09b !important; border-radius: 12px; }

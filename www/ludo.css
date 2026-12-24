@@ -17,7 +17,7 @@
 .ludo-online{display:grid;gap:10px}.join-row{display:flex;gap:8px}.join-row input{text-transform:uppercase;letter-spacing:4px;font-weight:600}.join-row .btn{width:auto}
 /* Lobby */
 .ludo-lobby{text-align:center}.ludo-lobby p{color:var(--muted);margin:8px 0}
-.room-code{display:flex;justify-content:center;gap:8px;margin:6px 0 4px}.room-code b{display:grid;place-items:center;width:48px;height:58px;border-radius:12px;background:#fff;border:2px solid var(--border);font:700 28px Poppins,sans-serif;color:#c0392b;box-shadow:0 4px 0 #e2d4b6}
+.room-code{display:flex;justify-content:center;gap:8px;margin:6px 0 4px}.room-code b{display:grid;place-items:center;width:48px;height:58px;border-radius:12px;background:#fff;border:2px solid var(--border);font:700 28px var(--ios-font);color:#c0392b;box-shadow:0 4px 0 #e2d4b6}
 .lobby-list{display:grid;gap:8px;max-width:360px;margin:16px auto;padding:0;list-style:none;text-align:left}
 .lobby-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
 .lobby-list small{margin-left:auto;font-size:12px;color:var(--muted)}.lobby-list small+small{margin-left:6px}

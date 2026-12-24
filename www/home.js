@@ -1,4 +1,4 @@
-import { bindTeaHost } from './tea-host.mjs';
+import { bindTeaHost, bindMamaFacts } from './tea-host.mjs';
 import { t } from './locale.mjs';
 import { readProfile, saveProfile, photoFromFile } from './profile.mjs';
 import { soundEnabled, toggleSound, sound, unlockSound } from './sound.mjs';
@@ -72,3 +72,4 @@ if ('serviceWorker' in navigator && !window.Android) navigator.serviceWorker.reg
 addEventListener('app-light-change',paintLight);
 addEventListener('app-language-change',()=>{paintProfile();paintLight();});
 bindTeaHost(document.querySelector('.tong-hero'),{sound:kind=>{unlockSound();sound(kind);}});
+bindMamaFacts(document.querySelector('.tong-hero'),{sound:kind=>{unlockSound();sound(kind);}});

@@ -36,7 +36,7 @@ function drawBall(b, scale = 1, alpha = 1) {
   g.fillStyle = '#0005'; g.beginPath(); g.ellipse(x + r * .22, y + r * .32, r * 1.02, r * .96, 0, 0, 7); g.fill();
   g.beginPath(); g.arc(x, y, r, 0, 7); g.save(); g.clip(); g.fillStyle = b.id === 0 || stripe ? '#fffdf4' : paint(b.id); g.fillRect(x - r, y - r, 2 * r, 2 * r); if (stripe) { g.fillStyle = paint(b.id); g.fillRect(x - r, y - r * .58, 2 * r, r * 1.16); }
   const shine = g.createRadialGradient(x - r * .4, y - r * .45, 0, x, y, r * 1.1); shine.addColorStop(0, '#fff9'); shine.addColorStop(.35, '#fff0'); shine.addColorStop(1, '#0005'); g.fillStyle = shine; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
-  if (b.id) { g.fillStyle = '#fffdf4'; g.beginPath(); g.arc(x, y, r * .5, 0, 7); g.fill(); if (r > 8) { g.fillStyle = '#17171a'; g.font = `700 ${r * .68}px Poppins,Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b.id, x, y + r * .04); } }
+  if (b.id) { g.fillStyle = '#fffdf4'; g.beginPath(); g.arc(x, y, r * .5, 0, 7); g.fill(); if (r > 8) { g.fillStyle = '#17171a'; g.font = `700 ${r * .68}px 'Mama Text',Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b.id, x, y + r * .04); } }
   g.restore();
 }
 function draw() {

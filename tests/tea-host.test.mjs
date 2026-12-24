@@ -22,3 +22,9 @@ test('tea dialogue follows the saved language preference',()=>{
  finally{if(old===undefined)delete globalThis.localStorage;else globalThis.localStorage=old;}
 });
 test('tea notes reflect morning, afternoon and late-night tong chatter',()=>{const lines=[];for(const hour of [8,14,18,22,2]){const question={},hint={},button={setAttribute(){}};const root={dataset:{},querySelector:q=>q==='#tea-mama'?button:q==='.tea-question'?question:hint};const dispose=bindTeaHost(root,{now:()=>new Date(2026,10,18,hour),reducedMotion:()=>true});button.onclick();lines.push(hint.textContent);dispose();}assert.equal(new Set(lines).size,5);assert.match(lines[0],/সকালের/);assert.match(lines[1],/রোদ্দুরে/);assert.match(lines[4],/রাত জাগেন/);});
+test('mama tells every fact once before repeating, in both languages',async()=>{
+ const {factTeller}=await import('../www/tea-host.mjs'),{TONG_FACTS}=await import('../www/tong-facts.mjs');
+ assert.ok(TONG_FACTS.length>=40);
+ for(const f of TONG_FACTS){assert.equal(f.length,2);assert.match(f[0],/[\u0980-\u09ff]/);assert.doesNotMatch(f[1],/[\u0980-\u09ff]/);assert.ok(f[0].length<=135&&f[1].length<=135,f[1]);}
+ const tell=factTeller(),first=TONG_FACTS.map(tell);assert.equal(new Set(first).size,TONG_FACTS.length);assert.notEqual(tell(),first.at(-1));
+});

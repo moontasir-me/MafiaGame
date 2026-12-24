@@ -1,20 +1,18 @@
 /* Anwar Mama Tea Stall: home structure. Shared visual materials live in experience.css. */
-@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf)}
-@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{margin:0;min-height:100dvh;font-family:Poppins,system-ui,sans-serif;background:#101b24;color:#f2e8d3}
+body{margin:0;min-height:100dvh;font-family:var(--ios-font);background:#101b24;color:#f2e8d3}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #edbc6c;outline-offset:4px}
 .games-shell{position:relative;margin:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 .games-header{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff22;gap:12px}
-.games-brand{font-family:'Li Ador Noirrit','Noto Sans Bengali',Poppins,sans-serif;font-weight:600}
+.games-brand{font-family:var(--ios-font);font-weight:600}
 .game-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:620px){.game-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1100px){.game-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tile-copy h2{font-family:Poppins,'Li Ador Noirrit','Noto Sans Bengali',sans-serif;margin:0}
+.tile-copy h2{font-family:var(--ios-font);margin:0}
 footer{text-align:center}
 .night{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .play-switch{display:grid}
@@ -25,7 +23,7 @@ footer{text-align:center}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes flame{30%{transform:scale(.92,1.08)}55%{transform:scale(1.04,.95)}}
 .home-actions{display:flex;gap:10px;align-items:center}
-.home-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;border:1px solid #cbbfae;background:#faf6ed;color:#302d38;font:600 14px 'Li Ador Noirrit','Noto Sans Bengali',Poppins,sans-serif;cursor:pointer;text-decoration:none;transition:transform .14s,background-color .2s}
+.home-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;border:1px solid #cbbfae;background:#faf6ed;color:#302d38;font:600 14px var(--ios-font);cursor:pointer;text-decoration:none;transition:transform .14s,background-color .2s}
 .home-pill:active{transform:scale(.96)}
 .home-pill svg{width:20px;height:20px;margin-left:6px;fill:none;stroke:#b9770e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
@@ -33,7 +31,7 @@ footer{text-align:center}
 .profile-face img,.profile-big img{width:100%;height:100%;object-fit:cover}
 .home-scrim{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;padding:12px;background:#2a2230aa;backdrop-filter:blur(6px);animation:arrive .2s both}
 @media(min-width:651px){.home-scrim{place-items:center}}
-.home-dialog{width:100%;max-width:420px;padding:22px;border-radius:22px;background:#fbf7ef;border:1px solid #d4c9b8;font-family:'Li Ador Noirrit','Noto Sans Bengali',Poppins,sans-serif;animation:arrive .25s both}
+.home-dialog{width:100%;max-width:420px;padding:22px;border-radius:22px;background:#fbf7ef;border:1px solid #d4c9b8;font-family:var(--ios-font);animation:arrive .25s both}
 .home-dialog-head{display:flex;justify-content:space-between;align-items:center}
 .home-dialog h2{margin:0;font-size:22px}
 .home-close{width:40px;height:40px;border:0;background:none;font-size:26px;cursor:pointer;color:#746b67}
@@ -50,7 +48,7 @@ footer{text-align:center}
 @media(max-width:650px){.village-home .profile-pill span#profile-label{display:inline!important;max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .profile-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;display:grid;min-width:220px;padding:6px;border-radius:16px;background:#151a2c;border:1px solid #ffffff22;box-shadow:0 18px 40px #000a;animation:arrive .16s both}
 .profile-menu[hidden]{display:none}
-.profile-menu :is(a,button){display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border:0;border-radius:10px;background:none;color:#eef0f7;font:500 14.5px 'Li Ador Noirrit','Noto Sans Bengali',Poppins,sans-serif;text-decoration:none;text-align:left;cursor:pointer}
+.profile-menu :is(a,button){display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border:0;border-radius:10px;background:none;color:#eef0f7;font:500 14.5px var(--ios-font);text-decoration:none;text-align:left;cursor:pointer}
 .profile-menu :is(a,button):hover,.profile-menu :is(a,button):focus-visible{background:#ffffff14;outline:none}
 .profile-menu svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:#f3c55a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .profile-menu [aria-checked=false] svg{stroke:#8a90a8}
