@@ -45,6 +45,7 @@ public class MainActivity extends Activity {
         try { return result.get(7,TimeUnit.SECONDS); } finally { requests.remove(id); }
     }
     private static final String HOST = "appassets.androidplatform.net";
+    private static final String LIVE = "anwar-mama-tea-stall.vercel.app";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override public void onCreate(Bundle state) {
@@ -90,6 +91,8 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String file = uri.getPath();
+                // Online rooms talk to the live site; nothing else leaves the phone.
+                if (LIVE.equals(uri.getHost()) && file != null && file.startsWith("/api/")) return null;
                 if (!HOST.equals(uri.getHost()) || file == null || file.contains("..")) return empty();
                 file = file.equals("/") ? "index.html" : file.substring(1);
                 String mime = file.endsWith(".html") ? "text/html" : file.endsWith(".css") ? "text/css" :

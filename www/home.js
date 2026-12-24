@@ -52,9 +52,9 @@ document.querySelectorAll('.game-tile').forEach(a => a.addEventListener('click',
 paintPlay();
 
 /* The Android app plays without internet. Not offered inside the app itself, nor on an iPhone or iPad, which cannot install it. */
-const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-$('#apk-link').hidden = !!window.Android || apple;
-$('#apk-link').onclick = () => showMenu(false);
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+if (window.Android || apple) $('#apk-link').remove();
+else $('#apk-link').onclick = () => showMenu(false);
 
 /* The profile pill opens a small menu. */
 const menu = $('#profile-menu'), pill = $('#profile-button');
