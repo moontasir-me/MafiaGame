@@ -56,7 +56,7 @@ One person opens a room and shares the code; others type it into the code boxes 
 
 ## Android app
 
-Not needed to play: the site runs in any browser. The project in `android/` can still be built by hand, on your machine or with the manual [Android APK workflow](.github/workflows/apk.yml).
+[Download the APK](https://github.com/moontasir-me/MafiaGame/releases/download/apk-latest/Anwar-Mama.apk), or use **Offline app (APK)** in the profile menu of the site. Every offline game is inside it and needs no internet; online rooms need a connection. The [Android APK workflow](.github/workflows/apk.yml) rebuilds it whenever `www/` or `android/` changes on `main`.
 
 The signing key `android/app/shitolpati.keystore` is in the repo so every build shares one signature; its password can be overridden with `APK_STORE_PASSWORD`. APK files are never committed.
 

@@ -1,1 +1,9 @@
-<resources><style name="AppTheme" parent="AppThemeBase"><item name="android:windowLightNavigationBar">true</item><item name="android:forceDarkAllowed">false</item></style></resources>
+<resources>
+  <!-- Follows the phone, so the Auto choice inside the app does too. -->
+  <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight">
+    <item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item>
+    <item name="android:statusBarColor">@color/page</item><item name="android:navigationBarColor">@color/page</item>
+    <item name="android:windowBackground">@color/page</item><item name="android:colorAccent">#b8532a</item>
+    <item name="android:windowSoftInputMode">adjustResize</item><item name="android:forceDarkAllowed">false</item>
+  </style>
+</resources>

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
+import android.content.pm.ApplicationInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -32,6 +33,7 @@ import java.util.concurrent.TimeUnit;
 /** Offline assets served under a secure origin so Web Crypto is available. */
 public class MainActivity extends Activity {
     private WebView webView;
+    private FrameLayout safeArea;
     private LocalRoomServer lan;
     private ValueCallback<Uri[]> photoCallback;
     private static final int PICK_PROFILE_PHOTO = 41;
@@ -47,13 +49,16 @@ public class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        // Private roles stay out of screenshots and the recent-apps preview; test builds can be captured.
+        boolean testBuild = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        if (testBuild) WebView.setWebContentsDebuggingEnabled(true);
+        else getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.rgb(248,241,227));
+        webView.setBackgroundColor(getColor(R.color.page));
         webView.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
-        // All three worlds are light; never recolor illustrations in system dark mode.
+        // The pages have their own day and night; never recolor illustrations in system dark mode.
         if (Build.VERSION.SDK_INT >= 33) settings.setAlgorithmicDarkeningAllowed(false);
         else if (Build.VERSION.SDK_INT >= 29) settings.setForceDark(WebSettings.FORCE_DARK_OFF);
         settings.setDomStorageEnabled(true);
@@ -96,8 +101,8 @@ public class MainActivity extends Activity {
         });
         // Resize the actual WebView viewport, rather than padding WebView content.
         // This also protects fixed HTML headers/dialogs on Android 15 edge-to-edge.
-        FrameLayout safeArea = new FrameLayout(this);
-        safeArea.setBackgroundColor(Color.rgb(240,228,204));
+        safeArea = new FrameLayout(this);
+        safeArea.setBackgroundColor(getColor(R.color.page));
         safeArea.addView(webView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
@@ -122,7 +127,12 @@ public class MainActivity extends Activity {
         });
         setContentView(safeArea);
         safeArea.requestApplyInsets();
-        webView.loadUrl("https://" + HOST + "/index.html");
+        if (state == null || webView.restoreState(state) == null) webView.loadUrl("https://" + HOST + "/index.html");
+    }
+    // The phone switching between light and dark restarts the screen: come back to the same page.
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        webView.saveState(state);
     }
     private WebResourceResponse empty() {
         return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
@@ -143,6 +153,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 int color = Color.parseColor(hex);
                 webView.setBackgroundColor(color);
+                safeArea.setBackgroundColor(color);
                 getWindow().setStatusBarColor(color);
                 getWindow().setNavigationBarColor(color);
                 int appearance = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
@@ -152,19 +163,6 @@ public class MainActivity extends Activity {
             });
         }
 
-        @JavascriptInterface public void setTheme(String theme) {
-            runOnUiThread(() -> {
-                boolean light = "light".equals(theme);
-                int color = light ? Color.rgb(252,245,231) : Color.rgb(20,34,29);
-                webView.setBackgroundColor(color);
-                getWindow().setStatusBarColor(color);
-                getWindow().setNavigationBarColor(color);
-                int appearance = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                if (Build.VERSION.SDK_INT >= 27) appearance |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                View decor = getWindow().getDecorView();
-                decor.setSystemUiVisibility((decor.getSystemUiVisibility() & ~appearance) | (light ? appearance : 0));
-            });
-        }
         // Secure is intentionally always on: also protects the recent-app preview.
         @JavascriptInterface public void setSecure(boolean secure) { }
         @JavascriptInterface public void setPlaying(boolean playing) {
@@ -186,7 +184,14 @@ public class MainActivity extends Activity {
         super.onPause();
     }
     @Override public void onBackPressed() {
-        webView.evaluateJavascript("window.onNativeBack && window.onNativeBack()", null);
+        // Pages with their own steps handle Back. Elsewhere: close a dialog, then go to the home page, then leave.
+        webView.evaluateJavascript("(()=>{if(window.onNativeBack){window.onNativeBack();return 0}"
+                + "const o=document.querySelector('#overlay,#home-overlay,#room-overlay');"
+                + "if(o&&o.children.length){const c=o.querySelector('#close-menu,#profile-close,.icon-btn');"
+                + "if(c)c.click();else document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return 0}"
+                + "const m=document.querySelector('#profile-menu:not([hidden])');if(m){document.body.click();return 0}"
+                + "if(document.querySelector('#lantern'))return 1;location.href='index.html';return 0})()",
+                r -> { if ("1".equals(r)) moveTaskToBack(true); });
     }
     @Override protected void onDestroy() {
         if (photoCallback != null) { photoCallback.onReceiveValue(null); photoCallback=null; }

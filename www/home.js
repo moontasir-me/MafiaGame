@@ -51,6 +51,11 @@ document.querySelectorAll('[data-play-set]').forEach(b => b.onclick = () => { tr
 document.querySelectorAll('.game-tile').forEach(a => a.addEventListener('click', e => { if (a.classList.contains('is-off')) e.preventDefault(); }));
 paintPlay();
 
+/* The Android app plays without internet. Not offered inside the app itself, nor on an iPhone or iPad, which cannot install it. */
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+$('#apk-link').hidden = !!window.Android || apple;
+$('#apk-link').onclick = () => showMenu(false);
+
 /* The profile pill opens a small menu. */
 const menu = $('#profile-menu'), pill = $('#profile-button');
 function paintSound() { const on = soundEnabled(); $('#sound-label').textContent = 'শব্দ: ' + (on ? 'চালু' : 'বন্ধ'); menu.querySelector('[data-menu=sound]').setAttribute('aria-checked', on); }

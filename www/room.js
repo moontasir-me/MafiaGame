@@ -53,7 +53,7 @@ function header(){return `<header class="room-header"><a href="index.html" id="r
 function quoteCard(){const q=state?QUOTES[locale][state.edition%QUOTES[locale].length]:loadQuotes[locale];return `<blockquote class="room-quote"><span>“</span><p>${q.text}</p>${q.url?`<a href="${q.url}" target="_blank" rel="noopener noreferrer">${q.credit} ↗</a>`:`<cite>${q.credit}</cite>`}</blockquote>`;}
 function worldArt(){return `<img class="room-world-art" src="assets/${locale}/cover.webp" width="1672" height="941" alt="${locale==='classic'?'The Classic neighborhood gathers for tea':t('পলাশীর দরবারের চরিত্ররা একসাথে','The faces of a Sicilian affair')}">`;}
 function render(){
- document.documentElement.lang=getLanguage();document.documentElement.dataset.universe=locale;window.Android?.setPalette?.(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),true);document.title='Mafia · '+UNIVERSES[locale].universeName;
+ document.documentElement.lang=getLanguage();document.documentElement.dataset.universe=locale;document.title='Mafia · '+UNIVERSES[locale].universeName;
  const draftName=$('#room-name')?.value;app.innerHTML=header()+(state?live():entry())+'<footer class="app-credit">Developed by Tanim</footer>';if(draftName&&$('#room-name'))$('#room-name').value=draftName;bind();updateClock();
  $('#room-home').onclick=e=>{if(native&&session){e.preventDefault();leaveNative();}};
 }

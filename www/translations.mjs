@@ -436,6 +436,7 @@ const boardLines = `
 এখনও কোনো রাউন্ড শেষ হয়নি।|No rounds completed yet.
 ম্যাচ শেষ|Match over
 এর কলম টিকে গেছে|has the last pen standing
+অফলাইন অ্যাপ (APK)|Offline app (APK)
 সব কলম পড়ে গেছে|All pens fell off
 বেঞ্চে শেষ পর্যন্ত ছিল। +২ পয়েন্ট|stayed on the desk. +2 points
 ২ কয়েন|2 coins

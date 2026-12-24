@@ -1,9 +1,11 @@
-# Not part of the release any more: the site runs on Vercel. Start this by hand
-# (Actions → Android APK → Run workflow) only if an Android build is wanted. It replaces:
-#   https://github.com/moontasir-me/MafiaGame/releases/download/apk-latest/Shitolpati.apk
-# The previous APK is deleted first, so only the newest one is ever stored.
+# Builds the Android app whenever the games change, and publishes it at one fixed link:
+#   https://github.com/moontasir-me/MafiaGame/releases/download/apk-latest/Anwar-Mama.apk
+# The newest build replaces the previous one, so only one APK is ever stored.
 name: Android APK
 on:
+  push:
+    branches: [main]
+    paths: ['www/**', 'android/**', '.github/workflows/apk.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,11 +26,15 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease -PversionCode=$((100 + ${{ github.run_number }})) -PversionName=3.${{ github.run_number }}
-          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Shitolpati.apk"
+          ./gradlew --no-daemon assembleRelease -PversionCode=$((100 + ${{ github.run_number }})) -PversionName=4.${{ github.run_number }}
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Anwar-Mama.apk"
+      # Upload over the old file rather than deleting the release, so the link never goes dead.
       - name: Replace the download
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete apk-latest --yes --cleanup-tag || true
-          gh release create apk-latest Shitolpati.apk --title "আনোয়ার মামা টি স্টল Android" --notes "Newest build from ${GITHUB_SHA::7}. Install over the old app; your data stays." --latest
+          NOTES="Newest build from ${GITHUB_SHA::7}. Install over the old app; your data stays."
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "আনোয়ার মামা টি স্টল Android" --notes "$NOTES" --latest
+          gh release upload apk-latest Anwar-Mama.apk --clobber
+          gh release edit apk-latest --notes "$NOTES"
+          gh release delete-asset apk-latest Shitolpati.apk --yes 2>/dev/null || true
