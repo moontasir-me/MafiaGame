@@ -44,6 +44,14 @@ export function sound(kind='notice'){
    source.buffer=buffer;filter.type='lowpass';filter.frequency.value=4800;gain.gain.value=.42;
    source.connect(filter);filter.connect(gain);gain.connect(context.destination);source.start(start);source.stop(start+POUR_SECONDS);return;
   }
+  if(kind==='meow'||kind==='purr'){
+   const meow=kind==='meow',length=meow?.55:1.5,voice=track(context.createOscillator()),filter=context.createBiquadFilter(),gain=context.createGain();
+   voice.type='sawtooth';filter.type=meow?'bandpass':'lowpass';filter.Q.value=meow?2.5:.7;
+   if(meow){const f=voice.frequency,b=filter.frequency;f.setValueAtTime(480,start);f.linearRampToValueAtTime(760,start+.16);f.exponentialRampToValueAtTime(400,start+length);b.setValueAtTime(900,start);b.linearRampToValueAtTime(2100,start+.18);b.linearRampToValueAtTime(800,start+length);}
+   else{voice.frequency.value=27;filter.frequency.value=420;}
+   gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(meow?.13:.2,start+.09);gain.gain.setValueAtTime(meow?.13:.2,start+length*.55);gain.gain.linearRampToValueAtTime(0,start+length);
+   voice.connect(filter);filter.connect(gain);gain.connect(context.destination);voice.start(start);voice.stop(start+length);return;
+  }
   for(const [i,f]of(patterns[kind]||patterns.notice).entries()){
    const o=track(context.createOscillator()),g=context.createGain();o.type='sine';o.frequency.value=f;
    g.gain.setValueAtTime(0,start+i*.12);g.gain.linearRampToValueAtTime(.055,start+i*.12+.015);g.gain.exponentialRampToValueAtTime(.001,start+i*.12+.12);

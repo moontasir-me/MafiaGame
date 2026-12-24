@@ -1,6 +1,7 @@
 import { bindTeaHost, bindMamaFacts } from './tea-host.mjs';
 import { t } from './locale.mjs';
 import { readProfile, saveProfile, photoFromFile } from './profile.mjs';
+import { bindTongCat } from './tong-cat.mjs';
 import { soundEnabled, toggleSound, sound, unlockSound } from './sound.mjs';
 const $ = q => document.querySelector(q);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -73,3 +74,4 @@ addEventListener('app-light-change',paintLight);
 addEventListener('app-language-change',()=>{paintProfile();paintLight();});
 bindTeaHost(document.querySelector('.tong-hero'),{sound:kind=>{unlockSound();sound(kind);}});
 bindMamaFacts(document.querySelector('.tong-hero'),{sound:kind=>{unlockSound();sound(kind);}});
+bindTongCat(document.querySelector('.tong-hero'),{night:lit,sound:kind=>{unlockSound();sound(kind);}});

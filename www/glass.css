@@ -670,3 +670,48 @@ html[lang=en] .mama-says b { font-weight:700; }
 /* Room for the longest fact, so the button stays under the thumb. */
 @media(max-width:340px) { .mama-says p { min-height:6.4em; } }
 @media(max-width:374px) { html[lang=en] .mama-says p { min-height:6.4em; } }
+
+/* ── The tong cat, on the edge of mama's panel ── */
+:root:root[data-period] body.village-home .mama-says #tong-cat { position:absolute; left:0; bottom:calc(100% - 3px); width:78px; height:57px; min-width:0; min-height:0; margin:0; padding:0; border:0 !important; border-radius:18px; background:none !important; box-shadow:none !important; filter:none !important; -webkit-backdrop-filter:none; backdrop-filter:none; overflow:visible; transition:transform 0s linear; will-change:transform; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+#tong-cat svg { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; }
+#tong-cat.faces-left svg { transform:scaleX(-1); }
+#tong-cat :is(.cat-pose,.cat-shut,.cat-dish,.cat-ball,.cat-paw) { display:none; }
+#tong-cat:is([data-do=walk],[data-do=run],[data-do=stretch],[data-do=drink]) .cat-walk,#tong-cat:is([data-do=sit],[data-do=wash],[data-do=play],[data-do=purr]) .cat-sit,#tong-cat[data-do=sleep] .cat-sleep,#tong-cat[data-do=drink] .cat-dish,#tong-cat[data-do=play] .cat-ball,#tong-cat:is([data-do=wash],[data-do=play]) .cat-paw { display:block; }
+#tong-cat:is([data-do=sleep],[data-do=purr],[data-do=wash],[data-do=stretch],[data-do=drink]) .cat-shut { display:block; }
+#tong-cat:is([data-do=sleep],[data-do=purr],[data-do=wash],[data-do=stretch],[data-do=drink]) .cat-open { display:none; }
+#tong-cat g,#tong-cat .cat-leg,#tong-cat .cat-paw { transform-box:view-box; }
+#tong-cat .cat-open { transform-origin:0 34px; animation:cat-blink 4.2s infinite; }
+#tong-cat .cat-walk .cat-tail { transform-origin:28px 48px; animation:cat-sway 1.5s ease-in-out infinite alternate; }
+#tong-cat .cat-sit .cat-tail { transform-origin:76px 80px; animation:cat-sway 1.9s ease-in-out infinite alternate; }
+#tong-cat .cat-leg { transform-box:fill-box; transform-origin:50% 0; }
+#tong-cat:is([data-do=walk],[data-do=run]) .l1 { animation:cat-step .36s ease-in-out infinite alternate; }
+#tong-cat:is([data-do=walk],[data-do=run]) .l2 { animation:cat-step .36s ease-in-out infinite alternate-reverse; }
+#tong-cat[data-do=walk] .cat-walk { animation:cat-bob .36s ease-in-out infinite alternate; }
+#tong-cat[data-do=run] .cat-leg { animation-duration:.15s; } #tong-cat[data-do=run] .cat-walk { animation:cat-bob .15s ease-in-out infinite alternate; }
+#tong-cat[data-do=stretch] .cat-walk { transform-origin:33px 86px; animation:cat-stretch 1.8s ease-in-out both; }
+#tong-cat[data-do=drink] .cat-head { animation:cat-lap .42s ease-in-out infinite alternate; }
+#tong-cat[data-do=wash] .cat-paw { transform-origin:75px 72px; animation:cat-wash .5s ease-in-out infinite alternate; }
+#tong-cat[data-do=wash] .cat-head { transform-origin:60px 48px; animation:cat-nod .5s ease-in-out infinite alternate; }
+#tong-cat[data-do=play] .cat-paw { transform-origin:75px 72px; animation:cat-bat .6s ease-in-out infinite; }
+#tong-cat[data-do=play] .cat-ball { transform-box:fill-box; transform-origin:50% 50%; animation:cat-ball .6s ease-out infinite; }
+#tong-cat[data-do=purr] .cat-sit { transform-origin:60px 86px; animation:cat-purr .5s ease-in-out infinite alternate; }
+#tong-cat .cat-breath { transform-origin:60px 86px; animation:cat-breathe 2.6s ease-in-out infinite alternate; }
+#tong-cat .cat-air { position:absolute; inset:0; pointer-events:none; }
+#tong-cat .cat-air i { position:absolute; top:-4px; color:#ff7d9c; font:700 15px/1 var(--ios-font); opacity:0; animation:cat-float 1.5s ease-out both; }
+#tong-cat[data-do=sleep] .cat-air::before,#tong-cat[data-do=sleep] .cat-air::after { content:'z'; position:absolute; left:22%; top:6px; color:#fff8ea; font:italic 700 15px/1 var(--ios-font); opacity:0; animation:cat-float 2.6s ease-out infinite; }
+#tong-cat[data-do=sleep] .cat-air::after { left:32%; font-size:11px; animation-delay:1.3s; }
+@keyframes cat-blink { 0%,94%,100% { transform:none; } 97% { transform:scaleY(.1); } }
+@keyframes cat-sway { from { transform:rotate(-7deg); } to { transform:rotate(11deg); } }
+@keyframes cat-step { from { transform:rotate(20deg); } to { transform:rotate(-20deg); } }
+@keyframes cat-bob { to { transform:translateY(-1.8px); } }
+@keyframes cat-stretch { 35%,70% { transform:scaleX(1.13) scaleY(.8); } }
+@keyframes cat-lap { from { transform:translate(8px,29px); } to { transform:translate(8px,32px); } }
+@keyframes cat-wash { from { transform:rotate(-16deg); } to { transform:rotate(-30deg) translateY(-6px); } }
+@keyframes cat-nod { from { transform:rotate(3deg); } to { transform:rotate(9deg); } }
+@keyframes cat-bat { 0%,100% { transform:rotate(8deg); } 40% { transform:rotate(62deg); } }
+@keyframes cat-ball { 0%,38% { transform:none; } 62% { transform:translate(9px,-5px) rotate(140deg); } 100% { transform:rotate(0); } }
+@keyframes cat-purr { to { transform:scale(1.04,.97); } }
+@keyframes cat-breathe { to { transform:scaleY(1.06); } }
+@keyframes cat-float { 0% { opacity:0; transform:translateY(8px) scale(.6); } 25% { opacity:1; } 100% { opacity:0; transform:translateY(-26px) scale(1.15); } }
+@media(min-width:800px) { :root:root[data-period] body.village-home .mama-says #tong-cat { width:96px; height:70px; } }
+@media(prefers-reduced-motion:reduce) { #tong-cat * { animation:none !important; } #tong-cat .cat-air i { opacity:1; } }
